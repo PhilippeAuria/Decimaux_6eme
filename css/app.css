@@ -417,3 +417,22 @@ a{color:var(--accent);}
 .porte-monnaie{border-color:#8d6e3f;background:#f3e9da;min-height:70px;}
 .droite .grad-grande{stroke-width:2.5;}
 .droite .texte-grande{font-size:13px;fill:var(--doux);}
+
+/* Module 2 : plateau d'échanges */
+.plateau{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0;}
+.case-plateau{flex:1 1 180px;max-width:300px;padding:8px;border-radius:12px;border:2px solid var(--bord);background:var(--surface2);}
+.case-plateau .legende-figure{margin-top:0;}
+.pieces-plateau{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:flex-end;min-height:40px;}
+.piece-base rect{fill:var(--part-coloriee);stroke:var(--part-trait);stroke-width:1;}
+.piece-base line{stroke:var(--part-trait);stroke-width:.4;}
+.piece-base.plaque{width:64px;height:64px;}
+.piece-base.barre{width:10px;height:64px;}
+.piece-base.petit{width:12px;height:12px;}
+.pieces-plateau .piece{width:40px;height:40px;}
+.pieces-plateau.niveau-0 .piece{width:46px;height:46px;}
+.pieces-plateau.niveau-2 .piece{width:32px;height:32px;}
+.piece.niveau-0 .piece-bord{fill:#9aa3ad;stroke:#5c636b;}
+.piece.niveau-0 .piece-centre{fill:#d9b44a;}
+.piece.niveau-2 .piece-bord{fill:#c26b3d;stroke:#7a3d1c;}
+.piece.niveau-2 .piece-centre{fill:#e0915e;}
+.boutons-echanges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0;}

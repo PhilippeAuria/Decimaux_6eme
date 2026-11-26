@@ -4,6 +4,7 @@
 //   colorier : colorier k centièmes (case par case, en glissant, ou avec les boutons « une bande » et « une case ») ;
 //              { type: 'carre', mode: 'colorier', cible: k, egalite: [a, 10] (facultatif : écrire a/10 = ?/100), consigne }
 //   lire : écrire la fraction coloriée ; { type: 'carre', mode: 'lire', bandes, cases, consigne }
+//   decomposer : écrire k/100 = a/10 + b/100 ; { type: 'carre', mode: 'decomposer', bandes, cases, consigne }
 // Les cases sont numérotées colonne par colonne : la case i est dans la bande Math.floor(i / 10).
 'use strict';
 (function (D6) {
@@ -23,7 +24,8 @@
 
     creer(zone, ex) {
       const mode = ex.mode || 'colorier';
-      let colories = new Set(mode === 'lire'
+      const figee = mode === 'lire' || mode === 'decomposer';
+      let colories = new Set(figee
         ? Array.from({ length: ex.bandes * 10 + ex.cases }, (_, i) => i)
         : []);
       let decoupe = mode === 'decouper' ? 0 : 2;
@@ -121,6 +123,11 @@
         zone.appendChild(el('p', { class: 'phrase-trous' }, ['Le grand carré est partagé en ', eNb, ' petits carrés égaux.']));
         zone.appendChild(el('p', { class: 'phrase-trous' }, ['Un petit carré, c\'est ', fracTrous(eNum, eDen), ' du grand carré.']));
         cases.push(eNb, eNum, eDen); attendus = [100, 1, 100]; valeurs = [100, 1, 10, 20];
+      } else if (mode === 'decomposer') {
+        const k = colories.size;
+        const eA = emplacement('nombre de dixièmes'), eB = emplacement('nombre de centièmes');
+        zone.appendChild(el('p', { class: 'phrase-trous phrase-grande' }, [D6.outils.fractionEl(k, 100), ' = ', fracTrous(eA, el('span', { text: '10' })), ' + ', fracTrous(eB, el('span', { text: '100' }))]));
+        cases.push(eA, eB); attendus = [ex.bandes, ex.cases]; valeurs = [ex.bandes, ex.cases, k, ex.bandes * 10, 10];
       } else if (mode === 'lire') {
         const k = colories.size;
         const eNum = emplacement('numérateur'), eDen = emplacement('dénominateur');
@@ -142,6 +149,11 @@
         if (cases.some(e => val(e) === null)) return { vide: true, message: 'Complétez toutes les cases.' };
         const v = cases.map(val);
         if (v.every((x, i) => x === attendus[i])) return { ok: true };
+        if (mode === 'decomposer') {
+          if (v[0] === ex.bandes * 10) return { ok: false, erreur: 'centieme-dixieme', message: 'Une bande, c\'est un dixième : comptez les bandes, pas leurs petits carrés.' };
+          if (v[0] !== ex.bandes) return { ok: false, erreur: 'compte-carres', message: 'Combien de bandes entières sont coloriées ? Ce sont les dixièmes.' };
+          return { ok: false, erreur: 'compte-carres', message: 'Combien de petits carrés restent en dehors des bandes entières ? Ce sont les centièmes.' };
+        }
         const [num, den] = v.slice(-2);
         if (num === attendus[attendus.length - 1] && den === attendus[attendus.length - 2]) return { ok: false, erreur: 'inversion', message: 'Les deux nombres sont bons, mais ils ne sont pas à la bonne place.' };
         if (den === 10) return { ok: false, erreur: 'centieme-dixieme', message: 'Le grand carré est partagé en 100 petits carrés, pas en 10 : le nombre du bas est donc 100.' };
@@ -179,6 +191,9 @@
           majBoutons();
           dessiner();
           const k = mode === 'decouper' ? 1 : colories.size;
+          if (mode === 'decomposer') {
+            return [`${Math.floor(k / 10)} ${pluriel(Math.floor(k / 10), 'bande')}, ce sont ${Math.floor(k / 10)} dixièmes, et ${k % 10} petits carrés, ce sont ${k % 10} centièmes : `, { f: [k, 100] }, ' = ', { f: [Math.floor(k / 10), 10] }, ' + ', { f: [k % 10, 100] }, '. '].concat(ex.apres || []);
+          }
           const b = Math.floor(k / 10), c = k % 10;
           const detail = mode === 'decouper' ? ['10 bandes de 10 petits carrés : 100 petits carrés. Un petit carré, c\'est ', { f: [1, 100] }, '. ']
             : [`${b} ${pluriel(b, 'bande')} de 10 et ${c} ${pluriel(c, 'case')} : ${k} petits carrés, c'est `, { f: [k, 100] }, '. '];

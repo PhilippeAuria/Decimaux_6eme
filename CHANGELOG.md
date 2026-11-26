@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 2, séance 3 « Les échanges »
+
+### Ajouté
+- Module 2, séance 3 « Dixièmes et centièmes : les échanges » : plateau avec plaques, barres et petits carrés (échanger 1 contre 10 dans les deux sens), porte-monnaie à réduire, casser une barre pour enlever des petits carrés, casser une plaque pour enlever des barres, décomposer le grand carré en dixièmes et centièmes ; Ryan (trois dixièmes + quatre centièmes) ; compléter, comparer, ranger ; défis.
+- Exercice « echanges » et mode « decomposer » du grand carré.
+- Nouvelle erreur suivie : ne pas faire les échanges entre unités, dixièmes et centièmes.
+
 ## 2026-11-26 · Module 2, séance 2 « Les centièmes »
 
 ### Ajouté
