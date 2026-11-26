@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 2, séance 1 « Les dixièmes »
+
+### Ajouté
+- Module 2, séance 1 « Les dixièmes » : graduer une bande de 10 cm avec la règle, remplir une tirelire avec des pièces de 10 centimes, remplir une bouteille jusqu'à sept dixièmes de litre, colorier des dixièmes (aussi plus de 1), la grenouille par dixièmes, le mur des demis, cinquièmes et dixièmes ; Tom et la confusion dixième-dizaine, Inès et un dixième comparé à un demi ; écrire, placer, lire, décomposer, compléter ; défis des pièces de Léa et de trois fractions à placer.
+- Exercices « tirelire » et « verre » (bouteille graduée, à la souris, au doigt ou au clavier) ; règle en option dans « graduer ».
+- Nouvelles erreurs suivies : confondre dixième et dizaine, lire mal le niveau d'un récipient.
+
 ## 2026-11-26 · Séance 5 du module 1 (module 1 complet)
 
 ### Ajouté

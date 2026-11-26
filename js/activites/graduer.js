@@ -1,6 +1,6 @@
 // Activité « graduer » : une bande d'une unité est posée au-dessus de la droite, entre 0 et 1.
 // L'élève coupe la bande en parts égales ; chaque coupe descend sur la droite et devient une graduation.
-// Exercice : { type: 'graduer', parts, longueur (12 par défaut), consigne, apres }
+// Exercice : { type: 'graduer', parts, longueur (12 par défaut), regle (vrai : une règle sous la bande), unite ('cm'), consigne, apres }
 'use strict';
 (function (D6) {
   const { el, vider, pluriel, enLettres } = D6.outils;
@@ -34,7 +34,7 @@
       function dessiner() {
         const lesParts = D6.bande.parts(L, coupes);
         vider(support).appendChild(D6.bande.dessiner({
-          longueur: L, coupes, objet: 'bande', regle: false,
+          longueur: L, coupes, objet: 'bande', regle: !!ex.regle, unite: ex.unite,
           etiquettesParts: tailles ? lesParts.map(p => p.taille) : null,
           surClicPosition: fini ? null : basculer
         }));
