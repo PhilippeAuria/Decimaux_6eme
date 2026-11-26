@@ -5,7 +5,7 @@ Décimaux 6ème accompagne les élèves de 6ème en difficulté, des fractions s
 🔗 **Utiliser en ligne :** https://auriaphilippe.forge.apps.education.fr/Decimaux_6eme/
 📄 Licence [GNU GPL v3](LICENSE) · 📜 [Nouveautés](CHANGELOG.md) · 🛡️ [Sécurité](SECURITY.md) · ♿ [Accessibilité](accessibilite.html)
 
-> **État : en construction.** Module 1 : les séances 1 « Partager en parts égales » et 2 « Plus d'une unité » sont complètes. Les autres séances sont annoncées et seront ajoutées une par une.
+> **État : en construction.** Module 1 : les séances 1 « Partager en parts égales », 2 « Plus d'une unité » et 3 « Les fractions sur une droite graduée » sont complètes. Les autres séances sont annoncées et seront ajoutées une par une.
 
 ## Pour quoi faire ?
 
@@ -50,6 +50,7 @@ Le **mode classe** s'installe une seule fois sur le PC du professeur (Windows), 
 ## Fonctionnalités
 
 - Objets virtuels à manipuler : tablette de chocolat et ruban à couper, bandes à colorier, morceaux de ruban à ranger bout à bout, nombres et fractions à glisser.
+- Droite graduée : une bande coupée qui devient la droite, une grenouille qui saute de graduation en graduation, des fractions à placer et à lire.
 - Fractions plus grandes que 1 avec plusieurs unités : écrire, décomposer (par exemple sept quarts = 1 + trois quarts), encadrer entre deux entiers.
 - Questions de réflexion (« A-t-il raison ? ») avec une règle pour mesurer.
 - Consignes et messages lus à voix haute, texte agrandi, thème sombre.
@@ -103,8 +104,8 @@ js/noyau/                  Le moteur, qui ne change pas quand on ajoute du conte
   seance.js                Déroulé d'une séance, aides, étoiles
   prof.js                  Espace professeur
   app.js                   Écrans de l'élève et réglages
-js/manipulations/          Objets virtuels (bande.js : tablette, ruban, bande)
-js/activites/              Un fichier par type d'exercice (couper, colorier, choix, nommer, associer, retenir, assembler, decomposer)
+js/manipulations/          Objets virtuels (bande.js : tablette, ruban, bande ; droite.js : droite graduée, grenouille)
+js/activites/              Un fichier par type d'exercice (couper, colorier, choix, nommer, associer, retenir, assembler, decomposer, graduer, sauter, placer, lire)
 js/modules/                Le contenu : un fichier par module, et un fichier par séance ajoutée (module1-seance2.js...)
 mentions-legales.html      Mentions légales
 accessibilite.html         Déclaration d'accessibilité

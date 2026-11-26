@@ -175,6 +175,37 @@ a{color:var(--accent);}
 .morceau:hover .part,.morceau:focus-visible .part{stroke-width:4;}
 .morceau:disabled{cursor:default;}
 .phrase-grande{font-size:1.5rem;}
+/* Droite graduée */
+.droite{width:100%;height:auto;display:block;user-select:none;overflow:visible;}
+.droite .axe{stroke:var(--texte);stroke-width:3;stroke-linecap:round;}
+.droite .grad{stroke:var(--texte);stroke-width:2;}
+.droite .grad-entier{stroke-width:3.5;}
+.droite .projection{stroke:var(--doux);stroke-width:1.5;stroke-dasharray:4 4;}
+.droite .marque{font-size:22px;font-weight:700;fill:var(--texte);}
+.droite .frac-svg text{font-size:17px;font-weight:700;fill:var(--accent);}
+.droite .frac-svg line{stroke:var(--accent);stroke-width:2;}
+.droite .frac-petite text{font-size:13px;fill:var(--doux);}
+.droite .frac-petite line{stroke:var(--doux);stroke-width:1.5;}
+.droite .point{fill:var(--accent);stroke:var(--surface);stroke-width:2;}
+.droite .point-faux,.droite .frac-svg.point-faux text{fill:var(--rouge);}
+.droite .frac-svg.point-faux line{stroke:var(--rouge);}
+.droite .point-juste,.droite .frac-svg.point-juste text{fill:var(--vert);}
+.droite .frac-svg.point-juste line{stroke:var(--vert);}
+.droite .point-doux{fill:var(--doux);}
+.droite .frac-svg.point-doux text{fill:var(--doux);}
+.droite .frac-svg.point-doux line{stroke:var(--doux);}
+.droite .point-a-lire{fill:var(--rouge);}
+.droite .nom-point{font-size:22px;font-weight:700;fill:var(--rouge);}
+.droite .saut{fill:none;stroke:var(--vert);stroke-width:2.5;stroke-dasharray:6 4;}
+.droite .grenouille ellipse,.droite .grenouille circle{fill:#3f9b4a;}
+.droite .grenouille .oeil{fill:#10240f;}
+.droite .espace{fill:var(--part-coloriee);opacity:.35;}
+.droite .espace.impair{opacity:.6;}
+.droite .numero-espace{font-size:13px;font-weight:700;fill:var(--texte);}
+.droite .choisie{fill:none;stroke:var(--accent);stroke-width:3;}
+.droite .cible-grad{fill:var(--accent);fill-opacity:0;cursor:pointer;outline:none;}
+.droite .cible-grad:hover,.droite .cible-grad:focus-visible{fill-opacity:.16;}
+
 .assemblage .part:not(.coloriee){fill:var(--part-fond);stroke:var(--doux);stroke-dasharray:7 5;}
 
 .personnages{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:8px;}

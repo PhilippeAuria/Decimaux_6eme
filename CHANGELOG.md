@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Séance 3 du module 1
+
+### Ajouté
+- Module 1, séance 3 « Les fractions sur une droite graduée » : la bande coupée devient la droite graduée, la grenouille qui saute par tiers jusqu'à cinq tiers, placer et lire des fractions (aussi plus grandes que 1), questions de Yanis et d'Emma, défis (trois fractions à placer, droite où 1 n'est pas écrit).
+- Droite graduée (`js/manipulations/droite.js`), utilisable au clavier, et exercices « graduer », « sauter », « placer » et « lire ».
+- Nouvelles erreurs suivies : compter les traits au lieu des espaces, confondre une graduation avec une unité, point mal placé, grenouille arrêtée au mauvais endroit.
+
 ## 2026-11-26 · Séance 2 du module 1
 
 ### Ajouté

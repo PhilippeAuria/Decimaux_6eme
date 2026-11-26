@@ -2,6 +2,7 @@
 // Exercice : { type: 'choix', figure: { options de D6.bande.figure }, regleDispo, consigne,
 //              options: [{ texte, juste, erreur, message }], aide, explication }
 // multiple: true : plusieurs réponses peuvent être justes, l'élève les coche toutes.
+// droite: { options de D6.droite.dessiner } : une droite graduée à la place de la figure.
 // La règle (regleDispo) est un outil concret : l'élève peut mesurer avant de répondre.
 'use strict';
 (function (D6) {
@@ -21,6 +22,7 @@
         vider(support).appendChild(D6.bande.figure(Object.assign({}, ex.figure, { regle })));
       }
 
+      if (ex.droite) zone.appendChild(el('div', { class: 'support-bande' }, D6.droite.dessiner(ex.droite)));
       if (ex.figure) {
         zone.appendChild(support);
         dessinerFigure();
