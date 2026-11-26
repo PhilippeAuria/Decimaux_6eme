@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 3, séance 1 « De la fraction à la virgule »
+
+### Ajouté
+- Module 3, séance 1 « De la fraction à la virgule » : tableau de numération à remplir à partir de grands carrés, de bandes ou d'un porte-monnaie, avec le nombre qui s'écrit au fur et à mesure ; glisse-nombre (235 centièmes = 235 : 100 = 2,35 ; 47 dixièmes = 4,7) ; Tom et l'erreur 3,10 ; passer de la fraction à la virgule et inversement ; défis.
+- Exercices « tableau » (de numération), « glisse » (glisse-nombre, réutilisable pour multiplier et diviser par 10, 100, 1000) et « virgule » ; `js/noyau/decimaux.js`.
+- Nouvelles erreurs suivies : virgule mal placée, position des chiffres, mauvais sens ou mauvais nombre de rangs au glisse-nombre.
+
 ## 2026-11-26 · Module 2, séance 4 « Les millièmes »
 
 ### Ajouté

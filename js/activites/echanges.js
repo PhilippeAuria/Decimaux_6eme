@@ -38,6 +38,8 @@
     ]);
   }
 
+  D6.dessinPieceMonnaie = dessinPieceMonnaie;
+
   D6.ajouterActivite('echanges', {
     erreurs: {
       'echange': 'Ne fait pas les échanges entre unités, dixièmes et centièmes',
