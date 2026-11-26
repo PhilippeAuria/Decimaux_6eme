@@ -185,10 +185,13 @@
         infos.push(el('p', { text: `${direct.seanceTitre} · ${direct.phase} · exercice ${direct.exercice} sur ${direct.total}` + (direct.debutExercice ? ` · depuis ${depuis} min · ${direct.essaisExercice} erreur${direct.essaisExercice > 1 ? 's' : ''} sur cet exercice` : '') }));
       }
       if (direct && direct.dernieresErreurs.length) {
-        const comptes = {};
-        direct.dernieresErreurs.forEach(t => { comptes[t] = (comptes[t] || 0) + 1; });
-        const textes = Object.keys(comptes).map(t => D6.libelleErreur(t) + (comptes[t] > 1 ? ` (${comptes[t]} fois)` : ''));
-        infos.push(el('p', { text: 'Dernières erreurs : ' + textes.join(' ; ') }));
+        // Les 2 dernières erreurs, la plus récente en premier (le serveur en garde 5).
+        const recentes = direct.dernieresErreurs.slice(-2).reverse();
+        const textes = recentes.length === 2 && recentes[0] === recentes[1]
+          ? [D6.libelleErreur(recentes[0]) + ' (deux fois de suite)']
+          : recentes.map(t => D6.libelleErreur(t));
+        infos.push(el('h3', { class: 'titre-erreurs-eleve', text: recentes.length > 1 ? 'Dernières erreurs' : 'Dernière erreur' }));
+        infos.push(el('ul', { class: 'erreurs-eleve' }, textes.map(t => el('li', { text: t }))));
       }
       vider(zInfos).append(...infos);
     }

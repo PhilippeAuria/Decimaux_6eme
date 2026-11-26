@@ -52,6 +52,9 @@
 
 .detail-eleve:not(:empty){margin-top:16px;background:var(--surface);border-radius:var(--rayon);padding:14px 18px;box-shadow:var(--ombre);border-left:6px solid var(--accent);}
 .detail-eleve h2{margin-top:.2em;}
+.detail-eleve .titre-erreurs-eleve{font-size:1rem;margin:.8em 0 .3em;}
+.detail-eleve .erreurs-eleve{margin:0;padding-left:1.3em;}
+.detail-eleve .erreurs-eleve li{margin:.2em 0;}
 .form-message label{font-weight:700;display:block;margin:10px 0 6px;}
 .messages-prets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
 .ligne-message{display:flex;gap:8px;flex-wrap:wrap;}
