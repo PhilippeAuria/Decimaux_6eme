@@ -10,7 +10,7 @@
 
   D6.ajouterActivite('affiner', {
     erreurs: {
-      'fraction-egale': 'Ne trouve pas la fraction égale après un partage plus fin',
+      'fraction-egale': 'Ne reconnaît pas ou ne trouve pas une fraction égale',
       'signe-inverse': 'Confond les signes < et >',
       'comparaison': 'Se trompe en comparant deux fractions'
     },

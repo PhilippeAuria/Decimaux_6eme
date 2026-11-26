@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Séance 5 du module 1 (module 1 complet)
+
+### Ajouté
+- Module 1, séance 5 « Des fractions égales » : replier une bande (un demi = deux quarts = quatre huitièmes), regrouper les parts pour simplifier, le mur des fractions, deux droites graduées l'une sous l'autre, trois quarts d'une tablette de 12 barres, associer des bandes et des fractions écrites autrement ; question de Noah (erreur additive), compléter des égalités avec et sans « × 2 », simplifier ; défis vers les dixièmes et centièmes, trouver l'intrus.
+- Exercices « replier », « mur », « deux-droites » et « completer » ; « associer » accepte une fraction écrite autrement que la bande.
+- Nouvelles erreurs suivies : ajouter le même nombre en haut et en bas, ne multiplier qu'un des deux nombres, simplification.
+
 ## 2026-11-26 · Séance 4 du module 1
 
 ### Ajouté

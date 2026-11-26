@@ -1,5 +1,7 @@
 // Activité « associer » : l'élève place chaque fraction à côté de la bande qui lui correspond.
 // Exercice : { type: 'associer', paires: [[k, n], ...], consigne }
+// Une paire peut aussi être { figure: [k, n], fraction: [a, b] } : la bande est partagée en n et la fraction
+// à placer est écrite autrement (fractions égales).
 'use strict';
 (function (D6) {
   const { el, melanger, fractionEl, indicesAuHasard } = D6.outils;
@@ -9,7 +11,8 @@
 
     creer(zone, ex) {
       const reserve = el('div', { class: 'reserve', 'aria-label': 'Fractions à placer' });
-      const lignes = ex.paires.map(([k, n], i) => {
+      const paires = ex.paires.map(p => (Array.isArray(p) ? { figure: p, fraction: p } : p));
+      const lignes = paires.map(({ figure: [k, n], fraction }, i) => {
         const empl = el('button', { type: 'button', class: 'emplacement emplacement-large', 'aria-label': 'Fraction de la figure ' + (i + 1) });
         const colories = ex.melanger ? indicesAuHasard(n, k) : Array.from({ length: k }, (_, j) => j);
         const ligne = el('div', { class: 'ligne-associer' }, [
@@ -19,12 +22,12 @@
           empl
         ]);
         zone.appendChild(ligne);
-        return { empl, ligne, valeur: k + '/' + n };
+        return { empl, ligne, valeur: fraction.join('/') };
       });
       zone.appendChild(el('p', { class: 'consigne-reserve', text: 'Faites glisser chaque fraction à côté de sa bande :' }));
       zone.appendChild(reserve);
 
-      const etiquettes = melanger(ex.paires.map(([k, n]) => ({ valeur: k + '/' + n, contenu: () => fractionEl(k, n) })));
+      const etiquettes = melanger(paires.map(({ fraction: [k, n] }) => ({ valeur: k + '/' + n, contenu: () => fractionEl(k, n) })));
       const place = D6.placement({
         reserve, emplacements: lignes.map(l => l.empl), etiquettes, infini: false,
         surChange: () => lignes.forEach(l => l.ligne.classList.remove('fausse'))

@@ -366,3 +366,22 @@ a{color:var(--accent);}
 .etiquette-ruban{display:inline-flex;align-items:center;gap:8px;}
 .ruban-etiquette{height:22px;display:block;}
 .ruban-etiquette rect{fill:var(--ruban);stroke:#8e2238;stroke-width:1.5;}
+
+/* Séance 5 : fractions égales */
+.regroupee .bande .coupe{stroke-width:5;}
+.mur{width:100%;height:auto;display:block;user-select:none;}
+.mur .brique{fill:var(--part-fond);stroke:var(--part-trait);stroke-width:2;cursor:pointer;outline:none;}
+.mur .brique:hover,.mur .brique:focus-visible{stroke:var(--accent);stroke-width:3.5;}
+.mur .brique.coloriee{fill:var(--part-coloriee);}
+.mur .brique.reference{fill:#2e86de;cursor:default;}
+.mur .brique.reference:not(.coloriee){fill:var(--part-fond);}
+.mur .brique.fausse{stroke:var(--rouge);stroke-width:3.5;}
+.mur .mur-legende,.mur .mur-legende text{font-size:16px;font-weight:700;fill:var(--texte);}
+.mur .mur-legende line{stroke:var(--texte);stroke-width:2;}
+.mur .mur-regle{stroke:var(--rouge);stroke-width:3;stroke-dasharray:8 5;}
+.droite-haut{margin-bottom:-8px;}
+.droite .point-marque{fill:var(--vert);}
+.egalite{display:grid;grid-template-columns:auto;justify-items:center;margin:14px 0;font-size:1.5rem;}
+.egalite-fractions{display:flex;align-items:center;gap:12px;}
+.egalite .egal{font-weight:700;}
+.facteur{font-size:1rem;font-weight:700;color:var(--accent);}
