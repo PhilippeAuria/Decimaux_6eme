@@ -2,6 +2,17 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Plus de manipulations
+
+### Ajouté
+- Séance 1 : plier une bande pour obtenir des huitièmes, distribuer 12 bonbons dans 3 assiettes (fraction d'une quantité), retrouver la bande entière à partir d'un tiers.
+- Séance 2 : couper les rubans entiers pour écrire 2 + un tiers en tiers, mesurer un ruban avec un quart d'unité, partager 3 pizzas entre 4 enfants (fraction-quotient).
+- Séance 3 : plier l'unité pour graduer la droite, faire glisser un point qui allonge une bande colorée, deux grenouilles (demis et quarts) qui se retrouvent au même endroit.
+- Exercices « plier », « distribuer », « pizzas », « reporter », « convertir », « curseur » et « grenouilles ».
+
+### Modifié
+- Séance 2 : le coloriage de cinq tiers est retiré (doublon de sept quarts).
+
 ## 2026-11-26 · Séance 3 du module 1
 
 ### Ajouté

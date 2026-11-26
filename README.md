@@ -49,7 +49,7 @@ Le **mode classe** s'installe une seule fois sur le PC du professeur (Windows), 
 
 ## Fonctionnalités
 
-- Objets virtuels à manipuler : tablette de chocolat et ruban à couper, bandes à colorier, morceaux de ruban à ranger bout à bout, nombres et fractions à glisser.
+- Objets virtuels à manipuler : tablette de chocolat et ruban à couper, bande à plier, bandes à colorier, bonbons à distribuer, pizzas à partager, morceaux à reporter bout à bout, point à faire glisser sur la droite, grenouilles qui sautent, nombres et fractions à glisser.
 - Droite graduée : une bande coupée qui devient la droite, une grenouille qui saute de graduation en graduation, des fractions à placer et à lire.
 - Fractions plus grandes que 1 avec plusieurs unités : écrire, décomposer (par exemple sept quarts = 1 + trois quarts), encadrer entre deux entiers.
 - Questions de réflexion (« A-t-il raison ? ») avec une règle pour mesurer.
@@ -105,7 +105,7 @@ js/noyau/                  Le moteur, qui ne change pas quand on ajoute du conte
   prof.js                  Espace professeur
   app.js                   Écrans de l'élève et réglages
 js/manipulations/          Objets virtuels (bande.js : tablette, ruban, bande ; droite.js : droite graduée, grenouille)
-js/activites/              Un fichier par type d'exercice (couper, colorier, choix, nommer, associer, retenir, assembler, decomposer, graduer, sauter, placer, lire)
+js/activites/              Un fichier par type d'exercice (couper, colorier, choix, nommer, associer, retenir, assembler, decomposer, graduer, sauter, placer, lire, plier, distribuer, pizzas, reporter, convertir, curseur, grenouilles)
 js/modules/                Le contenu : un fichier par module, et un fichier par séance ajoutée (module1-seance2.js...)
 mentions-legales.html      Mentions légales
 accessibilite.html         Déclaration d'accessibilité

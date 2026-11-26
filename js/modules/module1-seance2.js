@@ -156,13 +156,29 @@
             apres: ['Sept tiers de ruban, c\'est deux rubans entiers et encore un tiers.']
           },
           {
+            type: 'convertir', n: 3, entiers: 2, reste: 1,
+            consigne: ['Cette fois, c\'est l\'inverse : il y a 2 rubans entiers et un tiers de ruban. Coupez les rubans entiers en tiers, puis écrivez le tout avec une seule fraction.'],
+            apres: ['Deux rubans et un tiers, c\'est sept tiers de ruban.']
+          },
+          {
+            type: 'reporter', mode: 'mesurer', n: 4, k: 7,
+            consigne: ['Ce petit morceau mesure un quart d\'unité. Reportez-le bout à bout pour mesurer le ruban, puis écrivez sa longueur.'],
+            apres: ['Le ruban est plus long que l\'unité : il mesure plus que 1.']
+          },
+          {
+            type: 'pizzas', pizzas: 3, noms: ['Jade', 'Enzo', 'Léa', 'Ryan'],
+            consigne: ['Jade, Enzo, Léa et Ryan se partagent équitablement 3 pizzas. Coupez les pizzas, donnez les parts, puis écrivez ce que reçoit chaque enfant.'],
+            apres: ['3 pizzas partagées entre 4 enfants : chacun reçoit trois quarts de pizza.']
+          },
+          {
             type: 'retenir',
             consigne: ['Je retiens.'],
             figure: { parts: 4, unites: 2, colories: premieres(5) },
             lignes: [
               ['Une unité partagée en 4 parts égales contient ', { g: 'quatre quarts' }, ' : ', { f: [4, 4] }, ' = 1.'],
               ['Ici, on a colorié cinq quarts : ', { f: [5, 4] }, '. Il y a plus de parts que dans une unité, donc ', { f: [5, 4] }, ' est ', { g: 'plus grand que 1' }, '.'],
-              ['Le dénominateur compte les parts d\'', { g: 'une seule unité' }, ', même quand il y a plusieurs bandes.']
+              ['Le dénominateur compte les parts d\'', { g: 'une seule unité' }, ', même quand il y a plusieurs bandes.'],
+              ['Quand on partage 3 pizzas entre 4 enfants, chacun reçoit ', { f: [3, 4] }, ' de pizza.']
             ]
           }
         ]
@@ -173,10 +189,6 @@
             type: 'colorier', parts: 4, unites: 2, cible: 7,
             consigne: [UNITE + 'Coloriez ', { f: [7, 4] }, '.'],
             apres: ['Une bande entière et trois quarts de l\'autre : ce sont sept quarts.']
-          },
-          {
-            type: 'colorier', parts: 3, unites: 3, cible: 5,
-            consigne: [UNITE + 'Coloriez ', { f: [5, 3] }, '.']
           },
           {
             type: 'choix',

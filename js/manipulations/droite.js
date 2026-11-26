@@ -21,8 +21,8 @@ window.D6 = window.D6 || {};
   }
 
   // Petite grenouille dessinée (pas d'image externe)
-  function grenouille(x) {
-    return svg('g', { class: 'grenouille', transform: `translate(${x} ${Y - 16})` }, [
+  function grenouille(x, classe, monte) {
+    return svg('g', { class: 'grenouille ' + (classe || ''), transform: `translate(${x} ${Y - 16 - (monte || 0)})` }, [
       svg('ellipse', { cx: 0, cy: 0, rx: 15, ry: 11 }),
       svg('circle', { cx: -7, cy: -10, r: 5 }),
       svg('circle', { cx: 7, cy: -10, r: 5 }),
@@ -36,6 +36,8 @@ window.D6 = window.D6 || {};
   //   visibles : graduations à dessiner (toutes par défaut) ; projections : pointillés au-dessus des graduations visibles
   //   marques : entiers écrits sous la droite (tous par défaut) ; etiquettes : fractions écrites sous les graduations
   //   numeros : espaces numérotés (aide) ; sauts : arcs de 0 jusqu'à la graduation sauts ; grenouille : sa graduation
+  //   longueur : bande colorée de 0 jusqu'à cette graduation (curseur)
+  //   trajets : [{ sauts, pas, classe, haut }] et grenouilles : [{ g, classe, monte }] : plusieurs grenouilles
   //   points : [{ g, frac: [a, b] ou texte, classe, dessous (fraction écrite sous la droite) }] ; surClic(g) : graduations cliquables ; choisie : graduation en surbrillance
   function dessiner(options) {
     const o = Object.assign({ max: 1, den: 1, points: [] }, options);
@@ -74,6 +76,17 @@ window.D6 = window.D6 || {};
       }
     }
 
+    if (o.longueur) {
+      racine.appendChild(svg('rect', { x: x(0), y: Y - 30, width: o.longueur * u, height: 22, rx: 4, class: 'bande-longueur' }));
+    }
+
+    (o.trajets || []).forEach(t => {
+      for (let i = 0; i < t.sauts; i++) {
+        const a = x(i * t.pas), b = x((i + 1) * t.pas);
+        racine.appendChild(svg('path', { d: `M ${a} ${Y - 4} Q ${(a + b) / 2} ${Y - (t.haut || 46)} ${b} ${Y - 4}`, class: 'saut ' + (t.classe || '') }));
+      }
+    });
+
     if (o.sauts) {
       for (let i = 0; i < o.sauts; i++) {
         racine.appendChild(svg('path', { d: `M ${x(i)} ${Y - 4} Q ${(x(i) + x(i + 1)) / 2} ${Y - 46} ${x(i + 1)} ${Y - 4}`, class: 'saut' }));
@@ -92,6 +105,7 @@ window.D6 = window.D6 || {};
     });
 
     if (o.grenouille !== undefined && o.grenouille !== null) racine.appendChild(grenouille(x(o.grenouille)));
+    (o.grenouilles || []).forEach(gr => racine.appendChild(grenouille(x(gr.g), gr.classe, gr.monte)));
 
     if (o.surClic) {
       for (let g = 0; g <= T; g++) {
@@ -119,5 +133,5 @@ window.D6 = window.D6 || {};
     return d + (T ? '.' : '');
   }
 
-  D6.droite = { dessiner, LARGEUR, MARGE };
+  D6.droite = { dessiner, LARGEUR, MARGE, Y };
 })(window.D6);

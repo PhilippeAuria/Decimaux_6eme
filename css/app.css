@@ -287,3 +287,44 @@ a{color:var(--accent);}
   .carte-seance{grid-template-columns:1fr;grid-template-areas:"numero" "titre" "resume" "etat";}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+/* Plier */
+.bande-pliee{max-width:640px;}
+.plis .bande .coupe{stroke-dasharray:8 6;stroke-width:3;}
+
+/* Distribuer (bonbons) et pizzas */
+.tas-bonbons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:48px;max-width:640px;margin:0 auto 12px;
+  padding:8px;border-radius:12px;border:2px dashed var(--bord);background:var(--surface2);}
+.tas-bonbons .muet{margin:0;}
+.bonbon{width:40px;height:24px;display:block;}
+.bonbon .bonbon-papier{fill:#e86a92;}
+.bonbon .bonbon-coeur{fill:#f2a1bb;stroke:#c2416b;stroke-width:1.5;}
+.assiettes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0;}
+.assiette{flex:1 1 150px;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:50% / 22%;
+  border:2px solid var(--bord);background:var(--surface2);}
+.assiette-nom{margin:0;font-weight:700;}
+.assiette-contenu{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:28px;}
+.bonbon-bouton{padding:0;border:0;background:none;cursor:pointer;}
+.bonbon-bouton:disabled{cursor:default;}
+.pizzas{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:12px 0;}
+.pizza{width:130px;height:130px;}
+.pizza .pizza-croute{fill:#d9a25f;}
+.pizza .pizza-part{fill:#f6d38a;stroke:#9c5b25;stroke-width:2;}
+
+/* Reporter, convertir */
+.reporter .legende-reporter{font-size:15px;font-weight:700;fill:var(--doux);}
+.reporter .ruban-a-mesurer{fill:var(--ruban);stroke:#8e2238;stroke-width:2;}
+.reporter .copie{stroke:var(--part-trait);stroke-width:2;}
+.unite-a-couper{display:block;width:100%;padding:0;border:2px dashed transparent;border-radius:10px;background:none;cursor:pointer;}
+.unite-a-couper:hover,.unite-a-couper:focus-visible{border-color:var(--accent);}
+
+/* Curseur et deux grenouilles */
+.curseur{cursor:grab;touch-action:none;border-radius:12px;}
+.curseur:focus-visible{outline:3px solid var(--accent);outline-offset:4px;}
+.droite .bande-longueur{fill:var(--part-coloriee);stroke:var(--part-trait);stroke-width:2;}
+.droite .point-curseur{fill:var(--accent);r:10;}
+.droite .grenouille-1 ellipse,.droite .grenouille-1 circle{fill:#2e86de;}
+.droite .grenouille-1 .oeil,.droite .grenouille-0 .oeil{fill:#10240f;}
+.droite .saut-1{stroke:#2e86de;}
+.btn.grenouille-0{border-color:#3f9b4a;}
+.btn.grenouille-1{border-color:#2e86de;}

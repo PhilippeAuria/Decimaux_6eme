@@ -101,9 +101,24 @@
             apres: ['Chaque part est ', { g: 'un tiers' }, ' de la tablette.']
           },
           {
+            type: 'plier', cible: 8,
+            consigne: ['Cette bande de papier doit être partagée en 8 parts égales, sans règle et sans ciseaux. Pliez-la, puis regardez la bande dépliée.'],
+            apres: ['Un pli donne des demis, deux plis des quarts, trois plis des huitièmes. Plus on plie, plus les parts sont petites.']
+          },
+          {
             type: 'couper', objet: 'ruban', longueur: 12, regle: true, unite: 'cm', noms: ['Jade', 'Léa', 'Anaïs', 'Sarah'],
             consigne: ['Ce ruban mesure 12 cm. Quatre amies veulent chacune un morceau de la même longueur. Coupez le ruban en vous aidant de la règle.'],
             apres: ['Chaque morceau est ', { g: 'un quart' }, ' du ruban.']
+          },
+          {
+            type: 'distribuer', objets: 12, noms: ['Inès', 'Noah', 'Lina'],
+            consigne: ['Inès, Noah et Lina se partagent équitablement ces 12 bonbons. Distribuez-les dans les assiettes, puis complétez la phrase.'],
+            apres: ['Chaque assiette contient un tiers des bonbons : un tiers de 12 bonbons, c\'est 4 bonbons.']
+          },
+          {
+            type: 'reporter', mode: 'unite', n: 3,
+            consigne: ['Kenzo a gardé seulement ce morceau de sa bande. Il sait que c\'est un tiers de la bande. Reportez le morceau bout à bout pour retrouver la bande entière.'],
+            apres: ['Trois tiers font la bande entière.']
           },
           {
             type: 'retenir',
@@ -111,7 +126,8 @@
             figure: { longueur: 12, coupes: [3, 6, 9], objet: 'bande', ecart: 0 },
             lignes: [
               ['Pour partager équitablement, on coupe en ', { g: 'parts égales' }, '.'],
-              ['En 2 parts égales, chaque part est ', { g: 'un demi' }, '. En 3 parts égales, chaque part est ', { g: 'un tiers' }, '. En 4 parts égales, chaque part est ', { g: 'un quart' }, '.']
+              ['En 2 parts égales, chaque part est ', { g: 'un demi' }, '. En 3 parts égales, chaque part est ', { g: 'un tiers' }, '. En 4 parts égales, chaque part est ', { g: 'un quart' }, '.'],
+              ['Un tiers de 12 bonbons, c\'est une part quand on partage les 12 bonbons en 3 parts égales : 4 bonbons.']
             ]
           }
         ]

@@ -103,9 +103,24 @@
             apres: ['Les coupes sont devenues des graduations. Entre deux graduations, il y a un quart d\'unité.']
           },
           {
+            type: 'plier', cible: 4, plisMax: 3, droite: true,
+            consigne: ['Cette fois, la bande n\'a pas de carreaux pour vous aider. Pliez-la pour partager l\'unité en 4 parts égales, et regardez la droite.'],
+            apres: ['Plier en deux, puis encore en deux, donne des quarts : les plis tombent sur les graduations.']
+          },
+          {
             type: 'sauter', max: 2, den: 3, cible: 5,
             consigne: ['La grenouille part de 0. À chaque saut, elle avance d\'un tiers d\'unité. Faites-la sauter jusqu\'à ', { f: [5, 3] }, '.'],
             apres: ['Au troisième saut, elle était sur 1 : trois tiers font une unité. Deux sauts de plus, et elle arrive à cinq tiers, plus loin que 1.']
+          },
+          {
+            type: 'curseur', max: 2, den: 4, cible: 5,
+            consigne: ['Faites glisser le point jusqu\'à ', { f: [5, 4] }, '. La bande colorée part de 0 et vous suit.'],
+            apres: ['La bande mesure cinq quarts d\'unité, et le point est à cinq quarts de 0.']
+          },
+          {
+            type: 'grenouilles', max: 2, pas: [2, 4], noms: ['verte', 'bleue'],
+            consigne: ['La grenouille verte saute d\'un demi d\'unité, la bleue d\'un quart. Faites-les sauter jusqu\'à ce qu\'elles se retrouvent au même endroit.'],
+            apres: ['Un demi et deux quarts sont au même endroit sur la droite.']
           },
           {
             type: 'retenir',
