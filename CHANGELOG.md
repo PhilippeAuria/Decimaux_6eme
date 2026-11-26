@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 2, séance 4 « Les millièmes »
+
+### Ajouté
+- Module 2, séance 4 « Les millièmes » : la loupe sur la droite graduée (dixièmes, puis centièmes, puis millièmes) pour placer et lire un point, la balance avec des masses de 100 g, 10 g et 1 g (fraction de kilogramme et décomposition en dixièmes, centièmes et millièmes) ; Emma et Lina ; compléter, comparer, ranger ; défis des paquets et du rangement.
+- Exercices « loupe » et « balance ».
+- Nouvelles erreurs suivies : confondre centième et millième, composer mal une masse.
+
 ## 2026-11-26 · Module 2, séance 3 « Les échanges »
 
 ### Ajouté
