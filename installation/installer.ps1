@@ -1,0 +1,82 @@
+﻿# Installation (ou mise à jour) du mode classe de Décimaux 6ème sur le PC du professeur.
+# Appelé par « Installer Decimaux 6eme.bat » ou par le lanceur (mise à jour), avec -Source : dossier de l'appli à installer.
+# Aucun droit d'administrateur n'est nécessaire : tout est rangé dans Documents\Decimaux 6eme.
+# -Racine et -SansRaccourci servent aux essais (installer ailleurs, sans toucher au Bureau).
+param(
+  [Parameter(Mandatory = $true)][string]$Source,
+  [switch]$MiseAJour,
+  [string]$Racine = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Decimaux 6eme'),
+  [switch]$SansRaccourci
+)
+$ErrorActionPreference = 'Stop'
+$NodeMinimum = 18
+
+function Ecrire($texte) { Write-Host "  $texte" }
+
+$Source = (Resolve-Path $Source).Path
+$Appli = Join-Path $Racine 'appli'
+$Resultats = Join-Path $Racine 'resultats'
+$DossierNode = Join-Path $Racine 'node'
+
+if (-not (Test-Path (Join-Path $Source 'serveur\serveur.js'))) { throw "Le dossier $Source ne contient pas l'appli Décimaux 6ème." }
+
+# 1. Copie de l'appli (les résultats des élèves, rangés à part, ne sont jamais touchés)
+Ecrire '[1/3] Copie de l''application...'
+New-Item -ItemType Directory -Force -Path $Racine, $Resultats | Out-Null
+$Temp = "$Appli.nouvelle"
+if (Test-Path $Temp) { Remove-Item -Recurse -Force $Temp }
+New-Item -ItemType Directory -Path $Temp | Out-Null
+# On copie l'appli sans les données d'essai ni l'historique git
+Get-ChildItem -Force $Source | Where-Object { @('.git', 'donnees', 'node') -notcontains $_.Name } |
+  ForEach-Object { Copy-Item -Recurse -Force -Path $_.FullName -Destination $Temp }
+Get-ChildItem -Recurse -File $Temp | Unblock-File
+if (Test-Path $Appli) { Remove-Item -Recurse -Force $Appli }
+Rename-Item -Path $Temp -NewName (Split-Path $Appli -Leaf)
+Ecrire "      Application installée dans : $Appli"
+Ecrire "      Résultats des élèves dans : $Resultats"
+if ($MiseAJour) { return }
+
+# 2. Node.js : celui du PC s'il est assez récent, sinon une version portable rangée dans le dossier
+Ecrire '[2/3] Moteur Node.js...'
+$NodePortable = Join-Path $DossierNode 'node.exe'
+$NodeSysteme = Get-Command node -ErrorAction SilentlyContinue
+$VersionSysteme = 0
+if ($NodeSysteme) { $VersionSysteme = [int]((& node --version) -replace '^v(\d+).*', '$1') }
+if ($VersionSysteme -ge $NodeMinimum) {
+  Ecrire "      Node.js $VersionSysteme est déjà installé sur ce PC."
+} elseif (Test-Path $NodePortable) {
+  Ecrire '      Node.js portable est déjà présent.'
+} else {
+  Ecrire '      Téléchargement de Node.js portable (environ 30 Mo, depuis nodejs.org)...'
+  [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+  $Architecture = 'win-x64'
+  if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { $Architecture = 'win-arm64' }
+  $Index = Invoke-RestMethod -UseBasicParsing -Uri 'https://nodejs.org/dist/index.json'
+  $Lts = $Index | Where-Object { $_.lts -and ($_.files -contains "$Architecture-zip") } | Select-Object -First 1
+  if (-not $Lts) { throw 'Impossible de trouver Node.js sur nodejs.org.' }
+  $Nom = "node-$($Lts.version)-$Architecture"
+  $Zip = Join-Path $env:TEMP "$Nom.zip"
+  Invoke-WebRequest -UseBasicParsing -Uri "https://nodejs.org/dist/$($Lts.version)/$Nom.zip" -OutFile $Zip
+  $Extrait = Join-Path $env:TEMP $Nom
+  if (Test-Path $Extrait) { Remove-Item -Recurse -Force $Extrait }
+  Expand-Archive -Path $Zip -DestinationPath $env:TEMP
+  New-Item -ItemType Directory -Force -Path $DossierNode | Out-Null
+  Copy-Item (Join-Path $Extrait 'node.exe') $NodePortable -Force
+  Remove-Item -Recurse -Force $Extrait, $Zip
+  Ecrire "      Node.js $($Lts.version) installé (version portable, sans droits d'administrateur)."
+}
+
+# 3. Icône sur le Bureau
+Ecrire '[3/3] Création de l''icône sur le Bureau...'
+if ($SansRaccourci) { Ecrire '      (essai : pas d''icône)'; return }
+$Bureau = [Environment]::GetFolderPath('Desktop')
+$Raccourci = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Bureau 'Décimaux 6ème - mode classe.lnk'))
+$Raccourci.TargetPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$Raccourci.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$Appli\installation\lancer.ps1`""
+$Raccourci.WorkingDirectory = $Racine
+$Raccourci.Description = 'Lancer Décimaux 6ème en mode classe'
+$Raccourci.Save()
+
+Write-Host ''
+Ecrire 'Installation terminée !'
+Ecrire 'Pour chaque séance : double-cliquez sur l''icône « Décimaux 6ème - mode classe » du Bureau.'

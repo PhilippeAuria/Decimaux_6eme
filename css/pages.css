@@ -1,0 +1,18 @@
+/* Pages annexes : mentions légales et déclaration d'accessibilité */
+:root{--fond:#ffffff;--texte:#1a1d27;--lien:#1d4ed8;--bord:#c9cfdd;--doux:#eef1f8;}
+@media (prefers-color-scheme:dark){:root{--fond:#0f1117;--texte:#e8eaf6;--lien:#8ab4ff;--bord:#2e3350;--doux:#1a1d27;}}
+body{margin:0;background:var(--fond);color:var(--texte);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;}
+.skip{position:absolute;left:-999px;top:0;background:var(--doux);padding:8px 14px;}
+.skip:focus{left:8px;top:8px;z-index:9;}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 20px;}
+header{padding-top:22px;}
+h1{font-size:1.7rem;line-height:1.25;margin:.4em 0 .6em;}
+h2{font-size:1.2rem;margin:1.8em 0 .4em;}
+a{color:var(--lien);}
+a:focus-visible{outline:3px solid var(--lien);outline-offset:2px;}
+code{background:var(--doux);padding:1px 5px;border-radius:4px;}
+li{margin:.25em 0;}
+footer{border-top:1px solid var(--bord);margin-top:40px;padding-top:16px;padding-bottom:30px;font-size:.85rem;}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.pied-forge{line-height:1.8;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}

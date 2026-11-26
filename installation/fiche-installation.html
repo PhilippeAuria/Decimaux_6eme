@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Fiche d'installation du mode classe · Décimaux 6ème</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><nav aria-label="Navigation"><a href="../">Retour à Décimaux 6ème</a></nav></header>
+<main id="contenu">
+<h1>Installer le mode classe de Décimaux 6ème</h1>
+<p>Le mode classe s'installe <strong>une seule fois, sur le PC du professeur</strong> (Windows 10 ou 11). Les postes des élèves n'ont besoin de rien : un navigateur suffit. Aucun droit d'administrateur n'est nécessaire.</p>
+
+<h2>1. Installer (une seule fois, environ 2 minutes)</h2>
+<ol>
+<li>Téléchargez le fichier <strong>« Installer Decimaux 6eme.bat »</strong> depuis l'espace professeur de l'application (bouton « Télécharger l'installateur du mode classe »).</li>
+<li>Double-cliquez dessus. Si Windows affiche <em>« Windows a protégé votre ordinateur »</em>, cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>. Ce message apparaît pour tout fichier téléchargé qui n'a pas de signature payante.</li>
+<li>Une fenêtre noire s'ouvre et explique chaque étape : téléchargement de l'application, puis du moteur Node.js si besoin. Il faut une connexion Internet pour cette étape seulement.</li>
+<li>À la fin, une icône <strong>« Décimaux 6ème - mode classe »</strong> apparaît sur le Bureau. Appuyez sur Entrée pour fermer la fenêtre.</li>
+</ol>
+<p>L'application est rangée dans <code>Documents\Decimaux 6eme\appli</code> et les résultats des élèves dans <code>Documents\Decimaux 6eme\resultats</code>.</p>
+
+<h2>2. À chaque séance</h2>
+<ol>
+<li>Double-cliquez sur l'icône <strong>« Décimaux 6ème - mode classe »</strong> du Bureau. Une fenêtre noire s'ouvre : <strong>ne la fermez pas pendant la séance</strong>.</li>
+<li>La page professeur s'ouvre dans le navigateur. L'adresse à donner aux élèves est écrite en grand, avec un QR code. Le bouton <strong>« Projeter l'adresse »</strong> l'affiche en très grand au tableau.</li>
+<li>Les élèves tapent cette adresse dans leur navigateur, choisissent leur classe puis leur nom. La première fois, ils s'inscrivent eux-mêmes et reçoivent un code de 4 lettres à noter dans leur cahier.</li>
+<li>Pendant la séance, l'onglet <strong>Supervision</strong> montre où en est chaque élève et qui a besoin d'aide. Cliquez sur un élève pour lui envoyer un message : il s'affiche en grand sur son écran.</li>
+<li>À la fin, fermez la fenêtre noire. Les résultats sont gardés pour la prochaine fois.</li>
+</ol>
+
+<h2>3. Avant la première séance</h2>
+<ul>
+<li>Dans l'onglet <strong>Paramétrage</strong>, créez vos classes (par exemple 6e2, 6ème B) : les élèves les choisiront dans un menu.</li>
+<li>Vous pouvez y régler les seuils : au bout de combien de minutes ou d'erreurs un élève apparaît « à aider ».</li>
+<li>Le bouton <strong>Son</strong>, en haut de la page professeur, coupe ou remet l'alerte sonore en un clic.</li>
+</ul>
+
+<h2>4. Si quelque chose ne marche pas</h2>
+<ul>
+<li><strong>Au premier lancement, Windows demande d'autoriser l'accès au réseau</strong> (pare-feu) : cochez les réseaux privés et cliquez sur <strong>Autoriser</strong>. Si la fenêtre demande un mot de passe d'administrateur, le référent numérique du collège doit le faire une seule fois.</li>
+<li><strong>Les élèves n'arrivent pas à ouvrir l'adresse</strong> : vérifiez que la fenêtre noire est ouverte, que les postes sont sur le même réseau que votre PC, et que l'autorisation du pare-feu a bien été donnée.</li>
+<li><strong>Le port 3100 est déjà utilisé</strong> : l'application est sans doute déjà lancée dans une autre fenêtre noire. Fermez-la, puis relancez.</li>
+<li><strong>Mises à jour</strong> : à chaque lancement, si Internet est disponible, l'application vérifie la Forge et se met à jour toute seule. Les résultats ne sont jamais effacés.</li>
+</ul>
+
+<h2>Données des élèves</h2>
+<p>Les noms, prénoms, classes et résultats des élèves restent sur votre PC, dans <code>Documents\Decimaux 6eme\resultats</code>. Rien n'est envoyé sur Internet. Pensez à en informer le référent RGPD de votre établissement, comme pour tout outil qui garde des résultats d'élèves.</p>
+</main>
+<footer><span class="pied-forge">Décimaux 6ème par Philippe Auria · sous licence GNU GPL v3 · <a href="../mentions-legales.html">Mentions légales</a></span></footer>
+</body>
+</html>

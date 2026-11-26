@@ -1,0 +1,150 @@
+# Décimaux 6ème · Comprendre les nombres décimaux en manipulant
+
+Décimaux 6ème accompagne les élèves de 6ème en difficulté, des fractions simples jusqu'aux opérations sur les nombres décimaux et aux problèmes. Chaque notion suit la méthode de Singapour : on manipule des objets virtuels, puis on représente, et enfin on écrit avec des nombres. Sans compte, rien ne quitte l'appareil.
+
+🔗 **Utiliser en ligne :** https://auriaphilippe.forge.apps.education.fr/Decimaux_6eme/
+📄 Licence [GNU GPL v3](LICENSE) · 📜 [Nouveautés](CHANGELOG.md) · 🛡️ [Sécurité](SECURITY.md) · ♿ [Accessibilité](accessibilite.html)
+
+> **État : maquette.** Le module 1, séance 1 « Partager en parts égales », est complet. Les autres séances sont annoncées et seront ajoutées une par une.
+
+## Pour quoi faire ?
+
+Faire comprendre les fractions et les nombres décimaux avant de calculer :
+
+1. **Fractions et partages** : couper, colorier, nommer et écrire des fractions.
+2. **Fractions décimales** : dixièmes, centièmes, millièmes, avec le grand carré.
+3. **Les nombres décimaux** : virgule, tableau de numération, droite graduée, comparer, ranger, arrondir.
+4. **Les opérations** : additionner, soustraire et multiplier, avec les jetons et la monnaie.
+5. **Problèmes** : le modèle en barres.
+
+Chaque séance enchaîne cinq temps : *Je manipule*, *Je représente*, *J'écris*, *Je m'entraîne* et *Défi*.
+
+## Pour qui ?
+
+Les élèves de 6ème en difficulté, en autonomie, en salle informatique avec leur professeur, ou chez eux sur téléphone.
+
+## Comment l'utiliser
+
+1. Ouvrez la page (rien à installer). L'élève crée son profil avec son prénom et sa classe.
+2. Il choisit un module, puis une séance.
+3. En cas d'erreur, l'aide arrive par étapes : un message, puis une aide visuelle, puis la réponse expliquée.
+4. À la fin de la séance, il gagne de une à trois étoiles.
+5. Le professeur ouvre l'**espace professeur** (bouton en bas de l'accueil, code par défaut `6eme`, à changer dans l'espace professeur) : résultats par élève, erreurs les plus fréquentes, export pour un tableur.
+
+Sans mode classe, les résultats sont gardés sur le poste utilisé. Pour l'utiliser hors ligne, téléchargez le dépôt et ouvrez `index.html` dans un navigateur.
+
+## Mode classe (salle informatique)
+
+Le **mode classe** s'installe une seule fois sur le PC du professeur (Windows), sans droits d'administrateur. Les postes des élèves n'ont besoin de rien : ils ouvrent l'adresse du PC du professeur dans leur navigateur. Tous les résultats arrivent sur le PC du professeur.
+
+1. Dans l'espace professeur de l'appli, téléchargez `installation/Installer Decimaux 6eme.bat` et double-cliquez dessus. Il télécharge l'appli depuis la Forge, Node.js portable si besoin, et crée l'icône « Décimaux 6ème - mode classe » sur le Bureau. Mode d'emploi détaillé : [fiche d'installation](installation/fiche-installation.html).
+2. À chaque séance, double-cliquez sur l'icône : la page professeur s'ouvre, avec l'adresse à donner aux élèves et son QR code. L'appli se met à jour toute seule si Internet est disponible.
+3. Onglet **Paramétrage** : vos classes (proposées aux élèves dans un menu), les seuils « à aider » et « inactif ».
+4. Onglet **Supervision** : chaque élève en direct (séance, étape, exercice), liste des élèves à aider, alerte sonore (bouton « Son » pour la couper), message affiché en grand sur l'écran d'un élève, erreurs fréquentes de la classe.
+5. Onglet **Résultats** : bilan de toutes les séances, détail par élève, exports CSV en un seul fichier (synthèse : une ligne par élève ; détail : une ligne par séance faite).
+
+À la première connexion, l'élève écrit son nom et son prénom et choisit sa classe ; il reçoit un code de 4 lettres. Ce code servira plus tard pour le travail à la maison.
+
+**Prévu plus tard (déjà pris en compte dans l'architecture) :** import des listes de classes, retour du travail fait à la maison (fichier déposé dans l'ENT, ou accès par Internet avec ngrok).
+
+## Fonctionnalités
+
+- Objets virtuels à manipuler : tablette de chocolat et ruban à couper, bandes à colorier, nombres et fractions à glisser.
+- Questions de réflexion (« A-t-il raison ? ») avec une règle pour mesurer.
+- Consignes et messages lus à voix haute, texte agrandi, thème sombre.
+- Exercices d'entraînement générés au hasard.
+- Espace professeur : étoiles, nombre d'essais, erreurs fréquentes en clair, export CSV.
+
+## Données et vie privée
+
+Aucun cookie, aucune mesure d'audience, aucun serveur. Le prénom, la classe et les résultats restent dans le navigateur du poste (clés `decimaux6-eleves`, `decimaux6-eleve-courant`, `decimaux6-reglages`). Rien n'est envoyé sur le réseau. Le professeur peut tout effacer depuis l'espace professeur.
+
+## Accessibilité
+
+**Accessibilité : non conforme** (aucun audit réalisé). Les contenus connus comme non accessibles sont listés dans la [déclaration d'accessibilité](accessibilite.html).
+
+## Sécurité
+
+Aucune bibliothèque ni police chargée depuis un site tiers, aucune requête réseau, pas d'`eval`, politique de sécurité du contenu (CSP) stricte : seuls les fichiers du dépôt sont exécutés, aucun script ni style en ligne. Voir [SECURITY.md](SECURITY.md).
+
+## Lancer en local / publier
+
+- En local : ouvrir `index.html` dans un navigateur (double-clic). Aucune étape de construction.
+- Mode classe en développement : `node serveur/serveur.js`, puis http://localhost:3100/prof.html (variables `DECIMAUX6_PORT` et `DECIMAUX6_DONNEES` pour changer le port et le dossier des résultats, `donnees/` par défaut).
+- Tests : `node --test tests/serveur.test.js tests/qrcode.test.js`.
+- Publication : GitLab Pages, via `.gitlab-ci.yml`, à chaque envoi sur la branche `main`. Changer `version.json` à chaque nouvelle version : c'est lui qui déclenche la mise à jour automatique chez les professeurs.
+
+## Architecture
+
+L'application est découpée en petits fichiers pour être enrichie facilement.
+
+```text
+index.html                 Page de l'application (charge les scripts dans l'ordre)
+prof.html                  Espace professeur du mode classe (supervision, résultats, paramétrage)
+version.json               Numéro de version (mises à jour automatiques du mode classe)
+serveur/                   Serveur du mode classe, sans dépendance (Node.js seul)
+  serveur.js               Adresses, fichiers servis, routes élèves et professeur
+  donnees.js               Classes, élèves, résultats, historique versionné (fichiers JSON)
+  direct.js                Suivi en direct et messages (en mémoire)
+installation/              Installateur Windows, lanceur et fiche d'installation
+tests/                     Tests du serveur et du QR code (node --test)
+js/classe/                 Côté élève du mode classe (connexion, présence, messages)
+js/prof/                   Pages de l'espace professeur du mode classe, générateur de QR code
+js/noyau/exports.js        Colonnes des exports CSV (une ligne par colonne : facile à enrichir)
+css/app.css                Styles de l'application
+css/pages.css              Styles des pages annexes
+js/noyau/                  Le moteur, qui ne change pas quand on ajoute du contenu
+  outils.js                Création d'éléments, hasard, fractions écrites et lues
+  voix.js                  Lecture à voix haute
+  stockage.js              Élèves, résultats, réglages (localStorage)
+  catalogue.js             Liste des modules, des activités et des erreurs
+  glisser.js               Étiquettes à glisser ou à placer par clic
+  seance.js                Déroulé d'une séance, aides, étoiles
+  prof.js                  Espace professeur
+  app.js                   Écrans de l'élève et réglages
+js/manipulations/          Objets virtuels (bande.js : tablette, ruban, bande)
+js/activites/              Un fichier par type d'exercice (couper, colorier, choix, nommer, associer, retenir)
+js/modules/                Un fichier par module : le contenu des séances
+mentions-legales.html      Mentions légales
+accessibilite.html         Déclaration d'accessibilité
+assets/                    Icône et polices (Syne, DM Sans) avec leur licence OFL
+```
+
+### Ajouter une séance
+
+Dans le fichier du module (par exemple `js/modules/module2-fractions-decimales.js`), remplacer la séance annoncée (`bientot: true`) par une séance complète :
+
+```js
+{
+  id: 'm2s1', titre: 'Les dixièmes', resume: 'Une bande coupée en 10 parts égales.',
+  etapes: [
+    { phase: 'decouvrir', exercices: [ { type: 'couper', objet: 'bande', longueur: 10, noms: [...], consigne: ['...'] } ] },
+    { phase: 'representer', exercices: [ { type: 'colorier', parts: 10, cible: 3, consigne: ['...'] } ] },
+    { phase: 'ecrire', exercices: [ ... ] },
+    { phase: 'entrainer', generer: () => [ ... ] },   // exercices tirés au hasard
+    { phase: 'defi', generer: () => [ ... ] }
+  ]
+}
+```
+
+Dans les consignes, `{ f: [3, 10] }` écrit une fraction avec une barre horizontale (et la lit « trois dixièmes »), `{ g: 'mot' }` met un mot en gras, `{ n: 2.5 }` écrit un nombre décimal avec une virgule.
+
+### Ajouter un type d'exercice
+
+Créer un fichier dans `js/activites/`, sur le modèle de `colorier.js`, qui appelle `D6.ajouterActivite('nom', { erreurs, creer(zone, ex) })`. La fonction `creer` dessine l'exercice et renvoie un objet avec `verifier()`, et si besoin `aide()`, `reussite()` et `solution()`. Ajouter ensuite une ligne `<script>` dans `index.html`.
+
+## Contribuer
+
+- Signaler une erreur ou proposer une idée : [ouvrir un ticket](https://forge.apps.education.fr/auriaphilippe/Decimaux_6eme/-/issues).
+- Proposer une modification : fourche du dépôt, puis demande de fusion.
+- Règles : le français est la langue du projet (interface, commentaires, messages de commit) ; aucune dépendance externe ; aucun attribut `style` ni `onclick` dans le HTML (la CSP les bloque) ; tester l'application avant de proposer une modification.
+
+## Crédits
+
+- Activités écrites par l'auteur, d'après le programme de 6ème et la méthode de Singapour.
+- Polices **Syne** (© The Syne Project Authors) et **DM Sans** (© The DM Sans Project Authors), licence SIL Open Font License 1.1, voir `assets/fonts/`.
+- Conçu par Philippe Auria, Collège Fernand Donatien, Fort-de-France.
+
+## Licence
+
+Logiciel libre sous licence [GNU GPL v3](LICENSE).

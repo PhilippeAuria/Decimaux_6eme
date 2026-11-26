@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+  <!-- Sécurité : seuls les scripts et styles de ce dépôt sont chargés ; connexions seulement vers le PC du professeur qui sert la page (mode classe). Détails : SECURITY.md. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'none'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Décimaux 6ème : comprendre les fractions et les nombres décimaux en manipulant des objets virtuels, puis en représentant, avant d'écrire avec des nombres.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Décimaux 6ème · Comprendre les nombres décimaux en manipulant">
+  <meta property="og:description" content="Décimaux 6ème : comprendre les fractions et les nombres décimaux en manipulant des objets virtuels, puis en représentant, avant d'écrire avec des nombres.">
+  <meta property="og:url" content="https://auriaphilippe.forge.apps.education.fr/Decimaux_6eme/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <title>Décimaux 6ème · Comprendre les nombres décimaux en manipulant</title>
+</head>
+<body>
+<a class="lien-evitement" href="#principal">Aller au contenu</a>
+
+<header class="entete">
+  <button type="button" class="logo" data-action="accueil" aria-label="Décimaux 6ème, retour à l'accueil">
+    <span class="logo-frac" aria-hidden="true"><span>1</span><span>10</span></span>
+    <span class="logo-texte">Décimaux 6ème</span>
+  </button>
+  <div class="entete-eleve" id="entete-eleve"></div>
+  <div class="reglages" role="group" aria-label="Réglages">
+    <button type="button" class="btn-reglage" data-action="lectureAuto" data-reglage="lectureAuto" aria-pressed="false" title="Lire les consignes à voix haute automatiquement">Voix auto</button>
+    <button type="button" class="btn-reglage" data-action="grandTexte" data-reglage="grandTexte" aria-pressed="false" title="Agrandir le texte">A+</button>
+    <button type="button" class="btn-reglage" data-action="theme" data-reglage="theme" aria-pressed="false" title="Thème sombre">Sombre</button>
+  </div>
+</header>
+
+<div id="bandeau-message" class="bandeau-message" role="alert" hidden></div>
+<p id="alerte-connexion" class="alerte-connexion" role="status" hidden>La connexion avec le PC du professeur est coupée. Continuez : elle reviendra toute seule.</p>
+
+<main id="principal" class="principal" tabindex="-1">
+  <noscript><p class="alerte">Cette application a besoin de JavaScript pour fonctionner.</p></noscript>
+</main>
+
+<footer class="pied">
+  <span class="pied-forge"><a href="https://forge.apps.education.fr/auriaphilippe/Decimaux_6eme" target="_blank" rel="noopener noreferrer">Décimaux 6ème<span class="visually-hidden"> (nouvelle fenêtre)</span></a> par <a href="mailto:philippe.auria@ac-martinique.fr">Philippe Auria</a> · sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.fr.html" target="_blank" rel="noopener noreferrer">GNU GPL v3<span class="visually-hidden"> (nouvelle fenêtre)</span></a> · un commun de la <a href="https://forge.apps.education.fr" target="_blank" rel="noopener noreferrer">Forge des Communs Numériques Éducatifs<span class="visually-hidden"> (nouvelle fenêtre)</span></a><br>Collège Fernand Donatien · Fort-de-France · <a href="https://forge.apps.education.fr/auriaphilippe/Decimaux_6eme/-/tree/main" target="_blank" rel="noopener noreferrer">Code source<span class="visually-hidden"> (nouvelle fenêtre)</span></a> · <a href="https://forge.apps.education.fr/auriaphilippe/Decimaux_6eme/-/issues" target="_blank" rel="noopener noreferrer">Suggérer et signaler<span class="visually-hidden"> (nouvelle fenêtre)</span></a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="accessibilite.html">Accessibilité : non conforme</a></span>
+</footer>
+
+<!-- Noyau de l'application -->
+<script src="js/noyau/outils.js"></script>
+<script src="js/noyau/voix.js"></script>
+<script src="js/noyau/stockage.js"></script>
+<script src="js/noyau/catalogue.js"></script>
+<script src="js/noyau/glisser.js"></script>
+<script src="js/manipulations/bande.js"></script>
+<!-- Types d'activités : un fichier par type -->
+<script src="js/activites/couper.js"></script>
+<script src="js/activites/colorier.js"></script>
+<script src="js/activites/choix.js"></script>
+<script src="js/activites/nommer.js"></script>
+<script src="js/activites/associer.js"></script>
+<script src="js/activites/retenir.js"></script>
+<!-- Contenu : un fichier par module -->
+<script src="js/modules/module1-fractions.js"></script>
+<script src="js/modules/module2-fractions-decimales.js"></script>
+<script src="js/modules/module3-nombres-decimaux.js"></script>
+<script src="js/modules/module4-operations.js"></script>
+<script src="js/modules/module5-problemes.js"></script>
+<!-- Mode classe (quand la page vient du PC du professeur) -->
+<script src="js/classe/client.js"></script>
+<script src="js/classe/connexion.js"></script>
+<!-- Écrans -->
+<script src="js/noyau/seance.js"></script>
+<script src="js/noyau/exports.js"></script>
+<script src="js/noyau/prof.js"></script>
+<script src="js/noyau/app.js"></script>
+</body>
+</html>
