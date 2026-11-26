@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 2, séance 2 « Les centièmes »
+
+### Ajouté
+- Module 2, séance 2 « Les centièmes » : découper le grand carré en 10 bandes puis en 100 petits carrés, colorier vingt-trois centièmes (en glissant la souris), lire le grand carré, trois dixièmes = trente centièmes, le mètre ruban (45 cm), payer 35 centimes avec des pièces ; Malik (dixièmes et centièmes), Sofia (un centième et un dixième) ; lire, payer, compléter ; défis du prix et du rangement dixièmes-centièmes.
+- Exercices « carre » (grand carré : découper, colorier, lire) et « monnaie » ; mètre ruban (traits plus longs tous les 10) et phrase à compléter dans « curseur ».
+- Nouvelles erreurs suivies : confondre dixième et centième, compter mal les cases du grand carré, composer mal une somme d'argent.
+
 ## 2026-11-26 · Module 2, séance 1 « Les dixièmes »
 
 ### Ajouté

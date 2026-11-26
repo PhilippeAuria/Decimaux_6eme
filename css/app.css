@@ -403,3 +403,17 @@ a{color:var(--accent);}
 .verre .verre-grad{stroke:var(--texte);stroke-width:2;}
 .verre .verre-texte{font-size:17px;font-weight:700;fill:var(--texte);}
 .verre .verre-numero{font-size:14px;font-weight:700;fill:var(--doux);}
+
+/* Module 2 : grand carré, porte-monnaie, mètre ruban */
+.support-carre{max-width:320px;margin:0 auto;touch-action:none;}
+.grand-carre{width:100%;height:auto;display:block;user-select:none;}
+.grand-carre.peignable .case{cursor:pointer;}
+.grand-carre .case{fill:var(--part-fond);stroke:none;}
+.grand-carre .case.coloriee{fill:var(--part-coloriee);}
+.grand-carre .trait-fin{stroke:var(--doux);stroke-width:1;}
+.grand-carre .trait-bande{stroke:var(--part-trait);stroke-width:2.5;}
+.grand-carre .contour{fill:none;stroke:var(--part-trait);stroke-width:3;}
+.grand-carre .case-numero{font-size:11px;font-weight:700;fill:var(--texte);pointer-events:none;}
+.porte-monnaie{border-color:#8d6e3f;background:#f3e9da;min-height:70px;}
+.droite .grad-grande{stroke-width:2.5;}
+.droite .texte-grande{font-size:13px;fill:var(--doux);}

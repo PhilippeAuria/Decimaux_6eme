@@ -50,6 +50,7 @@ window.D6 = window.D6 || {};
   //   longueur : bande colorée de 0 jusqu'à cette graduation (curseur)
   //   trajets : [{ sauts, pas, classe, haut }] et grenouilles : [{ g, classe, monte }] : plusieurs grenouilles
   //   escargots : [{ g, classe, monte }]
+  //   grandes : un trait plus long toutes les « grandes » graduations (mètre ruban), texteGrandes(g) : leur texte
   //   points : [{ g, frac: [a, b] ou texte, classe, dessous (fraction écrite sous la droite) }] ; surClic(g) : graduations cliquables ; choisie : graduation en surbrillance
   function dessiner(options) {
     const o = Object.assign({ max: 1, den: 1, points: [] }, options);
@@ -77,7 +78,9 @@ window.D6 = window.D6 || {};
     for (let g = 0; g <= T; g++) {
       if (visibles && !visibles.has(g)) continue;
       const entier = g % den === 0;
-      racine.appendChild(svg('line', { x1: x(g), x2: x(g), y1: Y - (entier ? 13 : 9), y2: Y + (entier ? 13 : 9), class: entier ? 'grad grad-entier' : 'grad' }));
+      const grande = !entier && o.grandes && g % o.grandes === 0;
+      racine.appendChild(svg('line', { x1: x(g), x2: x(g), y1: Y - (entier ? 13 : grande ? 11 : 9), y2: Y + (entier ? 13 : grande ? 11 : o.grandes ? 5 : 9), class: entier ? 'grad grad-entier' : grande ? 'grad grad-grande' : 'grad' }));
+      if (grande && o.texteGrandes) racine.appendChild(svg('text', { x: x(g), y: Y + 28, class: 'texte-grande', 'text-anchor': 'middle' }, o.texteGrandes(g)));
       if (o.projections && !entier) {
         racine.appendChild(svg('line', { x1: x(g), x2: x(g), y1: 0, y2: Y - 10, class: 'projection' }));
       }
