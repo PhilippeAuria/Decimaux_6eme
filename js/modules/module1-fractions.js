@@ -1,4 +1,5 @@
-// Module 1 : fractions et partages. La séance 1 est complète ; les autres sont annoncées.
+// Module 1 : fractions et partages. La séance 1 est écrite ici ; les séances suivantes ont chacune leur fichier
+// (module1-seance2.js, ...), qui remplace la séance annoncée (bientot) du même identifiant.
 // Une séance = des étapes (phases) ; chaque étape a une liste d'exercices fixes ou une fonction generer().
 'use strict';
 (function (D6) {

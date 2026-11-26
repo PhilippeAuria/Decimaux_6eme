@@ -5,7 +5,7 @@ Décimaux 6ème accompagne les élèves de 6ème en difficulté, des fractions s
 🔗 **Utiliser en ligne :** https://auriaphilippe.forge.apps.education.fr/Decimaux_6eme/
 📄 Licence [GNU GPL v3](LICENSE) · 📜 [Nouveautés](CHANGELOG.md) · 🛡️ [Sécurité](SECURITY.md) · ♿ [Accessibilité](accessibilite.html)
 
-> **État : maquette.** Le module 1, séance 1 « Partager en parts égales », est complet. Les autres séances sont annoncées et seront ajoutées une par une.
+> **État : en construction.** Module 1 : les séances 1 « Partager en parts égales » et 2 « Plus d'une unité » sont complètes. Les autres séances sont annoncées et seront ajoutées une par une.
 
 ## Pour quoi faire ?
 
@@ -49,7 +49,8 @@ Le **mode classe** s'installe une seule fois sur le PC du professeur (Windows), 
 
 ## Fonctionnalités
 
-- Objets virtuels à manipuler : tablette de chocolat et ruban à couper, bandes à colorier, nombres et fractions à glisser.
+- Objets virtuels à manipuler : tablette de chocolat et ruban à couper, bandes à colorier, morceaux de ruban à ranger bout à bout, nombres et fractions à glisser.
+- Fractions plus grandes que 1 avec plusieurs unités : écrire, décomposer (par exemple sept quarts = 1 + trois quarts), encadrer entre deux entiers.
 - Questions de réflexion (« A-t-il raison ? ») avec une règle pour mesurer.
 - Consignes et messages lus à voix haute, texte agrandi, thème sombre.
 - Exercices d'entraînement générés au hasard.
@@ -103,8 +104,8 @@ js/noyau/                  Le moteur, qui ne change pas quand on ajoute du conte
   prof.js                  Espace professeur
   app.js                   Écrans de l'élève et réglages
 js/manipulations/          Objets virtuels (bande.js : tablette, ruban, bande)
-js/activites/              Un fichier par type d'exercice (couper, colorier, choix, nommer, associer, retenir)
-js/modules/                Un fichier par module : le contenu des séances
+js/activites/              Un fichier par type d'exercice (couper, colorier, choix, nommer, associer, retenir, assembler, decomposer)
+js/modules/                Le contenu : un fichier par module, et un fichier par séance ajoutée (module1-seance2.js...)
 mentions-legales.html      Mentions légales
 accessibilite.html         Déclaration d'accessibilité
 assets/                    Icône et polices (Syne, DM Sans) avec leur licence OFL
@@ -112,10 +113,10 @@ assets/                    Icône et polices (Syne, DM Sans) avec leur licence O
 
 ### Ajouter une séance
 
-Dans le fichier du module (par exemple `js/modules/module2-fractions-decimales.js`), remplacer la séance annoncée (`bientot: true`) par une séance complète :
+Créer un fichier par séance, sur le modèle de `js/modules/module1-seance2.js`, chargé dans `index.html` et `prof.html` juste après le fichier de son module. Il appelle `D6.ajouterSeance('m2', { ... })`, qui remplace la séance annoncée (`bientot: true`) du même identifiant :
 
 ```js
-{
+D6.ajouterSeance('m2', {
   id: 'm2s1', titre: 'Les dixièmes', resume: 'Une bande coupée en 10 parts égales.',
   etapes: [
     { phase: 'decouvrir', exercices: [ { type: 'couper', objet: 'bande', longueur: 10, noms: [...], consigne: ['...'] } ] },
@@ -124,8 +125,10 @@ Dans le fichier du module (par exemple `js/modules/module2-fractions-decimales.j
     { phase: 'entrainer', generer: () => [ ... ] },   // exercices tirés au hasard
     { phase: 'defi', generer: () => [ ... ] }
   ]
-}
+});
 ```
+
+Pour les fractions plus grandes que 1, une figure peut contenir plusieurs bandes identiques : `figure: { parts: 4, unites: 2, colories: [0, 1, 2, 3, 4] }` (les parts sont numérotées à la suite d'une bande à l'autre). Les exercices `colorier` et `nommer` acceptent aussi `unites`.
 
 Dans les consignes, `{ f: [3, 10] }` écrit une fraction avec une barre horizontale (et la lit « trois dixièmes »), `{ g: 'mot' }` met un mot en gras, `{ n: 2.5 }` écrit un nombre décimal avec une virgule.
 

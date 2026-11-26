@@ -31,6 +31,17 @@ window.D6 = window.D6 || {};
     modules.sort((a, b) => a.ordre - b.ordre);
   }
 
+  // Une séance écrite dans son propre fichier remplace la séance annoncée (bientot) du même identifiant.
+  // Le fichier de la séance est chargé après celui de son module.
+  function ajouterSeance(moduleId, s) {
+    const m = modules.find(x => x.id === moduleId);
+    exiger(m, 'module inconnu ' + moduleId);
+    exiger(s && s.id && s.titre && Array.isArray(s.etapes), 'séance incomplète : ' + (s && s.id));
+    const i = m.seances.findIndex(x => x.id === s.id);
+    exiger(i < 0 || m.seances[i].bientot, 'séance en double : ' + s.id);
+    m.seances = i < 0 ? m.seances.concat([s]) : m.seances.map((x, j) => (j === i ? s : x));
+  }
+
   function ajouterActivite(nom, definition) {
     exiger(typeof definition.creer === 'function', 'activité sans fonction creer : ' + nom);
     exiger(!activites[nom], 'activité en double : ' + nom);
@@ -63,6 +74,7 @@ window.D6 = window.D6 || {};
   D6.activites = activites;
   D6.ajouterModule = ajouterModule;
   D6.ajouterActivite = ajouterActivite;
+  D6.ajouterSeance = ajouterSeance;
   D6.ajouterErreurs = ajouterErreurs;
   D6.libelleErreur = libelleErreur;
   D6.trouverModule = trouverModule;

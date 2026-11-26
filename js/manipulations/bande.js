@@ -122,6 +122,35 @@ window.D6 = window.D6 || {};
     return d + '.';
   }
 
+  // Figure d'un exercice. Deux écritures possibles :
+  // - { longueur, coupes, ... } : une seule bande, coupée où l'on veut (voir dessiner) ;
+  // - { parts, unites, ... } : une ou plusieurs bandes identiques (les unités), chacune partagée en parts égales,
+  //   pour les fractions plus grandes que 1. Les parts sont numérotées à la suite d'une bande à l'autre :
+  //   colories, surClicPart et numeros utilisent cette numérotation.
+  function figure(options) {
+    const o = Object.assign({ unites: 1, colories: [], objet: 'bande' }, options);
+    const n = o.parts;
+    if (!n) return dessiner(o);
+    const coupes = Array.from({ length: n - 1 }, (_, i) => i + 1);
+    const nom = { chocolat: 'tablettes', ruban: 'rubans', bande: 'bandes' }[o.objet];
+    const pile = el('div', {
+      class: 'pile-unites', role: 'group',
+      'aria-label': o.unites > 1
+        ? `${o.unites} ${nom} identiques, chacune partagée en ${n} parts égales ; ${o.colories.length} parts coloriées en tout.`
+        : null
+    });
+    for (let u = 0; u < o.unites; u++) {
+      const base = u * n;
+      pile.appendChild(dessiner({
+        longueur: n, coupes, objet: o.objet,
+        colories: o.colories.filter(i => i >= base && i < base + n).map(i => i - base),
+        etiquettesParts: o.numeros ? coupes.concat([n]).map(k => base + k) : null,
+        surClicPart: o.surClicPart ? i => o.surClicPart(base + i) : null
+      }));
+    }
+    return pile;
+  }
+
   // Petits personnages qui se partagent l'objet
   function personnages(noms) {
     return el('div', { class: 'personnages', 'aria-label': 'Les personnes qui partagent : ' + noms.join(', ') },
@@ -135,5 +164,5 @@ window.D6 = window.D6 || {};
       }));
   }
 
-  D6.bande = { dessiner, parts, personnages, COULEURS };
+  D6.bande = { dessiner, figure, parts, personnages, COULEURS };
 })(window.D6);

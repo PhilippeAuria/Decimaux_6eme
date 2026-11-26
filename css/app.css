@@ -166,6 +166,17 @@ a{color:var(--accent);}
 .bande .regle{stroke:var(--texte);stroke-width:1.5;}
 .bande .regle-texte{font-size:14px;fill:var(--texte);}
 
+/* Plusieurs unités empilées, morceaux à ranger (fractions plus grandes que 1) */
+.pile-unites{display:flex;flex-direction:column;gap:2px;}
+.tas-morceaux{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-width:640px;min-height:56px;margin:0 auto 10px;
+  padding:6px;border-radius:12px;border:2px dashed var(--bord);background:var(--surface2);}
+.tas-morceaux .muet{margin:0;}
+.morceau{padding:0;border:0;background:none;cursor:pointer;border-radius:6px;}
+.morceau:hover .part,.morceau:focus-visible .part{stroke-width:4;}
+.morceau:disabled{cursor:default;}
+.phrase-grande{font-size:1.5rem;}
+.assemblage .part:not(.coloriee){fill:var(--part-fond);stroke:var(--doux);stroke-dasharray:7 5;}
+
 .personnages{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:8px;}
 .perso{display:flex;flex-direction:column;align-items:center;font-weight:600;font-size:.95rem;}
 .personnage{width:40px;height:52px;}

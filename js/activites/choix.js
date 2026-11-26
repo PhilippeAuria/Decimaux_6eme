@@ -1,6 +1,7 @@
 // Activité « choix » : une question de réflexion (qui a raison ? vrai ou faux ?), avec une figure facultative.
-// Exercice : { type: 'choix', figure: { options de D6.bande.dessiner }, regleDispo, consigne,
+// Exercice : { type: 'choix', figure: { options de D6.bande.figure }, regleDispo, consigne,
 //              options: [{ texte, juste, erreur, message }], aide, explication }
+// multiple: true : plusieurs réponses peuvent être justes, l'élève les coche toutes.
 // La règle (regleDispo) est un outil concret : l'élève peut mesurer avant de répondre.
 'use strict';
 (function (D6) {
@@ -10,13 +11,14 @@
     erreurs: { 'choix-faux': 'Se trompe dans une question de réflexion' },
 
     creer(zone, ex) {
-      let choisi = null;
+      const multiple = ex.multiple === true;
+      let choisis = [];
       let regle = false;
       const support = el('div', { class: 'support-bande' });
 
       function dessinerFigure() {
         if (!ex.figure) return;
-        vider(support).appendChild(D6.bande.dessiner(Object.assign({}, ex.figure, { regle })));
+        vider(support).appendChild(D6.bande.figure(Object.assign({}, ex.figure, { regle })));
       }
 
       if (ex.figure) {
@@ -34,13 +36,16 @@
         }
       }
 
-      const groupe = el('div', { class: 'choix', role: 'radiogroup', 'aria-label': 'Réponses possibles' });
+      const groupe = el('div', {
+        class: 'choix', role: multiple ? 'group' : 'radiogroup', 'aria-label': 'Réponses possibles'
+      });
       const boutons = ex.options.map((opt, i) => {
-        const b = el('button', { type: 'button', class: 'choix-option', role: 'radio', 'aria-checked': 'false' }, texte(opt.texte));
+        const b = el('button', { type: 'button', class: 'choix-option', role: multiple ? 'checkbox' : 'radio', 'aria-checked': 'false' }, texte(opt.texte));
         b.addEventListener('click', () => {
           if (b.disabled) return;
-          choisi = i;
-          boutons.forEach((x, j) => x.setAttribute('aria-checked', String(j === i)));
+          if (multiple) choisis = choisis.includes(i) ? choisis.filter(j => j !== i) : choisis.concat([i]);
+          else choisis = [i];
+          boutons.forEach((x, j) => x.setAttribute('aria-checked', String(choisis.includes(j))));
         });
         return b;
       });
@@ -54,10 +59,21 @@
         });
       }
 
+      function verifierMultiple() {
+        const faux = choisis.map(i => ex.options[i]).find(o => !o.juste);
+        if (faux) {
+          return { ok: false, erreur: faux.erreur || 'choix-faux', message: faux.message || 'Une des réponses cochées ne convient pas.' };
+        }
+        const oubli = ex.options.find((o, i) => o.juste && !choisis.includes(i));
+        if (oubli) return { ok: false, erreur: ex.erreurOubli || 'choix-faux', message: ex.messageOubli || 'Il manque des réponses.' };
+        return { ok: true };
+      }
+
       return {
         verifier() {
-          if (choisi === null) return { vide: true, message: 'Choisissez une réponse.' };
-          const opt = ex.options[choisi];
+          if (!choisis.length) return { vide: true, message: multiple ? 'Cochez les bonnes réponses.' : 'Choisissez une réponse.' };
+          if (multiple) return verifierMultiple();
+          const opt = ex.options[choisis[0]];
           if (opt.juste) return { ok: true };
           return { ok: false, erreur: opt.erreur || 'choix-faux', message: opt.message || 'Ce n\'est pas la bonne réponse. Regardez encore la figure.' };
         },

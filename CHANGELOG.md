@@ -2,6 +2,17 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Séance 2 du module 1
+
+### Ajouté
+- Module 1, séance 2 « Plus d'une unité » : colorier des quarts de tablette jusqu'à en prendre une deuxième, ranger des tiers de ruban bout à bout, reconnaître une fraction plus petite, égale ou plus grande que 1, écrire, décomposer et encadrer une fraction plus grande que 1, problème de rubans à acheter.
+- Exercices « assembler » (morceaux à ranger) et « decomposer » (décomposer ou encadrer entre deux entiers).
+- Figures à plusieurs unités pour colorier, nommer et les questions de réflexion ; questions à plusieurs réponses justes.
+- Nouvelles erreurs suivies : dénominateur pris sur toutes les unités, fraction qui ne pourrait pas dépasser 1, partie entière, reste, encadrement, comparaison à 1.
+
+### Modifié
+- Fiche d'un élève en supervision : seulement ses 2 dernières erreurs, une par ligne.
+
 ## 2026-11-26 · Mode classe
 
 ### Ajouté

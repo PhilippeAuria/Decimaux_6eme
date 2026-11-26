@@ -64,7 +64,9 @@ window.D6 = window.D6 || {};
 
   const GRANDS = { 100: 'cent', 1000: 'mille' };
 
-  function enLettres(n) {
+  // feminin : « une » au lieu de « un » (une bande, une unité)
+  function enLettres(n, feminin) {
+    if (feminin && n === 1) return 'une';
     if (NOMBRES[n] !== undefined) return NOMBRES[n];
     return GRANDS[n] || String(n).replace('.', ',');
   }
