@@ -328,3 +328,41 @@ a{color:var(--accent);}
 .droite .saut-1{stroke:#2e86de;}
 .btn.grenouille-0{border-color:#3f9b4a;}
 .btn.grenouille-1{border-color:#2e86de;}
+
+/* Séance 4 : comparer */
+.legende-figure{margin:10px 0 4px;font-weight:700;text-align:center;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;}
+.figure-legendee{margin-bottom:6px;}
+.superpose{display:grid;}
+.superpose > svg{grid-area:1 / 1;}
+.superpose > svg:last-child{transform:translateY(-60px);transition:transform .6s ease;}
+.superpose.posee > svg:last-child{transform:none;}
+.superpose > svg:last-child .part:not(.coloriee),.superpose > svg:last-child .coupe{fill:none;stroke:none;}
+.superpose > svg:last-child .part.coloriee{fill:#2e86de;stroke:#174a80;y:28px;height:22px;}
+.legende-superpose{text-align:center;margin:4px 0 0;font-size:.95rem;color:var(--doux);}
+.legende-superpose .bleu{color:#2e86de;font-weight:700;}
+.legende-superpose .orange{color:#c46a00;font-weight:700;}
+@media (prefers-reduced-motion: reduce){.superpose > svg:last-child{transition:none;}}
+.deux-pizzas{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;}
+.colonne-pizza{display:flex;flex-direction:column;align-items:center;}
+.colonne-pizza .consigne-reserve{margin:4px 0;}
+.choix-petit{margin-top:4px;gap:6px;}
+.choix-petit .choix-option{min-height:40px;padding:4px 12px;}
+.pizza-seule{margin-top:8px;}
+.droite .escargot .coquille{fill:#c0392b;stroke:#7b241c;stroke-width:1.5;}
+.droite .escargot-1 .coquille{fill:#f0a202;stroke:#8a5d00;}
+.droite .escargot .spirale{fill:none;stroke:#fff3;stroke:rgba(255,255,255,.7);stroke-width:1.5;}
+.droite .escargot .corps{fill:#c9b28a;}
+.droite .escargot .antenne{stroke:#8d7a57;stroke-width:2;}
+.btn.escargot-0{border-color:#c0392b;}
+.btn.escargot-1{border-color:#f0a202;}
+.nombre-entier{font-weight:700;font-size:1.2em;margin:0 .2em;}
+.rangement{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:8px 0 14px;}
+.rangement-rubans{flex-direction:column;}
+.signe-rangement{font-size:1.5rem;font-weight:700;}
+.emplacement.fausse{border-color:var(--rouge);background:var(--rouge-fond);}
+.emplacement-ruban{min-width:300px;min-height:54px;justify-content:flex-start;}
+.rangement-rubans{gap:2px;}
+.rangement-rubans .signe-rangement{transform:rotate(90deg);font-size:1.2rem;}
+.etiquette-ruban{display:inline-flex;align-items:center;gap:8px;}
+.ruban-etiquette{height:22px;display:block;}
+.ruban-etiquette rect{fill:var(--ruban);stroke:#8e2238;stroke-width:1.5;}

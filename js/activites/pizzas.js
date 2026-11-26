@@ -23,6 +23,8 @@
     return racine;
   }
 
+  D6.dessinPizza = pizza;
+
   D6.ajouterActivite('pizzas', {
     erreurs: {
       'parts-inegales': 'Fait des parts qui ne sont pas égales',

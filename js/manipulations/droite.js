@@ -31,6 +31,17 @@ window.D6 = window.D6 || {};
     ]);
   }
 
+  // Petit escargot dessiné
+  function escargot(x, classe, monte) {
+    return svg('g', { class: 'escargot ' + (classe || ''), transform: `translate(${x} ${Y - 12 - (monte || 0)})` }, [
+      svg('path', { d: 'M -22 6 Q -24 -2 -14 -2 L 6 -2 Q 12 -2 12 6 Z', class: 'corps' }),
+      svg('line', { x1: 8, y1: -2, x2: 12, y2: -14, class: 'antenne' }),
+      svg('line', { x1: 4, y1: -2, x2: 5, y2: -14, class: 'antenne' }),
+      svg('circle', { cx: -10, cy: -8, r: 11, class: 'coquille' }),
+      svg('path', { d: 'M -10 -8 m -5 0 a 5 5 0 1 0 5 -5', class: 'spirale' })
+    ]);
+  }
+
   // options :
   //   max : nombre d'unités (la droite va de 0 à max) ; den : graduations par unité (0 ou 1 : seulement les entiers)
   //   visibles : graduations à dessiner (toutes par défaut) ; projections : pointillés au-dessus des graduations visibles
@@ -38,6 +49,7 @@ window.D6 = window.D6 || {};
   //   numeros : espaces numérotés (aide) ; sauts : arcs de 0 jusqu'à la graduation sauts ; grenouille : sa graduation
   //   longueur : bande colorée de 0 jusqu'à cette graduation (curseur)
   //   trajets : [{ sauts, pas, classe, haut }] et grenouilles : [{ g, classe, monte }] : plusieurs grenouilles
+  //   escargots : [{ g, classe, monte }]
   //   points : [{ g, frac: [a, b] ou texte, classe, dessous (fraction écrite sous la droite) }] ; surClic(g) : graduations cliquables ; choisie : graduation en surbrillance
   function dessiner(options) {
     const o = Object.assign({ max: 1, den: 1, points: [] }, options);
@@ -106,6 +118,7 @@ window.D6 = window.D6 || {};
 
     if (o.grenouille !== undefined && o.grenouille !== null) racine.appendChild(grenouille(x(o.grenouille)));
     (o.grenouilles || []).forEach(gr => racine.appendChild(grenouille(x(gr.g), gr.classe, gr.monte)));
+    (o.escargots || []).forEach(e => racine.appendChild(escargot(x(e.g), e.classe, e.monte)));
 
     if (o.surClic) {
       for (let g = 0; g <= T; g++) {

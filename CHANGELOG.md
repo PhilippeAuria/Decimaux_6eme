@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Séance 4 du module 1
+
+### Ajouté
+- Module 1, séance 4 « Comparer des fractions » : superposer deux bandes, couper deux pizzas pour comparer un tiers et un cinquième, la course des escargots sur la droite, plier les tiers en sixièmes pour comparer, ranger des rubans ; question de Lina, comparer deux points ; compléter avec <, > ou =, ranger ; défis de la tarte et du rangement avec des fractions plus grandes que 1.
+- Exercices « superposer », « comparer-parts », « course », « affiner », « signe » et « ranger », calculs exacts dans `js/noyau/fractions.js`.
+- Nouvelles erreurs suivies : plus grand dénominateur pris pour plus grande fraction, numérateurs comparés sans les dénominateurs, signes < et > confondus, rangement, fraction égale.
+
 ## 2026-11-26 · Plus de manipulations
 
 ### Ajouté
