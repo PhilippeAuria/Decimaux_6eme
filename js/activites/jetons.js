@@ -49,7 +49,7 @@
         colonnes.forEach((c, i) => {
           const gauche = colonnes[i - 1], droite = colonnes[i + 1];
           const jetons = el('div', { class: 'jetons' });
-          for (let k = 0; k < Math.min(n[c], 30); k++) jetons.appendChild(el('span', { class: 'jeton', 'aria-hidden': 'true' }));
+          for (let k = 0; k < Math.min(n[c], 30); k++) jetons.appendChild(el('span', { class: 'jeton rang-' + TITRES[c], 'aria-hidden': 'true' }));
           if (n[c] > 30) jetons.appendChild(el('span', { class: 'muet', text: `+ ${n[c] - 30}` }));
           const bouton = (texte, possible, faire, classe) => {
             const b = el('button', { type: 'button', class: 'btn btn-mini ' + (classe || ''), text: texte });
@@ -64,7 +64,7 @@
             droite ? bouton('1 contre 10 à droite', n[c] >= 1, () => { n[c] -= 1; n[droite] += 10; }, 'btn-echange') : null
           ]);
           const colonne = el('div', { class: 'colonne-jetons' + ('dcm'.includes(c) ? ' col-decimale' : '') }, [
-            el('p', { class: 'titre-colonne', text: TITRES[c] }),
+            el('p', { class: 'titre-colonne rang-' + TITRES[c], text: TITRES[c] }),
             el('p', { class: 'nombre-jetons', text: `${n[c]} ${pluriel(n[c], 'jeton')}` }),
             jetons, outils
           ]);

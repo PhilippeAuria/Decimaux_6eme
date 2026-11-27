@@ -9,6 +9,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Exercice « chiffre » (cliquer sur un chiffre, écrire un nombre de dixièmes ou de centièmes, avec les chiffres utiles surlignés en aide) ; état visé et question dans « jetons ».
 - Nouvelles erreurs suivies : se tromper de rang, confondre chiffre des dixièmes et nombre de dixièmes.
 
+### Modifié
+- Tableau à jetons : une couleur par rang (dizaines en rouge, unités en vert, dixièmes en bleu, centièmes en orange, millièmes en violet), reprise dans le titre des colonnes.
+
 ## 2026-11-26 · Module 3, séance 2 « Le tableau de numération »
 
 ### Ajouté

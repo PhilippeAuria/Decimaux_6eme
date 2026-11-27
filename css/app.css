@@ -491,6 +491,19 @@ body.sombre .colonne-jetons.col-decimale{background:#1e3324;}
 .nombre-jetons{margin:0;font-size:.85rem;color:var(--doux);}
 .jetons{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:60px;max-width:130px;align-content:flex-start;}
 .jeton{width:18px;height:18px;border-radius:50%;background:#2e86de;border:2px solid #174a80;}
+/* Une couleur par rang (jetons et titres de colonnes) */
+.jeton.rang-milliers{background:#6c757d;border-color:#343a40;}
+.jeton.rang-centaines{background:#8d6e3f;border-color:#4e3b1f;}
+.jeton.rang-dizaines{background:#d63a2f;border-color:#7a1d16;}
+.jeton.rang-unités{background:#2f9e44;border-color:#1b5e27;}
+.jeton.rang-dixièmes{background:#2e86de;border-color:#174a80;}
+.jeton.rang-centièmes{background:#f08c00;border-color:#8a5000;}
+.jeton.rang-millièmes{background:#9c36b5;border-color:#5a1d69;}
+.titre-colonne.rang-dizaines{color:#c92a2a;}
+.titre-colonne.rang-unités{color:#2b8a3e;}
+.titre-colonne.rang-dixièmes{color:#1c6dc0;}
+.titre-colonne.rang-centièmes{color:#c46a00;}
+.titre-colonne.rang-millièmes{color:#862e9c;}
 .outils-jetons{display:flex;flex-direction:column;gap:4px;width:100%;}
 .btn-mini{padding:4px 6px;font-size:.8rem;min-height:32px;}
 .btn-echange{border-color:var(--accent);}
