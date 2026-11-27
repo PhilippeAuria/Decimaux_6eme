@@ -29,7 +29,7 @@ Les élèves de 6ème en difficulté, en autonomie, en salle informatique avec l
 2. Il choisit un module, puis une séance.
 3. En cas d'erreur, l'aide arrive par étapes : un message, puis une aide visuelle, puis la réponse expliquée.
 4. À la fin de la séance, il gagne de une à trois étoiles.
-5. Le professeur ouvre l'**espace professeur** (bouton en bas de l'accueil, code par défaut `6eme`, à changer dans l'espace professeur) : résultats par élève, erreurs les plus fréquentes, export pour un tableur.
+5. Le professeur ouvre l'**espace professeur** (bouton en bas de l'accueil, code par défaut `6eme`, à changer dans l'espace professeur) : résultats par élève, erreurs les plus fréquentes, classeur Excel à télécharger.
 
 Sans mode classe, les résultats sont gardés sur le poste utilisé. Pour l'utiliser hors ligne, téléchargez le dépôt et ouvrez `index.html` dans un navigateur.
 
@@ -40,8 +40,8 @@ Le **mode classe** s'installe une seule fois sur le PC du professeur (Windows), 
 1. Dans l'espace professeur de l'appli, téléchargez `installation/Installer Decimaux 6eme.bat` et double-cliquez dessus. Il télécharge l'appli depuis la Forge, Node.js portable si besoin, et crée l'icône « Comprendre les décimaux - mode classe » sur le Bureau. Mode d'emploi détaillé : [fiche d'installation](installation/fiche-installation.html).
 2. À chaque séance, double-cliquez sur l'icône : la page professeur s'ouvre, avec l'adresse à donner aux élèves et son QR code. L'appli se met à jour toute seule si Internet est disponible.
 3. Onglet **Paramétrage** : vos classes (proposées aux élèves dans un menu), les seuils « à aider » et « inactif ».
-4. Onglet **Supervision** : chaque élève en direct (séance, étape, exercice), liste des élèves à aider, alerte sonore (bouton « Son » pour la couper), message affiché en grand sur l'écran d'un élève, erreurs fréquentes de la classe.
-5. Onglet **Résultats** : bilan de toutes les séances, détail par élève, exports CSV en un seul fichier (synthèse : une ligne par élève ; détail : une ligne par séance faite).
+4. Onglet **Supervision** : chaque élève en direct sur une vignette colorée (étapes de la séance, exercice, taux de réussite en direct, dernière erreur d'un élève à aider), réussite de la classe, tri « à aider d'abord », alerte sonore (bouton « Son » pour la couper), message affiché en grand sur l'écran d'un élève, erreurs fréquentes avec les élèves qui les font.
+5. Onglet **Résultats** : un tableau par module avec le taux de réussite de chaque séance en couleur (vert, orange, rouge) et les moyennes, les erreurs à retravailler en classe, la fiche de chaque élève (progression d'un essai à l'autre), et un classeur Excel à cinq onglets : synthèse, bilan par séance, séances faites, détail de chaque exercice, erreurs de chaque élève.
 
 À la première connexion, l'élève écrit son nom et son prénom et choisit sa classe ; il reçoit un code de 4 lettres. Ce code servira plus tard pour le travail à la maison.
 
@@ -55,7 +55,7 @@ Le **mode classe** s'installe une seule fois sur le PC du professeur (Windows), 
 - Questions de réflexion (« A-t-il raison ? ») avec une règle pour mesurer.
 - Consignes et messages lus à voix haute, texte agrandi, thème sombre.
 - Exercices d'entraînement générés au hasard.
-- Espace professeur : étoiles, nombre d'essais, erreurs fréquentes en clair, export CSV.
+- Espace professeur : taux de réussite, étoiles, nombre d'essais, erreurs fréquentes en clair, classeur Excel.
 
 ## Données et vie privée
 
@@ -92,7 +92,9 @@ installation/              Installateur Windows, lanceur et fiche d'installation
 tests/                     Tests du serveur et du QR code (node --test)
 js/classe/                 Côté élève du mode classe (connexion, présence, messages)
 js/prof/                   Pages de l'espace professeur du mode classe, générateur de QR code
-js/noyau/exports.js        Colonnes des exports CSV (une ligne par colonne : facile à enrichir)
+js/noyau/exports.js        Onglets et colonnes du classeur Excel (une ligne par colonne : facile à enrichir)
+js/noyau/xlsx.js           Fabrication d'un fichier .xlsx dans le navigateur (sans bibliothèque)
+js/noyau/bilans.js         Taux de réussite, couleurs, moyennes, erreurs fréquentes
 css/app.css                Styles de l'application
 css/pages.css              Styles des pages annexes
 js/noyau/                  Le moteur, qui ne change pas quand on ajoute du contenu

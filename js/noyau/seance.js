@@ -41,7 +41,12 @@ window.D6 = window.D6 || {};
   function lancer(conteneur, module, seance, rappels) {
     const exercices = aplatir(seance);
     const phasesPresentes = D6.PHASES.filter(p => exercices.some(e => e.phase === p.id));
-    const etat = { index: 0, essais: 0, erreurs: {}, reussisPremierCoup: 0, nbNotes: 0, debut: Date.now() };
+    const etat = { index: 0, essais: 0, erreurs: {}, reussisPremierCoup: 0, nbNotes: 0, debut: Date.now(), detail: [], erreursExercice: [] };
+    // Détail de chaque exercice noté, pour l'onglet « Exercices » du fichier Excel du professeur
+    const noterExercice = resultat => {
+      const { phase, ex } = exercices[etat.index];
+      etat.detail.push({ numero: etat.index + 1, phase, type: ex.type, consigne: oral(ex.consigne).slice(0, 120), resultat, essais: etat.essais, erreurs: etat.erreursExercice.slice() });
+    };
     // Suivi en direct par le professeur (mode classe) : on signale chaque étape importante
     const signaler = evt => { if (rappels.surEvenement) rappels.surEvenement(evt); };
 
@@ -84,8 +89,9 @@ window.D6 = window.D6 || {};
       const def = D6.activites[ex.type];
       if (!def) throw new Error('Activité inconnue : ' + ex.type);
       etat.essais = 0;
+      etat.erreursExercice = [];
       majProgression(phase);
-      signaler({ type: 'exercice', phase: D6.phase(phase).nom, exercice: etat.index + 1, total: exercices.length });
+      signaler({ type: 'exercice', phase: D6.phase(phase).nom, phaseId: phase, phases: phasesPresentes.map(p => p.id), exercice: etat.index + 1, total: exercices.length });
       vider(carte);
       carte.className = 'carte-exercice phase-' + phase;
 
@@ -127,6 +133,7 @@ window.D6 = window.D6 || {};
         if (res.ok) {
           etat.nbNotes += 1;
           if (etat.essais === 0) etat.reussisPremierCoup += 1;
+          noterExercice(etat.essais === 0 ? 'premier' : 'apres');
           signaler({ type: 'reussite' });
           const plus = instance.reussite ? instance.reussite() : null;
           terminer('succes', [choisir(BRAVO) + ' '].concat(plus || []));
@@ -134,9 +141,11 @@ window.D6 = window.D6 || {};
         }
         etat.essais += 1;
         etat.erreurs[res.erreur] = (etat.erreurs[res.erreur] || 0) + 1;
+        if (res.erreur) etat.erreursExercice.push(res.erreur);
         signaler({ type: 'essai', erreur: res.erreur });
         if (etat.essais >= ESSAIS_MAX) {
           etat.nbNotes += 1;
+          noterExercice('solution');
           signaler({ type: 'solution' });
           terminer('solution', ['Regardez bien la réponse. '].concat(instance.solution() || []));
         } else if (etat.essais === 2 && instance.aide) {
@@ -158,6 +167,7 @@ window.D6 = window.D6 || {};
         erreurs: etat.erreurs,
         reussisPremierCoup: etat.reussisPremierCoup,
         nbExercices: etat.nbNotes,
+        exercices: etat.detail,
         duree: Math.round((Date.now() - etat.debut) / 1000)
       });
     }

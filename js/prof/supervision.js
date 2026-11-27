@@ -21,6 +21,8 @@
     let minuterie = null;
     let selection = null;
     let dernieresDonnees = null;
+    let tri = 'aide';
+    let erreurOuverte = null;
     const dejaAider = new Set();
 
     const zAdresse = el('div', { class: 'bandeau-adresse' });
@@ -38,7 +40,8 @@
       zMessage, zAdresse, zChiffres, zAider, zFiltre,
       el('p', { class: 'muet', text: 'Cliquez sur un élève pour voir le détail ou lui envoyer un message.' }),
       zGrille, zDetail,
-      el('h2', { text: 'Erreurs les plus fréquentes depuis le lancement' }), zErreurs, grand
+      el('h2', { text: 'Erreurs les plus fréquentes des séances en cours' }),
+      el('p', { class: 'muet', text: 'Cliquez sur une erreur pour voir les élèves qui la font.' }), zErreurs, grand
     ]));
 
     function afficherAdresse(adresses) {
@@ -72,17 +75,21 @@
     function majVue(d) {
       const seuils = d.config.seuils;
       const directParId = new Map((d.direct || []).map(x => [x.id, x]));
-      const lignes = E.trierEleves(d.eleves.filter(x => !E.filtre.classeId || x.classeId === E.filtre.classeId))
+      const lignes = trier(E.trierEleves(d.eleves.filter(x => !E.filtre.classeId || x.classeId === E.filtre.classeId))
         .map(eleve => {
           const direct = directParId.get(eleve.id) || null;
           return { eleve, direct, etat: E.etatEleve(direct, seuils, d.maintenant) };
-        });
+        }));
 
       const compte = code => lignes.filter(l => l.etat.code === code).length;
       const connectes = lignes.filter(l => !['absent', 'deconnecte'].includes(l.etat.code)).length;
+      const enSeance = lignes.filter(l => l.direct && l.direct.seanceId && l.direct.notes && !['absent', 'deconnecte'].includes(l.etat.code));
+      const notes = enSeance.reduce((t, l) => t + l.direct.notes, 0), reussis = enSeance.reduce((t, l) => t + l.direct.reussis, 0);
+      const tauxClasse = notes ? reussis / notes : null;
       vider(zChiffres).append(
         chiffre('Connectés', `${connectes} / ${lignes.length}`),
-        chiffre('À aider', compte('aide'), compte('aide') ? 'chiffre-alerte' : ''),
+        chiffre('Réussite de la classe', tauxClasse === null ? '·' : D6.bilans.pourcent(tauxClasse), tauxClasse === null ? '' : 'chiffre-taux taux-' + D6.bilans.niveau(tauxClasse)),
+        chiffre('À aider', compte('aide'), compte('aide') ? 'chiffre-danger' : ''),
         chiffre('Inactifs', compte('inactif'), compte('inactif') ? 'chiffre-alerte' : ''),
         chiffre('Séance terminée', compte('fini'), 'chiffre-ok')
       );
@@ -111,32 +118,71 @@
       }
       lignes.forEach(l => zGrille.appendChild(tuile(l)));
 
-      const erreurs = Object.keys(d.erreursSeance || {}).map(t => ({ t, n: d.erreursSeance[t] })).sort((a, b) => b.n - a.n).slice(0, 8);
-      const max = erreurs.length ? erreurs[0].n : 1;
-      vider(zErreurs).appendChild(erreurs.length
-        ? el('ul', { class: 'barres-erreurs' }, erreurs.map(x => {
-          const barre = el('span', { class: 'barre-erreur' });
-          barre.style.width = Math.round(100 * x.n / max) + '%';
-          return el('li', {}, [el('span', { text: D6.libelleErreur(x.t) }), el('span', { class: 'piste' }, barre), el('strong', { text: x.n })]);
-        }))
-        : el('p', { class: 'muet', text: 'Aucune erreur pour le moment.' }));
+      afficherErreurs(lignes);
 
       if (selection) majDetail(lignes.find(l => l.eleve.id === selection));
     }
 
+    function trier(lignes) {
+      const ORDRE = { aide: 0, inactif: 1, ok: 2, menu: 3, fini: 4, deconnecte: 5, absent: 6 };
+      const avance = l => (l.etat.code === 'fini' ? 2 : l.direct && l.direct.total ? l.direct.exercice / l.direct.total : -1);
+      if (tri === 'aide') return lignes.slice().sort((a, b) => ORDRE[a.etat.code] - ORDRE[b.etat.code]);
+      if (tri === 'avancement') return lignes.slice().sort((a, b) => avance(b) - avance(a));
+      return lignes;
+    }
+
+    // Erreurs des séances en cours (élèves affichés), avec les élèves qui les font
+    function afficherErreurs(lignes) {
+      const parType = new Map();
+      lignes.forEach(l => Object.entries((l.direct && l.direct.seanceId && l.direct.erreursCompte) || {}).forEach(([t, n]) => {
+        if (!parType.has(t)) parType.set(t, { t, n: 0, eleves: [] });
+        const x = parType.get(t);
+        x.n += n;
+        x.eleves.push(`${E.nomComplet(l.eleve)} (${n})`);
+      }));
+      const erreurs = [...parType.values()].sort((a, b) => b.eleves.length - a.eleves.length || b.n - a.n).slice(0, 8);
+      const max = erreurs.length ? Math.max(...erreurs.map(x => x.eleves.length)) : 1;
+      vider(zErreurs).appendChild(erreurs.length
+        ? el('ul', { class: 'barres-erreurs' }, erreurs.map(x => {
+          const barre = el('span', { class: 'barre-erreur' });
+          barre.style.width = Math.round(100 * x.eleves.length / max) + '%';
+          const ouverte = erreurOuverte === x.t;
+          const b = E.bouton(D6.libelleErreur(x.t), () => { erreurOuverte = ouverte ? null : x.t; afficherErreurs(lignes); }, 'btn-lien', { 'aria-expanded': String(ouverte) });
+          return el('li', {}, [b, el('span', { class: 'piste' }, barre), el('strong', { text: `${x.eleves.length} ${x.eleves.length > 1 ? 'élèves' : 'élève'}` }),
+            ouverte ? el('p', { class: 'eleves-erreur', text: x.eleves.sort((a, c) => a.localeCompare(c, 'fr')).join(', ') }) : null]);
+        }))
+        : el('p', { class: 'muet', text: 'Aucune erreur pour le moment.' }));
+    }
+
+    // Les étapes de la séance en petits segments : faites, en cours, à venir
+    function etapes(direct, etat) {
+      if (!direct || !direct.seanceId || !direct.phases || !direct.phases.length) return null;
+      const rang = etat.code === 'fini' ? direct.phases.length : direct.phases.indexOf(direct.phaseId);
+      return el('span', { class: 'etapes-tuile', 'aria-hidden': 'true' }, direct.phases.map((p, i) =>
+        el('span', { class: 'etape-tuile' + (i < rang ? ' faite' : i === rang ? ' en-cours' : ''), title: (D6.phase(p) || {}).nom || p })));
+    }
+
     function tuile(l) {
       const { eleve, direct, etat } = l;
-      const barre = el('span', { class: 'barre-remplie' });
-      barre.style.width = direct && direct.total ? Math.round(100 * (etat.code === 'fini' ? 1 : (direct.exercice - 1) / direct.total)) + '%' : '0';
       let ligne = etat.code === 'absent' ? 'Pas connecté aujourd\'hui' : '';
       if (direct && direct.seanceId) ligne = `${direct.seanceTitre} · ${direct.phase} · ${direct.exercice}/${direct.total}`;
       if (etat.code === 'fini' && direct) ligne = direct.seanceTitre;
+      const taux = direct && direct.seanceId && direct.notes ? direct.reussis / direct.notes : null;
       const res = direct && eleve.resultats[direct.seanceId];
       const msg = direct && direct.dernierMessage;
+      // Pour un élève à aider : sa dernière erreur, et combien de fois il l'a faite dans cette séance
+      const derniere = direct && direct.dernieresErreurs.length ? direct.dernieresErreurs[direct.dernieresErreurs.length - 1] : null;
+      const alerte = etat.code === 'aide' && derniere ? `${D6.libelleErreur(derniere)} (${(direct.erreursCompte || {})[derniere] || 1} fois)` : etat.code === 'inactif' ? etat.raison : '';
       const t = el('button', { type: 'button', class: `tuile-eleve etat-${etat.code}` + (selection === eleve.id ? ' choisie' : ''), 'aria-pressed': String(selection === eleve.id) }, [
-        el('span', { class: 'tuile-haut' }, [el('span', { class: 'tuile-nom', text: E.nomComplet(eleve) }), el('span', { class: 'pastille', text: etat.libelle })]),
-        el('span', { class: 'barre' }, barre),
+        el('span', { class: 'tuile-haut' }, [
+          el('span', { class: 'tuile-nom', text: E.nomComplet(eleve) }),
+          etat.code === 'ok' && taux !== null
+            ? el('span', { class: 'pastille pastille-taux taux-' + D6.bilans.niveau(taux), text: D6.bilans.pourcent(taux), title: 'Réussis du premier coup dans cette séance' })
+            : el('span', { class: 'pastille', text: etat.libelle + (taux !== null && !['absent', 'deconnecte'].includes(etat.code) ? ' · ' + D6.bilans.pourcent(taux) : '') })
+        ]),
+        etapes(direct, etat),
         el('span', { class: 'tuile-ligne', text: ligne }),
+        alerte ? el('span', { class: 'tuile-alerte', text: alerte }) : null,
         etat.code === 'fini' && res ? el('span', { class: 'tuile-ligne' }, E.etoiles(res.dernier)) : null,
         msg ? el('span', { class: 'tuile-message', text: msg.lu ? 'Message lu' : 'Message envoyé, pas encore lu' }) : null
       ]);
@@ -204,7 +250,11 @@
         const premier = !dernieresDonnees;
         dernieresDonnees = d;
         if (premier) {
-          vider(zFiltre).append(el('label', { text: 'Classe : ' }), E.selectClasse(d.config.classes, () => majVue(dernieresDonnees)));
+          const choixTri = el('select', { 'aria-label': 'Ordre des élèves' }, [['aide', "À aider d'abord"], ['alpha', 'Ordre alphabétique'], ['avancement', "Les plus avancés d'abord"]]
+            .map(([v, t]) => el('option', { value: v, text: t, selected: v === tri })));
+          choixTri.addEventListener('change', () => { tri = choixTri.value; majVue(dernieresDonnees); });
+          vider(zFiltre).append(el('label', { text: 'Classe : ' }), E.selectClasse(d.config.classes, () => majVue(dernieresDonnees)),
+            el('label', { text: 'Trier : ' }), choixTri);
         }
         majVue(d);
       } catch (e) { zMessage.textContent = e.message; }

@@ -128,6 +128,22 @@ function creerDepot(dossier) {
 
   function nombre(v, max) { const x = Number(v); return Number.isFinite(x) && x >= 0 && x <= max ? Math.round(x) : 0; }
 
+  // Détail de chaque exercice noté (envoyé par le navigateur de l'élève, donc vérifié champ par champ)
+  const PHASES = new Set(['decouvrir', 'representer', 'ecrire', 'entrainer', 'defi']);
+  const RESULTATS = new Set(['premier', 'apres', 'solution']);
+  function exercicesPropres(liste) {
+    if (!Array.isArray(liste)) return [];
+    return liste.slice(0, 200).filter(x => x && typeof x === 'object' && RESULTATS.has(x.resultat)).map(x => ({
+      numero: nombre(x.numero, 500),
+      phase: PHASES.has(x.phase) ? x.phase : '',
+      type: /^[a-z0-9\-]{1,30}$/i.test(String(x.type)) ? String(x.type) : '',
+      consigne: nettoyer(String(x.consigne || '').replace(/[\u0000-\u001f\u007f]/g, ' ')).slice(0, 120),
+      resultat: x.resultat,
+      essais: nombre(x.essais, 10),
+      erreurs: (Array.isArray(x.erreurs) ? x.erreurs : []).slice(0, 5).filter(t => /^[a-z0-9\-]{1,40}$/i.test(String(t))).map(String)
+    }));
+  }
+
   function enregistrerResultat(eleveId, seanceId, seanceTitre, bilan) {
     const e = eleves[eleveId];
     exiger(e, 'Élève inconnu.');
@@ -141,7 +157,7 @@ function creerDepot(dossier) {
       seanceTitre: nettoyer(seanceTitre).slice(0, 80),
       etoiles: Math.min(3, Math.max(1, nombre(bilan.etoiles, 3))),
       reussisPremierCoup: nombre(bilan.reussisPremierCoup, 500), nbExercices: nombre(bilan.nbExercices, 500),
-      duree: nombre(bilan.duree, 86400), erreurs
+      duree: nombre(bilan.duree, 86400), erreurs, exercices: exercicesPropres(bilan.exercices)
     };
     fs.appendFileSync(chemin('historique.jsonl'), JSON.stringify(ligne) + '\n', 'utf8');
     const avant = (e.resultats || {})[ligne.seanceId] || { meilleur: 0, essais: 0 };

@@ -2,6 +2,14 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Supervision, résultats et classeur Excel
+
+### Ajouté
+- Supervision : vignettes à bord coloré (vert, rouge pour « À aider », jaune pour « Inactif »), étapes de la séance en petits segments, taux de réussite en direct pour chaque élève, dernière erreur d'un élève à aider (« Place mal la virgule… (9 fois) »), compteur « Réussite de la classe », tri (à aider d'abord, alphabétique, avancement), erreurs fréquentes cliquables avec la liste des élèves concernés.
+- Résultats : un tableau par module avec le taux de réussite du premier coup en couleur (80 % ou plus, de 50 à 79 %, moins de 50 %), la moyenne de chaque élève sur le module et la moyenne de la classe par séance ; bloc « À retravailler en classe » ; fiche élève avec les chiffres clés et la progression d'un essai à l'autre.
+- Classeur Excel (.xlsx, s'ouvre aussi dans LibreOffice) à cinq onglets : Synthèse, Par séance, Séances, Exercices (une ligne par exercice : étape, consigne, résultat, erreurs), Erreurs. Il remplace les deux fichiers CSV, y compris en mode autonome.
+- Chaque séance terminée enregistre le détail de ses exercices (vérifié par le serveur). Les séances faites avant cette version n'ont que leur bilan.
+
 ## 2026-11-27 · Module 5 complet
 
 ### Supprimé

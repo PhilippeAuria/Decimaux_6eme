@@ -4,6 +4,7 @@ const crypto = require('crypto');
 
 const MESSAGE_MAX = 200;
 const EVENEMENTS = new Set(['seance', 'exercice', 'essai', 'reussite', 'solution', 'fin', 'quitter']);
+const PHASES = new Set(['decouvrir', 'representer', 'ecrire', 'entrainer', 'defi']);
 
 function creerDirect(horloge) {
   const maintenant = horloge || (() => Date.now());
@@ -11,7 +12,7 @@ function creerDirect(horloge) {
   const erreursSeance = {};
 
   function etat(id) {
-    if (!etats.has(id)) etats.set(id, { presence: 0, derniereAction: 0, seanceId: null, seanceTitre: '', phase: '', exercice: 0, total: 0, debutExercice: 0, essaisExercice: 0, erreursSansReussite: 0, termine: false, dernieresErreurs: [], messages: [] });
+    if (!etats.has(id)) etats.set(id, { presence: 0, derniereAction: 0, seanceId: null, seanceTitre: '', phase: '', phaseId: '', phases: [], exercice: 0, total: 0, debutExercice: 0, essaisExercice: 0, erreursSansReussite: 0, notes: 0, reussis: 0, erreursCompte: {}, termine: false, dernieresErreurs: [], messages: [] });
     return etats.get(id);
   }
 
@@ -31,9 +32,10 @@ function creerDirect(horloge) {
     const t = maintenant();
     e.presence = t;
     e.derniereAction = t;
-    if (evt.type === 'seance') Object.assign(e, { seanceId: texteCourt(evt.seanceId, 20), seanceTitre: texteCourt(evt.seanceTitre, 80), termine: false, dernieresErreurs: [], erreursSansReussite: 0 });
+    if (evt.type === 'seance') Object.assign(e, { seanceId: texteCourt(evt.seanceId, 20), seanceTitre: texteCourt(evt.seanceTitre, 80), termine: false, dernieresErreurs: [], erreursSansReussite: 0, notes: 0, reussis: 0, erreursCompte: {}, phaseId: '', phases: [] });
     if (evt.type === 'exercice') {
-      Object.assign(e, { phase: texteCourt(evt.phase, 30), exercice: Number(evt.exercice) || 0, total: Number(evt.total) || 0, debutExercice: t, essaisExercice: 0, termine: false });
+      const phases = Array.isArray(evt.phases) ? evt.phases.filter(x => PHASES.has(x)).slice(0, 5) : e.phases;
+      Object.assign(e, { phase: texteCourt(evt.phase, 30), phaseId: PHASES.has(evt.phaseId) ? evt.phaseId : '', phases, exercice: Number(evt.exercice) || 0, total: Number(evt.total) || 0, debutExercice: t, essaisExercice: 0, termine: false });
     }
     if (evt.type === 'essai') {
       e.essaisExercice += 1;
@@ -42,10 +44,16 @@ function creerDirect(horloge) {
       if (type) {
         erreursSeance[type] = (erreursSeance[type] || 0) + 1;
         e.dernieresErreurs = e.dernieresErreurs.concat([type]).slice(-5);
+        if (Object.keys(e.erreursCompte).length < 50 || e.erreursCompte[type]) e.erreursCompte = Object.assign({}, e.erreursCompte, { [type]: (e.erreursCompte[type] || 0) + 1 });
       }
     }
     // Les erreurs s'accumulent tant que l'élève ne réussit pas un exercice du premier coup
     if (evt.type === 'reussite' && e.essaisExercice === 0) e.erreursSansReussite = 0;
+    // Taux de réussite en direct : exercices réussis du premier coup sur exercices notés
+    if (evt.type === 'reussite' || evt.type === 'solution') {
+      e.notes += 1;
+      if (evt.type === 'reussite' && e.essaisExercice === 0) e.reussis += 1;
+    }
     if (evt.type === 'reussite' || evt.type === 'solution') e.debutExercice = 0;
     if (evt.type === 'fin') Object.assign(e, { termine: true, debutExercice: 0 });
     if (evt.type === 'quitter') Object.assign(e, { seanceId: null, seanceTitre: '', phase: '', debutExercice: 0 });
@@ -71,7 +79,7 @@ function creerDirect(horloge) {
     const liste = [];
     etats.forEach((e, id) => liste.push({
       id, presence: e.presence, derniereAction: e.derniereAction, seanceId: e.seanceId, seanceTitre: e.seanceTitre,
-      phase: e.phase, exercice: e.exercice, total: e.total, debutExercice: e.debutExercice, essaisExercice: e.essaisExercice, erreursSansReussite: e.erreursSansReussite,
+      phase: e.phase, phaseId: e.phaseId, phases: e.phases, exercice: e.exercice, total: e.total, notes: e.notes, reussis: e.reussis, erreursCompte: Object.assign({}, e.erreursCompte), debutExercice: e.debutExercice, essaisExercice: e.essaisExercice, erreursSansReussite: e.erreursSansReussite,
       termine: e.termine, dernieresErreurs: e.dernieresErreurs,
       dernierMessage: e.messages.length ? e.messages[e.messages.length - 1] : null
     }));

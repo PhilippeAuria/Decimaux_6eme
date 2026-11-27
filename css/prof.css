@@ -26,8 +26,8 @@
 .chiffre-ok{background:var(--vert-fond);color:var(--vert);}
 .chiffre-ok .chiffre-libelle{color:var(--vert);}
 
-.zone-aider:not(:empty){border:2px solid var(--jaune);background:var(--jaune-fond);border-radius:12px;padding:6px 16px 10px;margin-bottom:16px;}
-.zone-aider h2{margin:.4em 0;color:var(--jaune);}
+.zone-aider:not(:empty){border:2px solid var(--rouge);background:var(--rouge-fond);border-radius:12px;padding:6px 16px 10px;margin-bottom:16px;}
+.zone-aider h2{margin:.4em 0;color:var(--rouge);}
 .liste-aider{margin:0;padding-left:1.2em;line-height:1.9;}
 
 .ligne-filtre{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;}
@@ -44,11 +44,58 @@
 .tuile-message{font-size:.85rem;font-weight:600;color:var(--accent);}
 .tuile-eleve .barre{display:block;height:8px;}
 .tuile-eleve .barre-remplie{background:var(--accent);}
-.etat-aide,.etat-inactif{border-color:var(--jaune);background:var(--jaune-fond);}
-.etat-aide .pastille,.etat-inactif .pastille{background:var(--jaune);color:var(--surface);}
+.tuile-eleve{border-left-width:7px;}
+.etat-ok{border-left-color:var(--vert);}
+.etat-aide{border-color:var(--rouge);background:var(--rouge-fond);}
+.etat-aide .pastille{background:var(--rouge);color:var(--surface);}
+.etat-inactif{border-color:var(--jaune);background:var(--jaune-fond);}
+.etat-inactif .pastille{background:var(--jaune);color:var(--surface);}
+.etat-fini{border-left-color:var(--vert);}
 .etat-fini .pastille{background:var(--vert-fond);color:var(--vert);}
-.etat-fini .barre-remplie{background:var(--vert);}
+.etat-menu{border-left-color:var(--accent);}
 .etat-absent,.etat-deconnecte{opacity:.6;}
+.tuile-alerte{font-size:.88rem;font-weight:700;color:var(--rouge);}
+.etat-inactif .tuile-alerte{color:var(--jaune);}
+.etapes-tuile{display:flex;gap:3px;margin:2px 0;}
+.etape-tuile{flex:1;height:7px;border-radius:4px;background:var(--surface2);border:1px solid var(--bord);}
+.etape-tuile.faite{background:var(--vert);border-color:var(--vert);}
+.etape-tuile.en-cours{background:var(--accent);border-color:var(--accent);}
+.etat-aide .etape-tuile.en-cours{background:var(--rouge);border-color:var(--rouge);}
+.etat-inactif .etape-tuile.en-cours{background:var(--jaune);border-color:var(--jaune);}
+
+/* Taux de réussite : vert (80 % ou plus), orange (50 à 79 %), rouge (moins de 50 %) */
+.taux-haut{background:var(--vert-fond);color:var(--vert);}
+.taux-moyen{background:var(--jaune-fond);color:var(--jaune);}
+.taux-bas{background:var(--rouge-fond);color:var(--rouge);}
+.pastille.taux-haut,.pastille.taux-moyen,.pastille.taux-bas{font-size:.9rem;}
+.chiffre-taux .chiffre-libelle{color:inherit;}
+.chiffre-danger{background:var(--rouge-fond);color:var(--rouge);}
+.chiffre-danger .chiffre-libelle{color:var(--rouge);}
+.puce{display:inline-block;font-size:.85rem;font-weight:700;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;}
+.legende-taux{color:var(--doux);font-size:.92rem;}
+.choix-module{margin:6px 0 4px;}
+.choix-module .onglet[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-texte);}
+.tableau-taux th,.tableau-taux td{text-align:center;}
+.tableau-taux tbody th,.tableau-taux tfoot th{text-align:left;white-space:nowrap;}
+.th-seance{font-size:.88rem;font-weight:600;min-width:110px;}
+.code-seance{display:inline-block;font-weight:800;color:var(--accent);}
+.case-taux{min-width:90px;}
+.taux-valeur{display:block;font-size:1.15rem;font-weight:800;}
+.taux-details{display:block;font-size:.8rem;white-space:nowrap;}
+.tableau-taux .case-taux .etoiles{font-size:.95rem;}
+.taux-vide{background:var(--surface);}
+.case-moyenne{font-weight:800;font-size:1.05rem;}
+.tableau-taux tfoot th,.tableau-taux tfoot td{border-top:3px solid var(--bord);}
+.classe-ligne{font-size:.85rem;}
+.bloc-retravailler{margin-top:18px;}
+.liste-retravailler{list-style:none;padding:0;margin:0;}
+.liste-retravailler li{padding:8px 0;border-bottom:1px solid var(--bord);}
+.liste-retravailler li:has(> .retravailler-erreur){display:flex;justify-content:space-between;gap:12px;}
+.liste-retravailler summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;}
+.liste-retravailler details p{margin:6px 0 0 1.2em;}
+.retravailler-erreur{font-weight:600;}
+.retravailler-nombre{color:var(--doux);white-space:nowrap;}
+.eleves-erreur{grid-column:1/-1;margin:0 0 6px;color:var(--doux);font-size:.92rem;}
 
 .detail-eleve:not(:empty){margin-top:16px;background:var(--surface);border-radius:var(--rayon);padding:14px 18px;box-shadow:var(--ombre);border-left:6px solid var(--accent);}
 .detail-eleve h2{margin-top:.2em;}
@@ -79,3 +126,6 @@
   .ligne-seuil{grid-template-columns:1fr 90px;}
   .barres-erreurs li{grid-template-columns:1fr 60px 30px;}
 }
+.barres-erreurs .btn-lien{justify-self:start;text-align:left;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.tableau-defile + h3{margin-top:20px;}

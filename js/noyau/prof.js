@@ -96,9 +96,8 @@ window.D6 = window.D6 || {};
       el('p', {}, el('a', { href: 'installation/fiche-installation.html', target: '_blank', rel: 'noopener', text: 'Lire la fiche d\'installation' })),
       el('h2', { text: 'Outils' }),
       el('div', { class: 'actions actions-gauche' }, [
-        bouton('Exporter la synthèse (CSV)', () => D6.exports.telecharger(D6.exports.nomFichier('synthese', classeFiltre), D6.exports.synthese(eleves))),
-        bouton('Exporter le détail (CSV)', () => D6.exports.telecharger(D6.exports.nomFichier('detail', classeFiltre),
-          D6.exports.detail(eleves, D6.exports.historiqueDepuisResultats(eleves)))),
+        bouton('Télécharger le classeur Excel', () => D6.exports.telecharger(D6.exports.nomFichier(classeFiltre),
+          D6.exports.classeur(eleves, D6.exports.historiqueDepuisResultats(eleves)))),
         bouton('Changer le code professeur', changerCode),
         bouton('Effacer toutes les données de ce poste', effacerTout, 'btn-danger'),
         bouton('Quitter l\'espace professeur', retourEleve, 'btn-primaire')

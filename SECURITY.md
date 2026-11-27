@@ -17,7 +17,7 @@ Comprendre les décimaux est une suite de fichiers statiques (HTML, CSS, JavaScr
 | Données du mode classe | Fichiers `config.json`, `eleves.json` et `historique.jsonl` dans `Documents\Decimaux 6eme\resultats` du PC du professeur. Écriture sûre (fichier temporaire puis renommage). Le serveur refuse de servir les dossiers `serveur`, `donnees`, `tests`, `installation` et les fichiers cachés, ainsi que tout chemin qui sort du dossier de l'appli. Taille des requêtes limitée à 64 Ko, saisies vérifiées (noms, classes, nombres). |
 | Identification des élèves | En mode classe, un élève choisit son nom dans la liste de sa classe, sans mot de passe : c'est suffisant dans une salle surveillée, mais un élève peut se faire passer pour un autre. Le code de 4 lettres ne contient aucune donnée personnelle. |
 | Installateur | `installation/Installer Decimaux 6eme.bat` télécharge l'appli depuis ce dépôt de la Forge, et Node.js depuis nodejs.org (site officiel), en HTTPS. Tout est installé dans `Documents\Decimaux 6eme`, sans droits d'administrateur. Le lanceur vérifie `version.json` sur la Forge pour les mises à jour. |
-| Fichier exporté | L'export CSV est créé dans le navigateur, sans passer par le réseau. Les champs sont entre guillemets. |
+| Fichier exporté | Le classeur Excel est créé dans le navigateur, sans passer par le réseau. Les textes sont échappés pour le XML, sans aucune formule. |
 
 ## Politique de sécurité du contenu (CSP)
 

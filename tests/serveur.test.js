@@ -165,3 +165,48 @@ test('les données survivent à un redémarrage', async () => {
   assert.strictEqual(app2.depot.tousLesEleves()[0].prenom, 'Jade');
   assert.strictEqual(app2.depot.config().classes[0].nom, '6e5');
 });
+
+test('taux de réussite en direct et détail des exercices enregistré proprement', async () => {
+  const s = await demarrer();
+  try {
+    const cfg = await s.appel('POST', '/api/prof/config', { classes: [{ nom: '6e2' }] });
+    const classeId = cfg.donnees.config.classes[0].id;
+    const { eleve } = (await s.appel('POST', '/api/eleves/inscription', { nom: 'Leroy', prenom: 'Jade', classeId })).donnees;
+    const evt = corps => s.appel('POST', '/api/evenement', Object.assign({ eleveId: eleve.id }, corps));
+
+    await evt({ type: 'seance', seanceId: 'm4s7', seanceTitre: 'Multiplier deux décimaux' });
+    await evt({ type: 'exercice', phase: 'Je découvre', phaseId: 'decouvrir', phases: ['decouvrir', 'representer', 'pirate'], exercice: 1, total: 20 });
+    await evt({ type: 'reussite' });
+    await evt({ type: 'exercice', phase: 'Je découvre', phaseId: 'decouvrir', exercice: 2, total: 20 });
+    await evt({ type: 'essai', erreur: 'virgule-produit' });
+    await evt({ type: 'reussite' });
+    await evt({ type: 'exercice', phase: 'Je représente', phaseId: 'representer', exercice: 3, total: 20 });
+    await evt({ type: 'essai', erreur: 'virgule-produit' });
+    await evt({ type: 'essai', erreur: 'virgule-produit' });
+    await evt({ type: 'essai', erreur: 'compte-carres' });
+    await evt({ type: 'solution' });
+    const suivi = (await s.appel('GET', '/api/prof/etat')).donnees.direct.find(e => e.id === eleve.id);
+    assert.deepStrictEqual([suivi.notes, suivi.reussis], [3, 1], 'seul le premier exercice est réussi du premier coup');
+    assert.deepStrictEqual(suivi.phases, ['decouvrir', 'representer'], 'une étape inconnue est ignorée');
+    assert.strictEqual(suivi.phaseId, 'representer');
+    assert.deepStrictEqual(suivi.erreursCompte, { 'virgule-produit': 3, 'compte-carres': 1 });
+
+    await evt({ type: 'seance', seanceId: 'm4s8', seanceTitre: 'Estimer' });
+    const remis = (await s.appel('GET', '/api/prof/etat')).donnees.direct.find(e => e.id === eleve.id);
+    assert.deepStrictEqual([remis.notes, remis.reussis, Object.keys(remis.erreursCompte).length], [0, 0, 0], 'tout repart de zéro à la séance suivante');
+
+    const exercices = [
+      { numero: 1, phase: 'decouvrir', type: 'aire', consigne: 'Tracez un rectangle\u0007 de 0,3 sur 0,4.', resultat: 'premier', essais: 0, erreurs: [] },
+      { numero: 2, phase: 'pirate', type: '<script>', consigne: 'x'.repeat(500), resultat: 'apres', essais: 1, erreurs: ['virgule-produit', 'mauvais type!'] },
+      { numero: 3, resultat: 'triche', essais: 0 },
+      'pas un objet'
+    ];
+    const bilan = { etoiles: 2, reussisPremierCoup: 1, nbExercices: 2, duree: 600, erreurs: { 'virgule-produit': 1 }, exercices };
+    await s.appel('POST', '/api/resultats', { eleveId: eleve.id, seanceId: 'm4s7', seanceTitre: 'Multiplier deux décimaux', bilan });
+    const ligne = (await s.appel('GET', '/api/prof/resultats')).donnees.historique[0];
+    assert.strictEqual(ligne.exercices.length, 2, 'les exercices invalides sont écartés');
+    assert.strictEqual(ligne.exercices[0].consigne, 'Tracez un rectangle de 0,3 sur 0,4.');
+    assert.deepStrictEqual([ligne.exercices[1].phase, ligne.exercices[1].type, ligne.exercices[1].consigne.length], ['', '', 120]);
+    assert.deepStrictEqual(ligne.exercices[1].erreurs, ['virgule-produit']);
+  } finally { await s.fermer(); }
+});
