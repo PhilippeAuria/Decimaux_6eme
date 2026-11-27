@@ -2,6 +2,14 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 4, séance 1 « Additionner avec les jetons »
+
+### Ajouté
+- Module 4, séance 1 « Additionner avec les jetons » : 2,7 + 1,5 ; 3,46 + 2,38 et 1,85 + 0,67 (deux échanges) avec les jetons ; 0,4 + 0,35 dans le grand carré ; 1,45 € + 0,98 € avec les pièces ; Tom (2,7 + 1,5 = 3,12) ; additions écrites ; défis avec des 9.
+- Tableau à jetons : mode « opération » (un bouton ajoute ou enlève d'un coup les jetons du second nombre, puis échanges et écriture du résultat).
+- Exercice « calcul » : addition ou soustraction écrite, correction détaillée rang par rang avec les retenues ; deux erreurs suivies : oublier une retenue, ne pas aligner les virgules.
+- Plateau d'échanges : écriture du total en nombre à virgule (en euros pour la monnaie).
+
 ## 2026-11-27 · Module 3, séance 8 « Arrondir » (module 3 complet)
 
 ### Ajouté

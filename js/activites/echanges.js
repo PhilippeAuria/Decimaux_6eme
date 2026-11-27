@@ -2,7 +2,8 @@
 // ou avec des pièces de 1 euro, 10 centimes et 1 centime. On échange 1 contre 10 dans les deux sens.
 // Exercice : { type: 'echanges', theme: 'carre' ou 'monnaie', depart: [unites, dixiemes, centiemes],
 //              but: 'reduire' (le moins de pièces possible) ou { retirer: niveau (0, 1 ou 2), nombre },
-//              ecrire: 'centiemes' ou 'dixiemes' (fraction à écrire à la fin), consigne, apres }
+//              ecrire: 'centiemes' ou 'dixiemes' (fraction à écrire à la fin), 'rangs', ou 'decimal' (nombre à virgule,
+//              en euros pour la monnaie), consigne, apres }
 'use strict';
 (function (D6) {
   const { el, svg, vider, pluriel, melanger } = D6.outils;
@@ -99,6 +100,7 @@
 
       // Écriture « … unités, … dixièmes et … centièmes » (ecrire: 'rangs') : une case par niveau visible
       if (ex.ecrire === 'rangs') return phraseRangs();
+      if (ex.ecrire === 'decimal') return phraseDecimal();
 
       // Fraction à écrire à la fin
       const den = ex.ecrire === 'dixiemes' ? 10 : 100;
@@ -158,6 +160,36 @@
           return ['En tout : ', { f: [attendu(), den] }, fin === ' d\'euro.' ? ' d\'euro. ' : '. '].concat(ex.apres || []);
         }
       };
+
+      // Nombre à virgule : on fait les échanges, puis on écrit le total avec les étiquettes
+      function phraseDecimal() {
+        const vise = retirer ? total() - retirer.nombre * VALEUR[retirer.niveau] : total();
+        const texte = theme === 'monnaie' ? D6.decimaux.decimal(vise, 100) : D6.decimaux.valeurTexte(0, vise, 100);
+        const saisie = D6.decimaux.saisie(zone, texte, { avant: retirer ? 'Il reste ' : 'En tout : ', apres: theme === 'monnaie' ? ' €' : '' });
+        const reduit = () => !visibles.some((i, j) => j > 0 && n[i] >= 10);
+        return {
+          verifier() {
+            if (retirer && retires < retirer.nombre) return { vide: true, message: `Enlevez ${retirer.nombre} ${pluriel(retirer.nombre, noms[retirer.niveau][0], noms[retirer.niveau][1])}.` };
+            if (!retirer && !reduit()) return { ok: false, erreur: 'echange', message: 'On peut encore échanger 10 pièces contre une seule : faites-le, puis lisez le plateau.' };
+            return saisie.verifier();
+          },
+          aide() {
+            return [theme === 'monnaie' ? '10 pièces de 1 centime valent 1 pièce de 10 centimes, et 10 pièces de 10 centimes valent 1 euro. Après les échanges, comptez les euros, puis les pièces de 10 centimes, puis celles de 1 centime.'
+              : '10 petits carrés valent une barre, et 10 barres valent une plaque. Après les échanges, comptez les plaques (unités), les barres (dixièmes) et les petits carrés (centièmes).'];
+          },
+          reussite() { fini = true; saisie.bloquer(); dessiner(); return ex.apres || null; },
+          solution() {
+            const reste = vise;
+            n[0] = Math.floor(reste / 100); n[1] = Math.floor(reste / 10) % 10; n[2] = reste % 10;
+            if (!visibles.includes(0)) { n[1] += n[0] * 10; n[0] = 0; }
+            if (retirer) retires = retirer.nombre;
+            saisie.solution();
+            fini = true;
+            dessiner();
+            return [`Après les échanges : ${texte}${theme === 'monnaie' ? ' €' : ''}. `].concat(ex.apres || []);
+          }
+        };
+      }
 
       // Décomposition : nombre de pièces de chaque sorte, une fois les échanges faits
       function phraseRangs() {

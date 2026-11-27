@@ -538,3 +538,6 @@ button.gn-chiffre.zero.zero-barre::after{content:"";position:absolute;left:8px;r
 body.sombre .tableau-comparer .colonne-juste{background:#1f4a2a;}
 .tableau-comparer td.chiffre-ajoute{color:var(--doux);font-weight:400;}
 .figures-signe{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;}
+
+/* Module 4 : opérations avec les jetons */
+.calcul-operation{text-align:center;font-size:1.6rem;font-weight:700;margin:8px 0;}
