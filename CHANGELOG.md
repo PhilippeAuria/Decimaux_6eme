@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 2, séance 5 « Décomposer » (module 2 complet)
+
+### Ajouté
+- Module 2, séance 5 « Décomposer une fraction décimale » : 23 barres à échanger en plaques (2 unités et 3 dixièmes), décomposer 23 dixièmes avec les bandes, plateau de barres et petits carrés, porte-monnaie à réduire, décomposer 347 centièmes ; Inès (2 + trois dixièmes) et Malik (23 unités) ; décomposer et recomposer jusqu'aux millièmes ; défis.
+- Exercice « rangs » (décomposer et recomposer en unités, dixièmes, centièmes, millièmes) ; phrase « … unités, … dixièmes et … centièmes » dans le plateau d'échanges.
+- Nouvelle erreur suivie : se tromper en décomposant en unités, dixièmes, centièmes.
+
 ## 2026-11-26 · Module 3, séance 1 « De la fraction à la virgule »
 
 ### Ajouté

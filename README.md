@@ -5,7 +5,7 @@ Décimaux 6ème accompagne les élèves de 6ème en difficulté, des fractions s
 🔗 **Utiliser en ligne :** https://auriaphilippe.forge.apps.education.fr/Decimaux_6eme/
 📄 Licence [GNU GPL v3](LICENSE) · 📜 [Nouveautés](CHANGELOG.md) · 🛡️ [Sécurité](SECURITY.md) · ♿ [Accessibilité](accessibilite.html)
 
-> **État : en construction.** Le module 1 « Fractions et partages » est complet (5 séances). Module 2 : les séances 1 « Les dixièmes », 2 « Les centièmes », 3 « Les échanges » et 4 « Les millièmes » sont complètes. Module 3 : la séance 1 « De la fraction à la virgule » est complète. Les autres séances sont annoncées et seront ajoutées une par une. Les autres séances sont annoncées et seront ajoutées une par une.
+> **État : en construction.** Le module 1 « Fractions et partages » est complet (5 séances). Le module 2 « Fractions décimales » est complet (5 séances). Module 3 : la séance 1 « De la fraction à la virgule » est complète. Les autres séances sont annoncées et seront ajoutées une par une. Les autres séances sont annoncées et seront ajoutées une par une.
 
 ## Pour quoi faire ?
 
@@ -107,7 +107,7 @@ js/noyau/                  Le moteur, qui ne change pas quand on ajoute du conte
   prof.js                  Espace professeur
   app.js                   Écrans de l'élève et réglages
 js/manipulations/          Objets virtuels (bande.js : tablette, ruban, bande ; droite.js : droite graduée, grenouille)
-js/activites/              Un fichier par type d'exercice (couper, colorier, choix, nommer, associer, retenir, assembler, decomposer, graduer, sauter, placer, lire, plier, distribuer, pizzas, reporter, convertir, curseur, grenouilles, superposer, comparer-parts, course, affiner, signe, ranger, replier, mur, deux-droites, completer, tirelire, verre, carre, monnaie, echanges, loupe, balance, tableau, glisse, virgule)
+js/activites/              Un fichier par type d'exercice (couper, colorier, choix, nommer, associer, retenir, assembler, decomposer, graduer, sauter, placer, lire, plier, distribuer, pizzas, reporter, convertir, curseur, grenouilles, superposer, comparer-parts, course, affiner, signe, ranger, replier, mur, deux-droites, completer, tirelire, verre, carre, monnaie, echanges, loupe, balance, tableau, glisse, virgule, rangs)
 js/modules/                Le contenu : un fichier par module, et un fichier par séance ajoutée (module1-seance2.js...)
 mentions-legales.html      Mentions légales
 accessibilite.html         Déclaration d'accessibilité

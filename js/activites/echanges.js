@@ -56,7 +56,7 @@
       let retires = 0;
       let fini = false;
       const total = () => n.reduce((s, c, i) => s + c * VALEUR[i], 0);
-      const visibles = [0, 1, 2].filter(i => ex.depart[i] > 0 || i > ex.depart.findIndex(c => c > 0));
+      const visibles = ex.niveaux || [0, 1, 2].filter(i => ex.depart[i] > 0 || i > ex.depart.findIndex(c => c > 0));
 
       const plateau = el('div', { class: 'plateau' });
       const boutons = el('div', { class: 'boutons-echanges' });
@@ -96,6 +96,9 @@
         actions.forEach(a => { a.b.disabled = fini || !a.possible(); });
       }
       dessiner();
+
+      // Écriture « … unités, … dixièmes et … centièmes » (ecrire: 'rangs') : une case par niveau visible
+      if (ex.ecrire === 'rangs') return phraseRangs();
 
       // Fraction à écrire à la fin
       const den = ex.ecrire === 'dixiemes' ? 10 : 100;
@@ -155,6 +158,50 @@
           return ['En tout : ', { f: [attendu(), den] }, fin === ' d\'euro.' ? ' d\'euro. ' : '. '].concat(ex.apres || []);
         }
       };
+
+      // Décomposition : nombre de pièces de chaque sorte, une fois les échanges faits
+      function phraseRangs() {
+        const RANGS = theme === 'monnaie' ? ['euros', 'pièces de 10 centimes', 'pièces de 1 centime'] : ['unités', 'dixièmes', 'centièmes'];
+        const reste = total();
+        const juste = visibles.map((i, j) => (j === 0 ? Math.floor(reste / VALEUR[i]) : Math.floor((reste % VALEUR[visibles[j - 1]]) / VALEUR[i])));
+        const cases = visibles.map(i => el('button', { type: 'button', class: 'emplacement', 'aria-label': RANGS[i] }));
+        const morceaux = [];
+        visibles.forEach((i, j) => {
+          if (j) morceaux.push(j === visibles.length - 1 ? ' et ' : ', ');
+          morceaux.push(cases[j], ' ' + RANGS[i]);
+        });
+        zone.appendChild(el('p', { class: 'phrase-trous' }, ['Cela fait '].concat(morceaux, ['.'])));
+        const reserve = el('div', { class: 'reserve', 'aria-label': 'Nombres à placer' });
+        zone.appendChild(reserve);
+        const valeurs = melanger([...new Set(juste.concat([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], ex.depart.filter(v => v > 9)))]);
+        const place = D6.placement({ reserve, emplacements: cases, infini: true, etiquettes: valeurs.map(v => ({ valeur: String(v), contenu: () => String(v) })) });
+        const val = e => { const v = place.valeur(e); return v === null ? null : Number(v); };
+        return {
+          verifier() {
+            if (visibles.some((i, j) => j > 0 && n[i] >= 10)) {
+              return { ok: false, erreur: 'echange', message: 'On peut encore échanger 10 pièces contre une seule : faites-le pour avoir le moins de pièces possible.' };
+            }
+            if (cases.some(c => val(c) === null)) return { vide: true, message: 'Complétez toutes les cases, avec 0 s\'il n\'y a rien.' };
+            const faux = cases.findIndex((c, j) => val(c) !== juste[j]);
+            if (faux < 0) return { ok: true };
+            return { ok: false, erreur: 'echange', message: `Comptez les ${RANGS[visibles[faux]]} sur le plateau, une fois les échanges faits.` };
+          },
+          aide() {
+            return ['Échangez chaque paquet de 10 pièces contre une pièce plus grande, puis comptez les pièces de chaque sorte.'];
+          },
+          reussite() { fini = true; place.bloquer(); dessiner(); return ex.apres || null; },
+          solution() {
+            visibles.forEach((i, j) => { n[i] = juste[j]; });
+            [0, 1, 2].filter(i => !visibles.includes(i)).forEach(i => { n[i] = 0; });
+            cases.forEach((c, j) => place.poser(c, juste[j]));
+            place.bloquer();
+            fini = true;
+            dessiner();
+            const morceauxSol = visibles.map((i, j) => `${juste[j]} ${RANGS[i]}`);
+            return ['Après les échanges : ', morceauxSol.slice(0, -1).join(', ') + ' et ' + morceauxSol[morceauxSol.length - 1], '. '].concat(ex.apres || []);
+          }
+        };
+      }
     }
   });
 })(window.D6);
