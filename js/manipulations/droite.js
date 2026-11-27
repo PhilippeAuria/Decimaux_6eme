@@ -46,6 +46,7 @@ window.D6 = window.D6 || {};
   //   max : nombre d'unités (la droite va de 0 à max) ; den : graduations par unité (0 ou 1 : seulement les entiers)
   //   visibles : graduations à dessiner (toutes par défaut) ; projections : pointillés au-dessus des graduations visibles
   //   marques : entiers écrits sous la droite (tous par défaut) ; etiquettes : fractions écrites sous les graduations
+  //   debut : nombre écrit sous la première graduation (0 par défaut) ; decimales : étiquettes en écriture décimale (0,1 ; 0,2...)
   //   numeros : espaces numérotés (aide) ; sauts : arcs de 0 jusqu'à la graduation sauts ; grenouille : sa graduation
   //   longueur : bande colorée de 0 jusqu'à cette graduation (curseur)
   //   trajets : [{ sauts, pas, classe, haut }] et grenouilles : [{ g, classe, monte }] : plusieurs grenouilles
@@ -85,7 +86,9 @@ window.D6 = window.D6 || {};
         racine.appendChild(svg('line', { x1: x(g), x2: x(g), y1: 0, y2: Y - 10, class: 'projection' }));
       }
       if (entier && marques.includes(g / den)) {
-        racine.appendChild(svg('text', { x: x(g), y: Y + 34, class: 'marque', 'text-anchor': 'middle' }, String(g / den)));
+        racine.appendChild(svg('text', { x: x(g), y: Y + 34, class: 'marque', 'text-anchor': 'middle' }, String((o.debut || 0) + g / den)));
+      } else if (o.etiquettes && !entier && o.decimales) {
+        racine.appendChild(svg('text', { x: x(g), y: Y + 28, class: 'texte-grande', 'text-anchor': 'middle' }, D6.decimaux.valeurTexte(o.debut || 0, g, den)));
       } else if (o.etiquettes && !entier) {
         racine.appendChild(fractionSvg(x(g), Y + 12, g, den, 'frac-petite'));
       }

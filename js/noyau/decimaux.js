@@ -60,7 +60,16 @@ window.D6 = window.D6 || {};
     return conteneur;
   }
 
-  D6.decimaux = { decimal, saisie, grandsCarres };
+  // debut + g / den écrit avec une virgule, quand den divise 10, 100 ou 1000 (sinon null)
+  function valeurTexte(debut, g, den) {
+    const P = [1, 10, 100, 1000].find(p => p % den === 0);
+    if (!P) return null;
+    let s = decimal((debut * den + g) * (P / den), P);
+    if (s.includes(',')) s = s.replace(/0+$/, '').replace(/,$/, '');
+    return s;
+  }
+
+  D6.decimaux = { decimal, saisie, grandsCarres, valeurTexte };
   D6.ajouterErreurs && D6.ajouterErreurs({
     'virgule': 'Place mal la virgule',
     'position-chiffre': 'Se trompe dans la position des chiffres'

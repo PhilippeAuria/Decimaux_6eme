@@ -12,6 +12,46 @@
     return el('span', { class: 'frac frac-trous' }, [el('span', { class: 'frac-num' }, eNum), el('span', { class: 'frac-den' }, eDen)]);
   }
 
+  // Nombres à virgule : { decimal: true, debut, max, den, g } ; le nombre se lit à partir de debut
+  function lireDecimal(zone, ex) {
+    const { den, g } = ex;
+    const debut = ex.debut || 0;
+    const nom = ex.nom || 'A';
+    const texte = (gg) => D6.decimaux.valeurTexte(debut, gg, den);
+    const attendu = texte(g);
+    let numeros = false;
+    const support = el('div', { class: 'support-bande' });
+    zone.appendChild(support);
+    function dessiner() {
+      support.replaceChildren(D6.droite.dessiner({
+        max: ex.max, den, debut, marques: ex.marques, numeros, points: [{ g, texte: nom, classe: 'point-a-lire' }]
+      }));
+    }
+    dessiner();
+    const saisie = D6.decimaux.saisie(zone, attendu, { avant: `Le point ${nom} correspond à ` });
+    return {
+      verifier() {
+        const r = saisie.verifier();
+        if (r.ok || r.vide) return r;
+        const ecrit = saisie.ecrit();
+        if (ecrit === texte(g - 1) || ecrit === texte(g + 1)) return { ok: false, erreur: 'compte-traits', message: `Comptez les espaces entre les graduations à partir de ${debut}, et pas les traits.` };
+        return r;
+      },
+      aide() {
+        numeros = true;
+        dessiner();
+        return [`J'ai numéroté les espaces à partir de ${debut}. Un espace vaut ${texte(1).replace(/^\d+/, '0')} : l'unité est partagée en ${den} parts égales.`];
+      },
+      reussite() { saisie.bloquer(); return ex.apres || null; },
+      solution() {
+        saisie.solution();
+        numeros = true;
+        dessiner();
+        return [`Le point ${nom} est à ${g} ${pluriel(g, 'espace')} de ${debut}, et un espace vaut ${D6.decimaux.valeurTexte(0, 1, den)} : il correspond à ${attendu}. `].concat(ex.apres || []);
+      }
+    };
+  }
+
   D6.ajouterActivite('lire', {
     erreurs: {
       'compte-traits': 'Compte les traits au lieu des espaces sur la droite graduée',
@@ -25,6 +65,7 @@
 
     creer(zone, ex) {
       const den = ex.den, k = ex.g, T = ex.max * den;
+      if (ex.decimal) return lireDecimal(zone, ex);
       const e = Math.floor(k / den), r = k % den;
       const nom = ex.nom || 'A';
       const avecDecomposition = ex.decomposer && e > 0 && r > 0;

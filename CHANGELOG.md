@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 3, séance 5 « Placer sur une droite graduée »
+
+### Ajouté
+- Module 3, séance 5 « Placer sur une droite graduée » : placer 2,7 sur une droite de 2 à 3, lire 1,3, placer trois nombres, placer et lire jusqu'aux millièmes avec la loupe (0,347 ; 0,582) ; Yanis (4,06 au lieu de 4,6) ; défi sur une droite graduée en quarts ou en cinquièmes.
+- Droite graduée qui peut commencer à n'importe quel nombre entier, avec des étiquettes à virgule ; « placer », « lire » et la loupe en écriture décimale.
+
 ## 2026-11-26 · Glisse-nombre : les zéros
 
 ### Modifié

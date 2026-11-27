@@ -5,7 +5,7 @@ Décimaux 6ème accompagne les élèves de 6ème en difficulté, des fractions s
 🔗 **Utiliser en ligne :** https://auriaphilippe.forge.apps.education.fr/Decimaux_6eme/
 📄 Licence [GNU GPL v3](LICENSE) · 📜 [Nouveautés](CHANGELOG.md) · 🛡️ [Sécurité](SECURITY.md) · ♿ [Accessibilité](accessibilite.html)
 
-> **État : en construction.** Le module 1 « Fractions et partages » est complet (5 séances). Le module 2 « Fractions décimales » est complet (5 séances). Module 3 : les séances 1 « De la fraction à la virgule », 2 « Le tableau de numération », 3 « Le rôle de chaque chiffre » et 4 « Les zéros utiles et inutiles » sont complètes. Les autres séances sont annoncées et seront ajoutées une par une. Les autres séances sont annoncées et seront ajoutées une par une.
+> **État : en construction.** Le module 1 « Fractions et partages » est complet (5 séances). Le module 2 « Fractions décimales » est complet (5 séances). Module 3 : les séances 1 « De la fraction à la virgule », 2 « Le tableau de numération », 3 « Le rôle de chaque chiffre », 4 « Les zéros utiles et inutiles » et 5 « Placer sur une droite graduée » sont complètes. Les autres séances sont annoncées et seront ajoutées une par une. Les autres séances sont annoncées et seront ajoutées une par une.
 
 ## Pour quoi faire ?
 

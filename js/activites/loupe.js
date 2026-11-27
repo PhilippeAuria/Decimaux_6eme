@@ -59,6 +59,7 @@
         const ecrire = (k, m) => {
           const valeur = (d + k * p) / (1000 / denVue());
           if (niveau === 0) return svg('text', { x: x(k), y: Y + 36, class: 'marque', 'text-anchor': 'middle' }, String(k / 10));
+          if (ex.decimal) return svg('text', { x: x(k), y: Y + 36, class: 'marque', 'text-anchor': 'middle' }, D6.decimaux.valeurTexte(0, d + k * p, 1000));
           return fractionSvg(x(k), Y + 16, valeur, m);
         };
         racine.appendChild(ecrire(0, denVue()));
@@ -89,6 +90,13 @@
           }
         }
         vider(support).appendChild(racine);
+        const vt = m => D6.decimaux.valeurTexte(0, m, 1000);
+        if (ex.decimal) {
+          titre.textContent = niveau === 0 ? 'Droite de 0 à 1, graduée en dixièmes. Cliquez sur un espace pour le voir à la loupe.'
+            : `À la loupe : de ${vt(d)} à ${vt(d + 10 * p)}, graduée en ${niveau === 1 ? 'centièmes' : 'millièmes'}.`;
+          retour.disabled = fini || !chemin.length;
+          return;
+        }
         titre.textContent = niveau === 0 ? 'Droite de 0 à 1, graduée en dixièmes. Cliquez sur un espace pour le voir à la loupe.'
           : niveau === 1 ? `À la loupe : de ${nomFraction(d / 100, 10)} à ${nomFraction(d / 100 + 1, 10)}, graduée en centièmes.`
             : `À la loupe : de ${nomFraction(d / 10, 100)} à ${nomFraction(d / 10 + 1, 100)}, graduée en millièmes.`;
@@ -96,16 +104,24 @@
       }
       dessiner();
 
-      // Fraction à écrire
-      const eNum = el('button', { type: 'button', class: 'emplacement', 'aria-label': 'numérateur' });
-      const eDen = el('button', { type: 'button', class: 'emplacement', 'aria-label': 'dénominateur' });
-      zone.appendChild(el('p', { class: 'phrase-trous' }, [lire ? 'Le point A correspond à ' : 'Le point correspond à ',
-        el('span', { class: 'frac frac-trous' }, [el('span', { class: 'frac-num' }, eNum), el('span', { class: 'frac-den' }, eDen)]), '.']));
-      const reserve = el('div', { class: 'reserve', 'aria-label': 'Nombres à placer' });
-      zone.appendChild(reserve);
       const dix = Math.floor(cible / 100), cent = Math.floor(cible / 10) % 10, mil = cible % 10;
-      const valeurs = melanger([...new Set([cible, 1000, 100, 10, dix * 100 + cent * 10 + (mil + 1) % 10, dix + cent + mil].filter(v => v > 0))]);
-      const placement = D6.placement({ reserve, emplacements: [eNum, eDen], infini: true, etiquettes: valeurs.map(v => ({ valeur: String(v), contenu: () => String(v) })) });
+      const ecritDecimal = D6.decimaux.valeurTexte(0, cible, 1000);
+      // Nombre à virgule (mode decimal) : saisie avec les étiquettes chiffres et virgule
+      let saisie = null, eNum = null, eDen = null, placement = null;
+      if (ex.decimal) {
+        saisie = D6.decimaux.saisie(zone, ecritDecimal, { avant: lire ? 'Le point A correspond à ' : 'Le point correspond à ' });
+        placement = { bloquer: () => saisie.bloquer(), poser: () => {} };
+      } else {
+        // Fraction à écrire
+        eNum = el('button', { type: 'button', class: 'emplacement', 'aria-label': 'numérateur' });
+        eDen = el('button', { type: 'button', class: 'emplacement', 'aria-label': 'dénominateur' });
+        zone.appendChild(el('p', { class: 'phrase-trous' }, [lire ? 'Le point A correspond à ' : 'Le point correspond à ',
+          el('span', { class: 'frac frac-trous' }, [el('span', { class: 'frac-num' }, eNum), el('span', { class: 'frac-den' }, eDen)]), '.']));
+        const reserve = el('div', { class: 'reserve', 'aria-label': 'Nombres à placer' });
+        zone.appendChild(reserve);
+        const valeurs = melanger([...new Set([cible, 1000, 100, 10, dix * 100 + cent * 10 + (mil + 1) % 10, dix + cent + mil].filter(v => v > 0))]);
+        placement = D6.placement({ reserve, emplacements: [eNum, eDen], infini: true, etiquettes: valeurs.map(v => ({ valeur: String(v), contenu: () => String(v) })) });
+      }
       const val = e => { const v = placement.valeur(e); return v === null ? null : Number(v); };
 
       return {
@@ -114,9 +130,10 @@
             if (place === null) return { vide: true, message: chemin.length < 2 ? 'Utilisez la loupe deux fois pour voir les millièmes.' : 'Cliquez sur une graduation pour placer le point.' };
             if (place !== cible) {
               if (Math.abs(place - cible) === 1) return { ok: false, erreur: 'compte-traits', message: 'Le point est une graduation à côté. Comptez les espaces à partir du début de la loupe.' };
-              return { ok: false, erreur: 'position-fausse', message: `Regardez entre quels dixièmes, puis entre quels centièmes se trouve ${nomFraction(cible, 1000)}.` };
+              return { ok: false, erreur: 'position-fausse', message: `Regardez entre quels dixièmes, puis entre quels centièmes se trouve ${ex.decimal ? ecritDecimal : nomFraction(cible, 1000)}.` };
             }
           }
+          if (saisie) return saisie.verifier();
           const a = val(eNum), b = val(eDen);
           if (a === null || b === null) return { vide: true, message: 'Complétez la fraction.' };
           if (a === cible && b === 1000) return { ok: true };
@@ -125,16 +142,29 @@
           return { ok: false, erreur: 'position-fausse', message: `Le point est entre ${nomFraction(Math.floor(cible / 10), 100)} et ${nomFraction(Math.floor(cible / 10) + 1, 100)} : combien de millièmes après ?` };
         },
         aide() {
+          if (ex.decimal) {
+            const vt = m => D6.decimaux.valeurTexte(0, m, 1000);
+            return [`Le point est entre ${vt(dix * 100)} et ${vt(dix * 100 + 100)} : cliquez sur cet espace. Puis entre ${vt(dix * 100 + cent * 10)} et ${vt(dix * 100 + cent * 10 + 10)}.`];
+          }
           return [`Le point est entre ${nomFraction(dix, 10)} et ${nomFraction(dix + 1, 10)} : cliquez sur cet espace. Puis entre `, { f: [dix * 10 + cent, 100] }, ' et ', { f: [dix * 10 + cent + 1, 100] }, '.'];
         },
-        reussite() { fini = true; placement.bloquer(); dessiner(); return ex.apres || [{ f: [cible, 1000] }, ` : ${dix} dixièmes, ${cent} centièmes et ${mil} millièmes.`]; },
+        reussite() {
+          fini = true; placement.bloquer(); dessiner();
+          if (ex.decimal) return ex.apres || [`${ecritDecimal} : ${dix} dixièmes, ${cent} centièmes et ${mil} millièmes.`];
+          return ex.apres || [{ f: [cible, 1000] }, ` : ${dix} dixièmes, ${cent} centièmes et ${mil} millièmes.`];
+        },
         solution() {
           chemin.length = 0; chemin.push(dix, cent);
           if (!lire) place = cible;
-          placement.poser(eNum, cible); placement.poser(eDen, 1000); placement.bloquer();
+          if (saisie) saisie.solution(); else { placement.poser(eNum, cible); placement.poser(eDen, 1000); }
+          placement.bloquer();
           fini = true;
           dessiner();
-          return ['Entre ', { f: [dix, 10] }, ' et ', { f: [dix + 1, 10] }, ', puis entre ', { f: [dix * 10 + cent, 100] }, ' et ', { f: [dix * 10 + cent + 1, 100] }, ` : le point est à `, { f: [cible, 1000] }, '. '].concat(ex.apres || []);
+          if (ex.decimal) {
+            const vt = m => D6.decimaux.valeurTexte(0, m, 1000);
+            return [`Entre ${vt(dix * 100)} et ${vt(dix * 100 + 100)}, puis entre ${vt(dix * 100 + cent * 10)} et ${vt(dix * 100 + cent * 10 + 10)} : le point est à ${ecritDecimal}. `].concat(ex.apres || []);
+          }
+          return ['Entre ',{ f: [dix, 10] }, ' et ', { f: [dix + 1, 10] }, ', puis entre ', { f: [dix * 10 + cent, 100] }, ' et ', { f: [dix * 10 + cent + 1, 100] }, ` : le point est à `, { f: [cible, 1000] }, '. '].concat(ex.apres || []);
         }
       };
     }
