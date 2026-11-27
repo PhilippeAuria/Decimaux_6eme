@@ -62,7 +62,7 @@
       let saisie = null;
       if (ex.question) {
         zone.appendChild(el('p', { class: 'consigne-reserve', text: 'Écrivez le nombre obtenu avec les étiquettes :' }));
-        saisie = D6.decimaux.saisie(zone, attendu, { avant: D6.outils.texte(ex.question) });
+        saisie = D6.decimaux.saisie(zone, attendu, { avant: D6.outils.texte(ex.question), apres: ex.questionFin || '' });
       }
 
       return {

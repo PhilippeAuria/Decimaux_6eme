@@ -2,6 +2,8 @@
 // contre 1 jeton de la colonne de gauche, et 1 jeton se casse en 10 jetons de la colonne de droite.
 // Exercice : { type: 'jetons', colonnes: ['U', 'd', 'c'], depart: { U: 2, d: 13 } (jetons au départ),
 //              cible: '3,35' (nombre à obtenir), ecrire (vrai : écrire le nombre à la fin), consigne, apres }
+// Variante : etat: { U: 0, d: 23, c: 4 } (nombre exact de jetons attendu dans chaque colonne, sans exiger les échanges)
+//            et question: { avant, apres, reponse } (une phrase à compléter avec un nombre).
 'use strict';
 (function (D6) {
   const { el, vider, pluriel } = D6.outils;
@@ -20,6 +22,7 @@
 
   D6.ajouterActivite('jetons', {
     erreurs: {
+      'chiffre-nombre': 'Confond le chiffre des dixièmes et le nombre de dixièmes',
       'echange': 'Ne fait pas les échanges entre unités, dixièmes et centièmes',
       'position-chiffre': 'Se trompe dans la position des chiffres',
       'virgule': 'Place mal la virgule'
@@ -68,10 +71,20 @@
           table.appendChild(colonne);
           if (c === 'U' && droite) table.appendChild(el('div', { class: 'virgule-jetons', text: ',', 'aria-hidden': 'true' }));
         });
-        info.textContent = reduit() ? `Le tableau représente : ${D6.decimaux.decimal(valeur(n), 1000).replace(/,?0+$/, '') || '0'}` : 'Certaines colonnes ont 10 jetons ou plus : il faut échanger.';
+        info.textContent = ex.etat || reduit() ? `Le tableau représente : ${D6.decimaux.decimal(valeur(n), 1000).replace(/,?0+$/, '') || '0'}` : 'Certaines colonnes ont 10 jetons ou plus : il faut échanger.';
       }
       dessiner();
 
+      let question = null;
+      if (ex.question) {
+        const eQ = el('button', { type: 'button', class: 'emplacement', 'aria-label': 'réponse' });
+        zone.appendChild(el('p', { class: 'phrase-trous' }, [ex.question.avant, eQ, ex.question.apres]));
+        const reserveQ = el('div', { class: 'reserve', 'aria-label': 'Nombres à placer' });
+        zone.appendChild(reserveQ);
+        const r = ex.question.reponse;
+        const valeurs = D6.outils.melanger([...new Set([r, r % 10, Math.floor(r / 10), r * 10, r + 1].filter(v => v >= 0))]);
+        question = { eQ, place: D6.placement({ reserve: reserveQ, emplacements: [eQ], infini: true, etiquettes: valeurs.map(v => ({ valeur: String(v), contenu: () => String(v) })) }) };
+      }
       let saisie = null;
       if (ex.ecrire) {
         zone.appendChild(el('p', { class: 'consigne-reserve', text: 'Écrivez le nombre avec les étiquettes :' }));
@@ -81,6 +94,17 @@
 
       return {
         verifier() {
+          if (ex.etat) {
+            const faux = colonnes.find(c => n[c] !== (ex.etat[c] || 0));
+            if (valeur(n) !== valeurCible) return { ok: false, erreur: 'position-chiffre', message: 'En cassant des jetons, la valeur ne change pas. Vous avez ajouté ou enlevé des jetons : recommencez avec les boutons d\'échange.' };
+            if (faux) return { vide: true, message: `Continuez : regardez la colonne des ${TITRES[faux]}, ce n'est pas encore ce qui est demandé.` };
+            if (question) {
+              const v = question.place.valeur(question.eQ);
+              if (v === null) return { vide: true, message: 'Complétez la phrase.' };
+              if (Number(v) !== ex.question.reponse) return { ok: false, erreur: 'chiffre-nombre', message: 'Comptez les jetons de la colonne.' };
+            }
+            return { ok: true };
+          }
           if (valeur(n) !== valeurCible) {
             return { ok: false, erreur: 'position-chiffre', message: `Les jetons ne représentent pas ${ex.cible}. Vérifiez chaque colonne.` };
           }
@@ -90,11 +114,12 @@
         aide() {
           return ['Dans chaque colonne, il faut au plus 9 jetons. 10 jetons d\'une colonne valent 1 jeton de la colonne de gauche, et 1 jeton vaut 10 jetons de la colonne de droite.'];
         },
-        reussite() { fini = true; if (saisie) saisie.bloquer(); dessiner(); return ex.apres || null; },
+        reussite() { fini = true; if (saisie) saisie.bloquer(); if (question) question.place.bloquer(); dessiner(); return ex.apres || null; },
         solution() {
-          colonnes.forEach(c => { n[c] = cible[RANG[c]] || 0; });
+          colonnes.forEach(c => { n[c] = ex.etat ? (ex.etat[c] || 0) : (cible[RANG[c]] || 0); });
           fini = true;
           if (saisie) saisie.solution();
+          if (question) { question.place.poser(question.eQ, ex.question.reponse); question.place.bloquer(); }
           dessiner();
           return ['Il fallait ', colonnes.map(c => `${n[c]} en ${TITRES[c]}`).join(', '), ` : ${ex.cible}. `].concat(ex.apres || []);
         }

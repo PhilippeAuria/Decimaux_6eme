@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 3, séance 3 « Le rôle de chaque chiffre »
+
+### Ajouté
+- Module 3, séance 3 « Le rôle de chaque chiffre » : cliquer sur le chiffre des dixièmes, casser les unités en dixièmes avec les jetons (2,34 = 23 dixièmes et 4 centièmes), compter les centièmes avec le glisse-nombre (3,4 = 340 centièmes), nombre de dixièmes dans 23,47, pièces de 10 centimes dans 4,35 € ; Tom et le nombre de dixièmes ; défis.
+- Exercice « chiffre » (cliquer sur un chiffre, écrire un nombre de dixièmes ou de centièmes, avec les chiffres utiles surlignés en aide) ; état visé et question dans « jetons ».
+- Nouvelles erreurs suivies : se tromper de rang, confondre chiffre des dixièmes et nombre de dixièmes.
+
 ## 2026-11-26 · Module 3, séance 2 « Le tableau de numération »
 
 ### Ajouté

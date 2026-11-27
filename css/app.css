@@ -495,3 +495,15 @@ body.sombre .colonne-jetons.col-decimale{background:#1e3324;}
 .btn-mini{padding:4px 6px;font-size:.8rem;min-height:32px;}
 .btn-echange{border-color:var(--accent);}
 .virgule-jetons{align-self:flex-end;font-size:3rem;font-weight:700;color:var(--rouge);line-height:1;}
+
+/* Module 3 : le rôle de chaque chiffre */
+.grand-nombre{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;margin:16px 0;font-size:2.4rem;font-weight:700;}
+.gn-chiffre{min-width:52px;padding:4px 8px;border-radius:10px;border:2px solid transparent;background:none;color:var(--texte);font:inherit;text-align:center;}
+button.gn-chiffre{border-color:var(--bord);background:var(--surface2);cursor:pointer;}
+button.gn-chiffre:disabled{cursor:default;}
+.gn-chiffre.choisi{border-color:var(--accent);background:var(--accent);color:var(--accent-texte);}
+.gn-chiffre.juste{outline:3px solid var(--vert);outline-offset:2px;}
+.gn-chiffre.dans-accolade{background:#fde68a;border-bottom:4px solid #c2410c;}
+body.sombre .gn-chiffre.dans-accolade{background:#5b4a12;}
+.gn-virgule{color:var(--rouge);padding:0 2px;}
+.gn-legende{flex-basis:100%;text-align:center;font-size:.95rem;font-weight:400;color:var(--doux);margin:4px 0 0;}
