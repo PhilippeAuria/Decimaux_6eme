@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 5, séance 4 « Problèmes à deux étapes »
+
+### Ajouté
+- Module 5, séance 4 « Problèmes à deux étapes » : ce qui reste après des achats (20 € et 3 cahiers à 1,35 €), des achats de deux sortes (2 croissants et une baguette), deux sommes à réunir (Lina a 4,50 €, Hugo 2,30 € de plus, combien ensemble ?), deux rubans ; « que faut-il calculer d'abord ? » ; défis.
+- Le modèle en barres accepte plusieurs étapes de calcul : l'étape 2 apparaît quand l'étape 1 est réussie. Nouvelle erreur suivie : oublier une étape.
+
+### Modifié
+- Le schéma en barres est dessiné sous forme de grille : les accolades tombent exactement sous les segments, sur ordinateur comme sur téléphone, et les très petites parts sont agrandies pour que leur case reste lisible.
+
 ## 2026-11-27 · Module 5, séance 3 « Problèmes de multiplication »
 
 ### Ajouté

@@ -4,6 +4,7 @@
 //   comparaison  : deux barres l'une sous l'autre (la petite, puis la grande avec l'écart)
 //   partsEgales  : n parts égales, le total sous l'accolade (le nombre se place dans la première part)
 //   foisPlus     : « n fois plus », la petite barre et la grande faite de n petites barres
+//   resteApres, achatsMixtes, ensemble : problèmes à deux étapes (calculs: [étape 1, étape 2])
 'use strict';
 (function (D6) {
   // Un nombre en euros a deux chiffres après la virgule, sauf un nombre entier d'euros
@@ -88,9 +89,73 @@
     };
   }
 
+  // Deux étapes : n objets à p, payés avec T ; on cherche ce qui reste (r)
+  function resteApres(o) {
+    const { p, n, T } = o, e = k => ecrire(k, o.den || 100, o.euros !== false), r = T - p * n, c = p * n;
+    return {
+      type: 'barres', consigne: o.consigne,
+      lignes: [{ nom: o.nom || '', segments: Array.from({ length: n }, (_, i) => (i ? { v: p, plein: true } : { v: p, cle: 'p' })).concat([{ v: r, cle: 'r' }]) }],
+      accolades: [{ ligne: 0, de: 0, a: n - 1, cle: 'c' }, { ligne: 0, de: 0, a: n, cle: 't' }],
+      valeurs: { p: e(p), c: '?', r: '?', t: e(T) }, intrus: [String(n)], explication: o.explication, apres: o.apres,
+      calculs: [
+        { question: `Étape 1 : ${o.etape1}`, resultat: e(c), unite: o.unite || '€', options: [
+          option(`${e(p)} × ${n}`, true),
+          option(`${e(p)} + ${n}`, false, `Il y a ${n} parts égales de ${e(p)} : on multiplie.`),
+          option(`${e(T)} − ${e(p)}`, false, `Il manque une étape : il n'y a pas un seul objet à ${e(p)}, mais ${n}. Cherchez d'abord ce qu'ils coûtent ensemble.`, 'etape-oubliee')] },
+        { question: `Étape 2 : ${o.etape2}`, resultat: e(r), unite: o.unite || '€', options: [
+          option(`${e(T)} − ${e(c)}`, true),
+          option(`${e(T)} + ${e(c)}`, false, `Ce qui reste est une partie de ${e(T)} : on enlève.`)] }
+      ]
+    };
+  }
+
+  // Deux étapes : n objets à p et un objet à q ; on cherche le total
+  function achatsMixtes(o) {
+    const { p, n, q } = o, e = k => ecrire(k, o.den || 100, o.euros !== false), c = p * n;
+    return {
+      type: 'barres', consigne: o.consigne,
+      lignes: [{ nom: o.nom || '', segments: Array.from({ length: n }, (_, i) => (i ? { v: p, plein: true } : { v: p, cle: 'p' })).concat([{ v: q, cle: 'q' }]) }],
+      accolades: [{ ligne: 0, de: 0, a: n - 1, cle: 'c' }, { ligne: 0, de: 0, a: n, cle: 't' }],
+      valeurs: { p: e(p), q: e(q), c: '?', t: '?' }, intrus: [String(n)], explication: o.explication, apres: o.apres,
+      calculs: [
+        { question: `Étape 1 : ${o.etape1}`, resultat: e(c), unite: o.unite || '€', options: [
+          option(`${e(p)} × ${n}`, true),
+          option(`${e(p)} + ${n}`, false, `Il y a ${n} parts égales de ${e(p)} : on multiplie.`),
+          option(`${e(p)} + ${e(q)}`, false, `Il manque une étape : il n'y a pas un seul objet à ${e(p)}, mais ${n}.`, 'etape-oubliee')] },
+        { question: 'Étape 2 : combien faut-il payer en tout ?', resultat: e(c + q), unite: o.unite || '€', options: [
+          option(`${e(c)} + ${e(q)}`, true),
+          option(`${e(c)} − ${e(q)}`, false, 'On cherche le total : on réunit les deux parties.')] }
+      ]
+    };
+  }
+
+  // Deux étapes : le petit x, le grand a d de plus ; on cherche ce qu'ils ont ensemble
+  function ensemble(o) {
+    const { x, d } = o, e = k => ecrire(k, o.den || 100, o.euros), g = x + d;
+    return {
+      type: 'barres', consigne: o.consigne,
+      lignes: [
+        { nom: o.petit, segments: [{ v: x, cle: 'x' }] },
+        { nom: o.grand, segments: [{ v: x }, { v: d, cle: 'd' }] },
+        { nom: 'ensemble', segments: [{ v: x, plein: true }, { v: x, plein: true }, { v: d, plein: true }] }
+      ],
+      accolades: [{ ligne: 1, de: 0, a: 1, cle: 'g' }, { ligne: 2, de: 0, a: 2, cle: 't' }],
+      valeurs: { x: e(x), d: e(d), g: '?', t: '?' }, explication: o.explication, apres: o.apres,
+      calculs: [
+        { question: `Étape 1 : ${o.etape1}`, resultat: e(g), unite: o.unite || '', options: [
+          option(`${e(x)} + ${e(d)}`, true),
+          option(`${e(Math.max(x, d))} − ${e(Math.min(x, d))}`, false, `« De plus » : la barre ${de(o.grand)} est celle ${de(o.petit)} et encore ${e(d)}.`)] },
+        { question: 'Étape 2 : combien en tout, ensemble ?', resultat: e(x + g), unite: o.unite || '', options: [
+          option(`${e(x)} + ${e(g)}`, true),
+          option(`${e(x)} + ${e(d)} + ${e(x)} + ${e(d)}`, false, `Regardez la barre « ensemble » : elle contient deux fois ${e(x)}, mais une seule fois ${e(d)}.`, 'modele-barres'),
+          option(`${e(g)} − ${e(x)}`, false, "On cherche ce qu'ils ont ensemble : on réunit.")] }
+      ]
+    };
+  }
+
   // Le même exercice, sans le calcul (seulement le schéma)
   function sansCalcul(ex) {
-    return Object.assign({}, ex, { calcul: undefined, consigne: [ex.consigne[0].replace(' Placez les nombres sur le schéma, puis calculez.', ' Placez les nombres sur le schéma.')].concat(ex.consigne.slice(1)) });
+    return Object.assign({}, ex, { calcul: undefined, calculs: undefined, consigne: [ex.consigne[0].replace(' Placez les nombres sur le schéma, puis calculez.', ' Placez les nombres sur le schéma.')].concat(ex.consigne.slice(1)) });
   }
 
   const PRENOMS = ['Lina', 'Hugo', 'Inès', 'Malik', 'Jade', 'Rayan', 'Emma', 'Nathan'];
@@ -101,5 +166,5 @@
   const que = p => (/^[AEIOUÉ]/.test(p) ? `qu'${p}` : `que ${p}`);
   function sansDix(min, max) { let v; do { v = D6.outils.hasard(min, max); } while (v % 10 === 0); return v; }
 
-  D6.modelesBarres = { ecrire, partieTout, comparaison, partsEgales, foisPlus, sansCalcul, PRENOMS, il, Il, de, que, sansDix };
+  D6.modelesBarres = { ecrire, partieTout, comparaison, partsEgales, foisPlus, resteApres, achatsMixtes, ensemble, sansCalcul, PRENOMS, il, Il, de, que, sansDix };
 })(window.D6);

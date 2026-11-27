@@ -568,17 +568,16 @@ body.sombre .tableau-comparer .colonne-juste{background:#1f4a2a;}
 .figure-aire .contour{fill:none;stroke:var(--part-trait);stroke-width:3;}
 .figure-aire .rect-produit{fill:none;stroke:var(--texte);stroke-width:3.5;pointer-events:none;}
 .figure-aire .texte-axe{font-size:15px;font-weight:700;fill:var(--texte);}
-/* Le modèle en barres */
-.figure-barres{max-width:700px;margin:8px auto 12px;}
-.figure-barres .ligne-barre{display:flex;align-items:center;gap:10px;margin:4px 0;}
-.nom-barre{flex:0 0 96px;text-align:right;font-weight:700;font-size:.92rem;overflow-wrap:break-word;}
-.barre-modele,.rangee-accolade{display:flex;flex:1 1 auto;min-width:0;}
-.seg{flex-basis:0;min-width:62px;min-height:60px;display:flex;align-items:center;justify-content:center;padding:4px 2px;border:2.5px solid var(--part-trait);background:var(--part-coloriee);}
-.seg + .seg{border-left-width:0;}
+/* Le modèle en barres : une grille (colonne des noms, puis une colonne par limite de segment) */
+.figure-barres{--nom-l:96px;display:grid;row-gap:6px;align-items:center;max-width:700px;margin:8px auto 12px;}
+.nom-barre{grid-column:1;padding-right:10px;text-align:right;font-weight:700;font-size:.92rem;overflow-wrap:break-word;}
+.seg{min-width:0;min-height:60px;display:flex;align-items:center;justify-content:center;padding:4px 2px;border:2.5px solid var(--part-trait);background:var(--part-coloriee);}
+.seg-suite{border-left-width:0;}
 .seg-impair{background:#74c0fc;}
 .seg-vide{background:transparent;border-style:dashed;}
-.espace-barre{flex-basis:0;min-width:62px;}
-.accolade{flex-basis:0;min-width:0;display:flex;flex-direction:column;align-items:center;}
+.accolade{min-width:0;display:flex;flex-direction:column;align-items:center;margin-top:-2px;}
 .accolade::before{content:'';align-self:stretch;height:14px;margin-bottom:4px;border:2.5px solid var(--texte);border-top:none;border-radius:0 0 12px 12px;}
-.emplacement-barre{min-width:64px;min-height:44px;background:var(--surface);}
-@media (max-width:480px){.nom-barre{flex-basis:68px;font-size:.8rem;}.emplacement-barre{min-width:50px;}.seg,.espace-barre{min-width:56px;}}
+.emplacement-barre{min-width:58px;min-height:44px;background:var(--surface);}
+@media (max-width:480px){.figure-barres{--nom-l:64px;}.nom-barre{font-size:.8rem;padding-right:6px;}.emplacement-barre{min-width:44px;padding:0;}}
+.etape-calcul[hidden]{display:none;}
+.titre-etape{font-weight:700;color:var(--texte);}

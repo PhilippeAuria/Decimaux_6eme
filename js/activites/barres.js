@@ -10,49 +10,58 @@
 //   echangeables: [['a', 'b']],                  (des cases que l'on peut remplir dans n'importe quel ordre)
 //   Une option de calcul peut avoir sa propre erreur (option.erreur), sinon 'choix-operation'.
 //   calcul: { options: [{ texte: '2,5 − 1,7', juste: true }, { texte: '2,5 + 1,7', message }], resultat: '0,8', unite: 'm' },
+//   ou calculs: [{ question, options, resultat, unite }, ...] pour un problème en plusieurs étapes,
 //   consigne, explication (dans la correction), apres
 // }
 // v sert seulement au dessin : les longueurs des segments sont proportionnelles à v.
 'use strict';
 (function (D6) {
   const { el, melanger } = D6.outils;
+  const PART_MIN = 0.16;
 
   D6.ajouterActivite('barres', {
     erreurs: {
       'modele-barres': 'Représente mal un problème avec le modèle en barres',
       'choix-operation': 'Choisit la mauvaise opération pour résoudre un problème',
+      'etape-oubliee': 'Oublie une étape dans un problème à deux étapes',
       'mot-inducteur': 'Choisit l\'opération d\'après un mot de l\'énoncé (« plus » donc addition, « moins » donc soustraction)'
     },
 
     creer(zone, ex) {
-      const total = l => l.segments.reduce((s, g) => s + g.v, 0);
-      const max = Math.max(...ex.lignes.map(total));
+      // Les barres ne sont pas tout à fait à l'échelle : une part très petite est agrandie (au moins PART_MIN de la
+      // plus longue barre affichée) pour que sa case reste lisible. Le schéma est une grille : les colonnes sont toutes les
+      // limites de segments, si bien que les accolades tombent exactement sous les segments qu'elles entourent.
+      // Seuil : PART_MIN de la plus longue barre telle qu'elle est affichée (point fixe, atteint en quelques tours)
+      let seuil = 0;
+      for (let k = 0; k < 30; k++) seuil = PART_MIN * Math.max(...ex.lignes.map(l => l.segments.reduce((s, g) => s + Math.max(g.v, seuil), 0)));
+      const aff = g => Math.max(g.v, seuil);
+      const bornes = ex.lignes.map(l => l.segments.reduce((b, g) => b.concat([b[b.length - 1] + aff(g)]), [0]));
+      const arrondi = x => Math.round(x * 1e6) / 1e6;
+      const limites = [...new Set(bornes.flat().map(arrondi))].sort((a, b) => a - b);
+      const colonne = x => limites.indexOf(arrondi(x)) + 2;   // la colonne 1 est celle des noms
+      const largeurs = limites.slice(1).map((x, k) => x - limites[k]);
       const cases = [];   // { trou, cle }
       const trou = cle => {
         const t = el('button', { type: 'button', class: 'emplacement emplacement-barre', 'aria-label': 'Nombre à placer sur le schéma' });
         cases.push({ trou: t, cle });
         return t;
       };
-      const grandir = (n, v) => { n.style.flexGrow = String(v); return n; };
-      const espace = v => grandir(el('div', { class: 'espace-barre' }), v);
-
       const figure = el('div', { class: 'figure-barres' });
+      figure.style.gridTemplateColumns = 'var(--nom-l) ' + largeurs.map(w => `minmax(0, ${(w / limites[limites.length - 1] * 100).toFixed(3)}fr)`).join(' ');
+      let rang = 1;
+      const poser = (n, de, a) => { n.style.gridRow = String(rang); n.style.gridColumn = `${colonne(de)} / ${colonne(a)}`; figure.appendChild(n); };
       ex.lignes.forEach((ligne, i) => {
-        const barre = el('div', { class: 'barre-modele' });
+        const nom = el('div', { class: 'nom-barre', text: ligne.nom || '' });
+        nom.style.gridRow = String(rang);
+        figure.appendChild(nom);
         ligne.segments.forEach((g, k) => {
-          const seg = el('div', { class: 'seg' + (g.cle === undefined && !g.plein ? ' seg-vide' : k % 2 ? ' seg-impair' : '') }, g.cle === undefined ? [] : [trou(g.cle)]);
-          barre.appendChild(grandir(seg, g.v));
+          const seg = el('div', { class: 'seg' + (k ? ' seg-suite' : '') + (g.cle === undefined && !g.plein ? ' seg-vide' : k % 2 ? ' seg-impair' : '') }, g.cle === undefined ? [] : [trou(g.cle)]);
+          poser(seg, bornes[i][k], bornes[i][k + 1]);
         });
-        if (total(ligne) < max) barre.appendChild(espace(max - total(ligne)));
-        figure.appendChild(el('div', { class: 'ligne-barre' }, [el('div', { class: 'nom-barre', text: ligne.nom || '' }), barre]));
+        rang += 1;
         (ex.accolades || []).filter(a => a.ligne === i).forEach(a => {
-          const rangee = el('div', { class: 'rangee-accolade' });
-          const avant = ligne.segments.slice(0, a.de).reduce((s, g) => s + g.v, 0);
-          const dedans = ligne.segments.slice(a.de, a.a + 1).reduce((s, g) => s + g.v, 0);
-          if (avant) rangee.appendChild(espace(avant));
-          rangee.appendChild(grandir(el('div', { class: 'accolade' }, [trou(a.cle)]), dedans));
-          if (max - avant - dedans > 0) rangee.appendChild(espace(max - avant - dedans));
-          figure.appendChild(el('div', { class: 'ligne-barre' }, [el('div', { class: 'nom-barre' }), rangee]));
+          poser(el('div', { class: 'accolade' }, [trou(a.cle)]), bornes[i][a.de], bornes[i][a.a + 1]);
+          rang += 1;
         });
       });
       zone.appendChild(figure);
@@ -62,19 +71,23 @@
       zone.appendChild(reserve);
       const place = D6.placement({ reserve, emplacements: cases.map(c => c.trou), infini: true, etiquettes: melanger(valeurs).map(v => ({ valeur: v, contenu: () => v })) });
 
-      // Le calcul, puis le résultat
-      let pCalcul = null, tCalcul = null, sRes = null, juste = null;
-      if (ex.calcul) {
-        juste = ex.calcul.options.find(o => o.juste);
-        zone.appendChild(el('p', { class: 'consigne-reserve', text: 'Quel calcul donne le nombre « ? » ?' }));
-        tCalcul = el('button', { type: 'button', class: 'emplacement emplacement-large', 'aria-label': 'Calcul à choisir' });
-        zone.appendChild(el('p', { class: 'phrase-trous phrase-grande' }, ['Le calcul : ', tCalcul]));
-        const rCalcul = el('div', { class: 'reserve', 'aria-label': 'Calculs' });
-        zone.appendChild(rCalcul);
-        pCalcul = D6.placement({ reserve: rCalcul, emplacements: [tCalcul], infini: true, etiquettes: melanger(ex.calcul.options).map(o => ({ valeur: o.texte, contenu: () => o.texte })) });
-        zone.appendChild(el('p', { class: 'consigne-reserve', text: 'Écrivez le résultat :' }));
-        sRes = D6.decimaux.saisie(zone, ex.calcul.resultat, { avant: `${juste.texte} = `, apres: ex.calcul.unite ? ` ${ex.calcul.unite}` : '' });
-      }
+      // Le calcul, puis le résultat. Avec ex.calculs (plusieurs étapes), chaque étape n'apparaît
+      // qu'une fois la précédente réussie.
+      const etapes = (ex.calculs || (ex.calcul ? [ex.calcul] : [])).map((c, i, tous) => {
+        const juste = c.options.find(o => o.juste);
+        const bloc = el('div', { class: 'etape-calcul', hidden: i > 0 });
+        const titre = c.question || (tous.length > 1 ? `Étape ${i + 1}` : 'Quel calcul donne le nombre « ? » ?');
+        bloc.appendChild(el('p', { class: 'consigne-reserve titre-etape', text: titre }));
+        const trou = el('button', { type: 'button', class: 'emplacement emplacement-large', 'aria-label': 'Calcul à choisir' });
+        bloc.appendChild(el('p', { class: 'phrase-trous phrase-grande' }, ['Le calcul : ', trou]));
+        const reserveCalcul = el('div', { class: 'reserve', 'aria-label': 'Calculs' });
+        bloc.appendChild(reserveCalcul);
+        const choix = D6.placement({ reserve: reserveCalcul, emplacements: [trou], infini: true, etiquettes: melanger(c.options).map(o => ({ valeur: o.texte, contenu: () => o.texte })) });
+        bloc.appendChild(el('p', { class: 'consigne-reserve', text: 'Écrivez le résultat :' }));
+        const saisie = D6.decimaux.saisie(bloc, c.resultat, { avant: `${juste.texte} = `, apres: c.unite ? ` ${c.unite}` : '' });
+        zone.appendChild(bloc);
+        return { c, juste, bloc, trou, choix, saisie };
+      });
 
       function verifierSchema() {
         if (cases.some(c => place.valeur(c.trou) === null)) return { vide: true, message: 'Placez un nombre (ou le « ? ») dans chaque case du schéma.' };
@@ -99,27 +112,36 @@
         verifier() {
           const r = verifierSchema();
           if (r) return r;
-          if (!ex.calcul) return { ok: true };
-          const c = pCalcul.valeur(tCalcul);
-          if (c === null) return { vide: true, message: 'Le schéma est juste. Choisissez maintenant le calcul.' };
-          if (c !== juste.texte) {
-            const o = ex.calcul.options.find(x => x.texte === c);
-            return { ok: false, erreur: o.erreur || 'choix-operation', message: o.message || 'Regardez le schéma : cherche-t-on le tout, ou une partie ?' };
+          for (let i = 0; i < etapes.length; i++) {
+            const e = etapes[i];
+            const c = e.choix.valeur(e.trou);
+            if (c === null) return { vide: true, message: i ? `L'étape ${i} est juste. Choisissez maintenant le calcul de l'étape ${i + 1}.` : 'Le schéma est juste. Choisissez maintenant le calcul.' };
+            if (c !== e.juste.texte) {
+              const o = e.c.options.find(x => x.texte === c);
+              return { ok: false, erreur: o.erreur || 'choix-operation', message: o.message || 'Regardez le schéma : cherche-t-on le tout, ou une partie ?' };
+            }
+            const r2 = e.saisie.verifier();
+            if (!r2.ok) return r2;
+            if (i + 1 < etapes.length && etapes[i + 1].bloc.hidden) {
+              etapes[i + 1].bloc.hidden = false;
+              return { vide: true, message: `L'étape ${i + 1} est juste. Passez à l'étape ${i + 2}, en dessous.` };
+            }
           }
-          return sRes.verifier();
+          return { ok: true };
         },
         aide() {
           return ['Une barre entière, c\'est un tout. Quand on la coupe, chaque morceau est une partie. L\'accolade sous une barre donne la longueur de tout ce qu\'elle entoure. Placez d\'abord les nombres que vous connaissez, puis le « ? ».'];
         },
-        reussite() { place.bloquer(); if (pCalcul) { pCalcul.bloquer(); sRes.bloquer(); } return ex.apres || null; },
+        reussite() { place.bloquer(); etapes.forEach(e => { e.choix.bloquer(); e.saisie.bloquer(); }); return ex.apres || null; },
         solution() {
           cases.forEach(c => place.poser(c.trou, ex.valeurs[c.cle]));
           place.bloquer();
           const texte = [].concat(ex.explication || []);
-          if (ex.calcul) {
-            pCalcul.poser(tCalcul, juste.texte); pCalcul.bloquer(); sRes.solution();
-            texte.push(`${juste.texte} = ${ex.calcul.resultat}${ex.calcul.unite ? ` ${ex.calcul.unite}` : ''}.`);
-          }
+          etapes.forEach((e, i) => {
+            e.bloc.hidden = false;
+            e.choix.poser(e.trou, e.juste.texte); e.choix.bloquer(); e.saisie.solution();
+            texte.push(`${etapes.length > 1 ? `Étape ${i + 1} : ` : ''}${e.juste.texte} = ${e.c.resultat}${e.c.unite ? ` ${e.c.unite}` : ''}.`);
+          });
           return [texte.join(' ') + ' '].concat(ex.apres || []);
         }
       };
