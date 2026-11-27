@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 3, séance 2 « Le tableau de numération »
+
+### Ajouté
+- Module 3, séance 2 « Le tableau de numération » : tableau à jetons (placer 3,42, échanger 13 dixièmes, ajouter 8 centièmes à 2,35, enlever 5 centièmes à 4,02 en cassant une unité puis un dixième), glisse-nombre pour 3,42 × 10 et 5,6 : 100 ; Sofia et la lecture d'un tableau non échangé ; écrire, multiplier et diviser par 10, 100 ; défis (5 − 0,07, 4 : 1000).
+- Exercice « jetons » (tableau de numération avec échanges dans les deux sens).
+
 ## 2026-11-26 · Module 2, séance 5 « Décomposer » (module 2 complet)
 
 ### Ajouté

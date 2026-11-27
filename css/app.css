@@ -481,3 +481,17 @@ body.sombre .glisse-unites{background:#3a2f1c;}
 .glisse-chiffre{width:64px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;color:#174a80;}
 .glisse-virgule{position:absolute;left:186px;bottom:-14px;font-size:2.4rem;font-weight:700;color:var(--rouge);}
 @media (prefers-reduced-motion: reduce){.glisse-bande{transition:none;}}
+
+/* Module 3 : tableau à jetons */
+.tableau-jetons{display:flex;justify-content:center;align-items:stretch;gap:6px;margin:10px 0;flex-wrap:wrap;}
+.colonne-jetons{flex:0 1 150px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:2px solid var(--bord);border-radius:10px;background:var(--surface2);}
+.colonne-jetons.col-decimale{background:#e8f4ea;}
+body.sombre .colonne-jetons.col-decimale{background:#1e3324;}
+.titre-colonne{margin:0;font-weight:700;font-size:.9rem;}
+.nombre-jetons{margin:0;font-size:.85rem;color:var(--doux);}
+.jetons{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:60px;max-width:130px;align-content:flex-start;}
+.jeton{width:18px;height:18px;border-radius:50%;background:#2e86de;border:2px solid #174a80;}
+.outils-jetons{display:flex;flex-direction:column;gap:4px;width:100%;}
+.btn-mini{padding:4px 6px;font-size:.8rem;min-height:32px;}
+.btn-echange{border-color:var(--accent);}
+.virgule-jetons{align-self:flex-end;font-size:3rem;font-weight:700;color:var(--rouge);line-height:1;}
