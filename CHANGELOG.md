@@ -2,6 +2,14 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 4, séance 4 « Poser une soustraction »
+
+### Ajouté
+- Module 4, séance 4 « Poser une soustraction » : aligner les virgules pour 5,7 − 2,35 et 8 − 3,6 ; 5,2 − 1,75 avec les jetons puis posé ; 12,4 − 5,86 (trois échanges) ; rendre la monnaie sur un billet de 5 € ; Sofia (6,4 − 2,15 = 4,35) ; soustractions posées ; défis.
+
+### Modifié
+- Correction détaillée des soustractions : elle dit ce qui reste dans une colonne après avoir cassé (« il reste 3, on en a cassé 1 »).
+
 ## 2026-11-27 · Module 4, séance 3 « Soustraire avec des échanges »
 
 ### Ajouté

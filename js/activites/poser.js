@@ -48,7 +48,7 @@
         zone.appendChild(el('div', { class: 'ligne-manip' }, [gauche, droite]));
       }
       const reserve = el('div', { class: 'reserve', 'aria-label': 'Chiffres' });
-      zone.appendChild(el('p', { class: 'consigne-reserve', text: 'Écrivez le résultat sous le trait, un chiffre par colonne. Les petites cases du haut servent aux retenues.' }));
+      zone.appendChild(el('p', { class: 'consigne-reserve', text: c.moins ? 'Écrivez le résultat sous le trait, un chiffre par colonne. Les petites cases du haut servent à noter ce que vous cassez.' : 'Écrivez le résultat sous le trait, un chiffre par colonne. Les petites cases du haut servent aux retenues.' }));
       zone.appendChild(reserve);
       const place = D6.placement({ reserve, emplacements: Object.values(casesResultat).concat(Object.values(casesRetenue)), infini: true, etiquettes: '0123456789'.split('').map(v => ({ valeur: v, contenu: () => v })) });
 

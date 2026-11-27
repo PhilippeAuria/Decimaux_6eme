@@ -53,8 +53,9 @@
           else if (i <= nd || s > 0) lignes.push(`${rang} : ${ca[i]} + ${cb[i]}${plus} = ${s}`);
         } else {
           const haut = ca[i] - retenue;
-          if (haut < cb[i]) lignes.push(`${rang} : on ne peut pas enlever ${cb[i]} de ${haut}, on casse 1 ${au} en 10 ${rang} : ${haut + 10} − ${cb[i]} = ${haut + 10 - cb[i]}`);
-          else if (i <= nd || ca[i] > 0) lignes.push(`${rang} : ${haut} − ${cb[i]} = ${haut - cb[i]}`);
+          const casse = retenue ? `il reste ${haut} (on en a cassé 1), ` : '';
+          if (haut < cb[i]) lignes.push(`${rang} : ${casse}on ne peut pas enlever ${cb[i]} de ${haut}, on casse 1 ${au} en 10 ${rang} : ${haut + 10} − ${cb[i]} = ${haut + 10 - cb[i]}`);
+          else if (i <= nd || ca[i] > 0) lignes.push(`${rang} : ${casse}${haut} − ${cb[i]} = ${haut - cb[i]}`);
         }
       }
       if (retenues[ne + nd] && !moins) lignes.push('la dernière retenue donne 1 de plus à gauche');
