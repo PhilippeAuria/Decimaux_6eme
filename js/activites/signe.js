@@ -2,6 +2,7 @@
 // Exercice : { type: 'signe', a: [k, n], b: [k, n] ([n, 1] pour un entier), figure (vrai : les deux bandes sont
 //              dessinées ; faux : elles n'apparaissent qu'avec l'aide), consigne, apres }
 // textes: ['2,50', '2,5'] : les deux nombres sont affichés avec une virgule (a et b servent seulement à comparer).
+// carres: vrai : avec textes, chaque nombre est dessiné en grands carrés (jusqu'aux centièmes, 3 unités au plus).
 'use strict';
 (function (D6) {
   const { el, fractionEl } = D6.outils;
@@ -22,10 +23,21 @@
     creer(zone, ex) {
       const { a, b } = ex;
       const bon = F.signe(a, b);
-      const figures = el('div', {});
+      const figures = el('div', { class: ex.textes ? 'figures-signe' : '' });
       zone.appendChild(figures);
+      // Nombres à virgule : les grands carrés, si les nombres s'y prêtent
+      const enCentiemes = ex.textes ? ex.textes.map(t => { const f = D6.decimaux.fraction(t); return f[1] <= 100 ? f[0] * (100 / f[1]) : null; }) : [];
+      const carresPossibles = enCentiemes.length && enCentiemes.every(c => c !== null && c <= 400);
       function montrerFigures() {
         if (figures.firstChild) return false;
+        if (ex.textes) {
+          if (!carresPossibles) return false;
+          enCentiemes.forEach((c, i) => figures.appendChild(el('div', { class: 'figure-legendee' }, [
+            el('p', { class: 'legende-figure' }, [i ? 'B : ' : 'A : ', ex.textes[i]]),
+            D6.decimaux.grandsCarres(Math.floor(c / 100), c % 100)
+          ])));
+          return true;
+        }
         [a, b].forEach((f, i) => {
           const unites = Math.max(1, Math.ceil(f[0] / f[1]));
           const maxU = Math.max(...[a, b].map(x => Math.max(1, Math.ceil(x[0] / x[1]))));
@@ -36,7 +48,7 @@
         });
         return true;
       }
-      if (ex.figure) montrerFigures();
+      if (ex.figure || ex.carres) montrerFigures();
 
       const montre = i => (ex.textes ? el('span', { class: 'nombre-decimal', text: ex.textes[i] }) : ecrire([a, b][i]));
       const eSigne = el('button', { type: 'button', class: 'emplacement', 'aria-label': 'signe' });
@@ -79,6 +91,12 @@
           return Object.assign({ ok: false }, diagnostic(s));
         },
         aide() {
+          if (ex.textes) {
+            const montrees = montrerFigures();
+            const n = Math.max(...ex.textes.map(t => (t.split(',')[1] || '').length));
+            const complet = t => { const [e, d = ''] = t.split(','); return n ? `${e},${d.padEnd(n, '0')}` : e; };
+            return [montrees ? 'Voici les deux nombres en grands carrés. ' : '', `Avec le même nombre de chiffres après la virgule : ${complet(ex.textes[0])} et ${complet(ex.textes[1])}. Comparez les unités, puis les dixièmes, puis les centièmes.`];
+          }
           const montrees = montrerFigures();
           return [montrees ? 'Voici les deux fractions dessinées, avec la même unité. ' : '', 'La plus grande est celle dont la partie coloriée est la plus longue.'];
         },

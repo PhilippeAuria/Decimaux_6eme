@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 3, séance 6 « Comparer et ranger »
+
+### Ajouté
+- Module 3, séance 6 « Comparer et ranger » : colorier 0,4 puis 0,35 dans le grand carré, comparer les deux carrés, comparer 3,47 et 3,5 puis 12,3 et 9,87 rang par rang dans le tableau, placer trois nombres sur la droite, ranger 0,7 ; 0,65 ; 0,8 ; 0,605 ; Léa (2,15 > 2,5 ?) ; défi « le plus grand de quatre nombres ».
+- Exercice « comparer » : les deux nombres l'un sous l'autre dans le tableau, l'élève clique sur le premier rang où les chiffres diffèrent, puis choisit le plus grand ; l'aide complète les cases vides avec des zéros gris.
+- Nombres à virgule dans « ranger », avec repérage de l'erreur « les chiffres après la virgule comparés comme des entiers » ; grands carrés et aide « même nombre de chiffres après la virgule » dans « signe ».
+
 ## 2026-11-26 · Module 3, séance 5 « Placer sur une droite graduée »
 
 ### Ajouté

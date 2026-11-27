@@ -527,3 +527,14 @@ button.gn-chiffre.zero.zero-barre{color:var(--doux);background:var(--surface);}
 button.gn-chiffre.zero.zero-barre::after{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:4px solid var(--rouge);transform:rotate(-30deg);}
 .glisse-case{display:flex;align-items:center;justify-content:center;}
 .glisse-case.glisse-zero{font-size:1.8rem;font-weight:700;color:var(--doux);}
+
+/* Module 3 : comparer deux nombres rang par rang, grands carrés côte à côte */
+.tableau-comparer td{font-size:1.8rem;font-weight:700;min-width:54px;height:54px;}
+.tableau-comparer th{padding:0;}
+.btn-rang{width:100%;min-height:44px;padding:6px 8px;border:none;background:none;font:inherit;font-weight:700;cursor:pointer;}
+.btn-rang:disabled{cursor:default;}
+.tableau-comparer .colonne-choisie{outline:3px solid var(--accent);outline-offset:-3px;}
+.tableau-comparer .colonne-juste{background:#d3f9d8;}
+body.sombre .tableau-comparer .colonne-juste{background:#1f4a2a;}
+.tableau-comparer td.chiffre-ajoute{color:var(--doux);font-weight:400;}
+.figures-signe{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;}

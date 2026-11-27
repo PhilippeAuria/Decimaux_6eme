@@ -69,7 +69,13 @@ window.D6 = window.D6 || {};
     return s;
   }
 
-  D6.decimaux = { decimal, saisie, grandsCarres, valeurTexte };
+  // « 2,35 » donne la fraction [235, 100] (pour comparer sans calcul à virgule)
+  function fraction(texte) {
+    const [e, d = ''] = texte.split(',');
+    return [Number(e + d), Math.pow(10, d.length)];
+  }
+
+  D6.decimaux = { decimal, saisie, grandsCarres, valeurTexte, fraction };
   D6.ajouterErreurs && D6.ajouterErreurs({
     'virgule': 'Place mal la virgule',
     'position-chiffre': 'Se trompe dans la position des chiffres'
