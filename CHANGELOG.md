@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Plein écran
+
+### Ajouté
+- Bouton « Plein écran » dans l'en-tête de la page élève et de l'espace professeur (à côté de « Sombre »). Il devient « Quitter le plein écran » ; la touche Échap fonctionne aussi. Il n'apparaît pas sur les appareils qui ne savent pas passer en plein écran (iPhone).
+
 ## 2026-11-27 · Supervision, résultats et classeur Excel
 
 ### Ajouté
