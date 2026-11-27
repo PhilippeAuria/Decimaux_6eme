@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 4, séance 5 « Multiplier par 10, 100 et 1 000 »
+
+### Ajouté
+- Module 4, séance 5 « Multiplier par 10, 100 et 1 000 » : avec les jetons, chaque jeton devient 10 jetons puis change de colonne (0,3 × 10 ; 2,45 × 10 ; 24,5 × 10 pour obtenir 2,45 × 100) ; 0,4 × 1 000 au glisse-nombre ; Léo (3,4 × 10 = 3,40) ; trouver le résultat, le facteur ou le nombre de départ ; problèmes de prix et de masses ; défis.
+- Nouvelle activité « égalité à trou » (a × 10 = …) : les étiquettes proposées repèrent le zéro écrit à la fin et le décalage d'un rang de trop ou de pas assez.
+
+### Modifié
+- L'appli s'appelle désormais « Comprendre les décimaux » (titre, en-tête, pages légales, mode classe). L'installateur remplace l'ancienne icône du Bureau par la nouvelle. Les noms de dossiers et l'adresse de la Forge ne changent pas.
+
 ## 2026-11-27 · Module 4, séance 4 « Poser une soustraction »
 
 ### Ajouté

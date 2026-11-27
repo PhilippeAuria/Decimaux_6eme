@@ -1,4 +1,4 @@
-/* Décimaux 6ème : styles. Thème clair par défaut, thème sombre avec body.sombre, texte agrandi avec html.grand-texte. */
+/* Comprendre les décimaux : styles. Thème clair par défaut, thème sombre avec body.sombre, texte agrandi avec html.grand-texte. */
 
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/dmsans-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/dmsans-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
@@ -54,7 +54,8 @@ a{color:var(--accent);}
 .logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--texte);cursor:pointer;padding:4px;font:inherit;}
 .logo-frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;background:var(--accent);color:var(--accent-texte);font-weight:700;font-size:.8rem;line-height:1.05;}
 .logo-frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px;}
-.logo-texte{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;}
+.logo-texte{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;text-align:left;line-height:1.15;}
+@media (max-width:480px){.logo-texte{font-size:1.05rem;}}
 .entete-eleve{display:flex;align-items:center;gap:10px;margin-left:auto;}
 .nom-eleve{font-weight:600;}
 .reglages{display:flex;gap:6px;}

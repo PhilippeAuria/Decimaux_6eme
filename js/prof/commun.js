@@ -16,7 +16,7 @@ window.D6 = window.D6 || {};
         body: corps ? JSON.stringify(corps) : undefined
       });
     } catch (e) {
-      throw new Error('Le serveur ne répond pas. Vérifiez que la fenêtre noire de Décimaux 6ème est toujours ouverte.');
+      throw new Error('Le serveur ne répond pas. Vérifiez que la fenêtre noire de Comprendre les décimaux est toujours ouverte.');
     }
     const d = await r.json().catch(() => null);
     if (!r.ok) throw new Error((d && d.erreur) || 'Erreur du serveur.');

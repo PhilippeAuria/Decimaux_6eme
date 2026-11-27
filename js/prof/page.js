@@ -39,7 +39,7 @@
       document.querySelector('.onglets').hidden = true;
       vider(document.getElementById('principal')).appendChild(el('section', { class: 'ecran' }, [
         el('h1', { text: 'Le mode classe n\'est pas lancé' }),
-        el('p', { class: 'intro', text: 'Cette page fonctionne seulement sur le PC du professeur, quand Décimaux 6ème est lancé en mode classe : double-cliquez sur l\'icône « Décimaux 6ème, mode classe » du Bureau.' }),
+        el('p', { class: 'intro', text: 'Cette page fonctionne seulement sur le PC du professeur, quand Comprendre les décimaux est lancé en mode classe : double-cliquez sur l\'icône « Comprendre les décimaux, mode classe » du Bureau.' }),
         el('p', { class: 'alerte', text: e.message })
       ]));
       return;

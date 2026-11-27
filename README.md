@@ -1,11 +1,11 @@
-# Décimaux 6ème · Comprendre les nombres décimaux en manipulant
+# Comprendre les décimaux · Fractions et nombres décimaux en manipulant
 
-Décimaux 6ème accompagne les élèves de 6ème en difficulté, des fractions simples jusqu'aux opérations sur les nombres décimaux et aux problèmes. Chaque notion suit la méthode de Singapour : on manipule des objets virtuels, puis on représente, et enfin on écrit avec des nombres. Sans compte, rien ne quitte l'appareil.
+Comprendre les décimaux accompagne les élèves de 6ème en difficulté, des fractions simples jusqu'aux opérations sur les nombres décimaux et aux problèmes. Chaque notion suit la méthode de Singapour : on manipule des objets virtuels, puis on représente, et enfin on écrit avec des nombres. Sans compte, rien ne quitte l'appareil.
 
 🔗 **Utiliser en ligne :** https://auriaphilippe.forge.apps.education.fr/Decimaux_6eme/
 📄 Licence [GNU GPL v3](LICENSE) · 📜 [Nouveautés](CHANGELOG.md) · 🛡️ [Sécurité](SECURITY.md) · ♿ [Accessibilité](accessibilite.html)
 
-> **État : en construction.** Le module 1 « Fractions et partages » est complet (5 séances). Le module 2 « Fractions décimales » est complet (5 séances). Le module 3 « Nombres décimaux » est complet (8 séances, jusqu'à « Arrondir »). Module 4 : les séances 1 « Additionner avec les jetons », 2 « Poser une addition », 3 « Soustraire avec des échanges » et 4 « Poser une soustraction » sont complètes. Les autres séances sont annoncées et seront ajoutées une par une.
+> **État : en construction.** Le module 1 « Fractions et partages » est complet (5 séances). Le module 2 « Fractions décimales » est complet (5 séances). Le module 3 « Nombres décimaux » est complet (8 séances, jusqu'à « Arrondir »). Module 4 : les séances 1 « Additionner avec les jetons », 2 « Poser une addition », 3 « Soustraire avec des échanges », 4 « Poser une soustraction » et 5 « Multiplier par 10, 100 et 1 000 » sont complètes. Les autres séances sont annoncées et seront ajoutées une par une.
 
 ## Pour quoi faire ?
 
@@ -37,7 +37,7 @@ Sans mode classe, les résultats sont gardés sur le poste utilisé. Pour l'util
 
 Le **mode classe** s'installe une seule fois sur le PC du professeur (Windows), sans droits d'administrateur. Les postes des élèves n'ont besoin de rien : ils ouvrent l'adresse du PC du professeur dans leur navigateur. Tous les résultats arrivent sur le PC du professeur.
 
-1. Dans l'espace professeur de l'appli, téléchargez `installation/Installer Decimaux 6eme.bat` et double-cliquez dessus. Il télécharge l'appli depuis la Forge, Node.js portable si besoin, et crée l'icône « Décimaux 6ème - mode classe » sur le Bureau. Mode d'emploi détaillé : [fiche d'installation](installation/fiche-installation.html).
+1. Dans l'espace professeur de l'appli, téléchargez `installation/Installer Decimaux 6eme.bat` et double-cliquez dessus. Il télécharge l'appli depuis la Forge, Node.js portable si besoin, et crée l'icône « Comprendre les décimaux - mode classe » sur le Bureau. Mode d'emploi détaillé : [fiche d'installation](installation/fiche-installation.html).
 2. À chaque séance, double-cliquez sur l'icône : la page professeur s'ouvre, avec l'adresse à donner aux élèves et son QR code. L'appli se met à jour toute seule si Internet est disponible.
 3. Onglet **Paramétrage** : vos classes (proposées aux élèves dans un menu), les seuils « à aider » et « inactif ».
 4. Onglet **Supervision** : chaque élève en direct (séance, étape, exercice), liste des élèves à aider, alerte sonore (bouton « Son » pour la couper), message affiché en grand sur l'écran d'un élève, erreurs fréquentes de la classe.

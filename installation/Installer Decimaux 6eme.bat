@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
-title Installation de Decimaux 6eme (mode classe)
+title Installation de Comprendre les decimaux (mode classe)
 echo.
 echo  ==========================================================
-echo    Installation de Decimaux 6eme, mode classe
+echo    Installation de Comprendre les decimaux, mode classe
 echo    Rien a installer sur les postes des eleves.
 echo    Aucun droit d'administrateur n'est necessaire.
 echo  ==========================================================

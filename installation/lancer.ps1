@@ -1,8 +1,8 @@
 ﻿# Lanceur du mode classe : met l'appli à jour si une nouvelle version existe sur la Forge, puis démarre le serveur.
-# Lancé par l'icône « Décimaux 6ème - mode classe » du Bureau.
+# Lancé par l'icône « Comprendre les décimaux - mode classe » du Bureau.
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
-$Host.UI.RawUI.WindowTitle = 'Décimaux 6ème - mode classe (ne pas fermer pendant la séance)'
+$Host.UI.RawUI.WindowTitle = 'Comprendre les décimaux - mode classe (ne pas fermer pendant la séance)'
 $Depot = 'https://forge.apps.education.fr/auriaphilippe/Decimaux_6eme'
 $Port = 3100
 

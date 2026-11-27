@@ -140,12 +140,12 @@ if (require.main === module) {
   try { app = creerServeur(); } catch (e) { console.error('\n' + e.message + '\n'); process.exit(1); }
   app.serveur.on('error', e => {
     console.error(e.code === 'EADDRINUSE'
-      ? `\nLe port ${portVoulu} est déjà utilisé : Décimaux 6ème est peut-être déjà lancé. Fermez l'autre fenêtre noire.\n`
+      ? `\nLe port ${portVoulu} est déjà utilisé : Comprendre les décimaux est peut-être déjà lancé. Fermez l'autre fenêtre noire.\n`
       : '\nImpossible de démarrer : ' + e.message + '\n');
     process.exit(1);
   });
   app.serveur.listen(portVoulu, () => {
-    console.log('\n  Décimaux 6ème · mode classe (version ' + lireVersion() + ')');
+    console.log('\n  Comprendre les décimaux · mode classe (version ' + lireVersion() + ')');
     console.log('  NE FERMEZ PAS CETTE FENÊTRE pendant la séance.\n');
     console.log('  Professeur (sur ce PC) : http://localhost:' + portVoulu + '/prof.html');
     console.log('  Adresse(s) pour les élèves :');

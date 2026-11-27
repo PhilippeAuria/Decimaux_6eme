@@ -1,6 +1,6 @@
 # Sécurité
 
-Décimaux 6ème est une suite de fichiers statiques (HTML, CSS, JavaScript). En ligne, elle n'a ni serveur, ni compte, ni base de données. En **mode classe**, un petit serveur sans dépendance (`serveur/`, Node.js seul) tourne sur le PC du professeur, dans le réseau de l'établissement.
+Comprendre les décimaux est une suite de fichiers statiques (HTML, CSS, JavaScript). En ligne, elle n'a ni serveur, ni compte, ni base de données. En **mode classe**, un petit serveur sans dépendance (`serveur/`, Node.js seul) tourne sur le PC du professeur, dans le réseau de l'établissement.
 
 ## Mesures en place
 

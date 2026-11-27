@@ -1,4 +1,4 @@
-﻿# Installation (ou mise à jour) du mode classe de Décimaux 6ème sur le PC du professeur.
+﻿# Installation (ou mise à jour) du mode classe de Comprendre les décimaux sur le PC du professeur.
 # Appelé par « Installer Decimaux 6eme.bat » ou par le lanceur (mise à jour), avec -Source : dossier de l'appli à installer.
 # Aucun droit d'administrateur n'est nécessaire : tout est rangé dans Documents\Decimaux 6eme.
 # -Racine et -SansRaccourci servent aux essais (installer ailleurs, sans toucher au Bureau).
@@ -18,7 +18,7 @@ $Appli = Join-Path $Racine 'appli'
 $Resultats = Join-Path $Racine 'resultats'
 $DossierNode = Join-Path $Racine 'node'
 
-if (-not (Test-Path (Join-Path $Source 'serveur\serveur.js'))) { throw "Le dossier $Source ne contient pas l'appli Décimaux 6ème." }
+if (-not (Test-Path (Join-Path $Source 'serveur\serveur.js'))) { throw "Le dossier $Source ne contient pas l'appli Comprendre les décimaux." }
 
 # 1. Copie de l'appli (les résultats des élèves, rangés à part, ne sont jamais touchés)
 Ecrire '[1/3] Copie de l''application...'
@@ -70,13 +70,15 @@ if ($VersionSysteme -ge $NodeMinimum) {
 Ecrire '[3/3] Création de l''icône sur le Bureau...'
 if ($SansRaccourci) { Ecrire '      (essai : pas d''icône)'; return }
 $Bureau = [Environment]::GetFolderPath('Desktop')
-$Raccourci = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Bureau 'Décimaux 6ème - mode classe.lnk'))
+# Ancien nom de l'appli : on retire l'ancienne icône
+Remove-Item -LiteralPath (Join-Path $Bureau 'Décimaux 6ème - mode classe.lnk') -ErrorAction SilentlyContinue
+$Raccourci = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Bureau 'Comprendre les décimaux - mode classe.lnk'))
 $Raccourci.TargetPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
 $Raccourci.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$Appli\installation\lancer.ps1`""
 $Raccourci.WorkingDirectory = $Racine
-$Raccourci.Description = 'Lancer Décimaux 6ème en mode classe'
+$Raccourci.Description = 'Lancer Comprendre les décimaux en mode classe'
 $Raccourci.Save()
 
 Write-Host ''
 Ecrire 'Installation terminée !'
-Ecrire 'Pour chaque séance : double-cliquez sur l''icône « Décimaux 6ème - mode classe » du Bureau.'
+Ecrire 'Pour chaque séance : double-cliquez sur l''icône « Comprendre les décimaux - mode classe » du Bureau.'
