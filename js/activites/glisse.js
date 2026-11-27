@@ -26,7 +26,7 @@
       const grille = el('div', { class: 'glisse-nombre' });
       COLONNES.forEach(([, nom]) => grille.appendChild(el('div', { class: 'glisse-titre', text: nom })));
       const rail = el('div', { class: 'glisse-rail' });
-      COLONNES.forEach(([c]) => rail.appendChild(el('div', { class: 'glisse-case' + (c === 'U' ? ' glisse-unites' : '') })));
+      const cases = COLONNES.map(([c]) => rail.appendChild(el('div', { class: 'glisse-case' + (c === 'U' ? ' glisse-unites' : '') })));
       const bande = el('div', { class: 'glisse-bande', 'aria-hidden': 'true' }, [...s].map(ch => el('span', { class: 'glisse-chiffre', text: ch })));
       rail.appendChild(bande);
       rail.appendChild(el('span', { class: 'glisse-virgule', text: ',', 'aria-hidden': 'true' }));
@@ -50,7 +50,17 @@
         p = nouveau;
         dessiner();
       }
+      // Zéros des cases vides qui comptent : entre la virgule et les chiffres (0,01), ou après les chiffres (270)
+      function zeros() {
+        const haut = premierRang(), bas = p;
+        COLONNES.forEach(([, , rang], i) => {
+          const utile = (haut < 0 && rang <= 0 && rang > haut) || (bas > 0 && rang >= 0 && rang < bas);
+          cases[i].textContent = utile ? '0' : '';
+          cases[i].classList.toggle('glisse-zero', utile);
+        });
+      }
       function dessiner() {
+        zeros();
         bande.style.left = (colonneDe(premierRang()) * L) + 'px';
         gauche.disabled = fini || colonneDe(premierRang() + 1) < 0;
         droite.disabled = fini || colonneDe(p - 1) < 0;

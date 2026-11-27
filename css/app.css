@@ -525,3 +525,5 @@ body.sombre .gn-chiffre.dans-accolade{background:#5b4a12;}
 button.gn-chiffre.zero{position:relative;}
 button.gn-chiffre.zero.zero-barre{color:var(--doux);background:var(--surface);}
 button.gn-chiffre.zero.zero-barre::after{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:4px solid var(--rouge);transform:rotate(-30deg);}
+.glisse-case{display:flex;align-items:center;justify-content:center;}
+.glisse-case.glisse-zero{font-size:1.8rem;font-weight:700;color:var(--doux);}

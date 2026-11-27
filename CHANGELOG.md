@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Glisse-nombre : les zéros
+
+### Modifié
+- Glisse-nombre : les zéros des cases vides qui comptent s'affichent en gris, comme sur le matériel (0 des unités et des dixièmes dans 0,01 ou 0,056, 0 des unités dans 270).
+
 ## 2026-11-26 · Module 3, séance 4 « Les zéros utiles et inutiles »
 
 ### Ajouté
