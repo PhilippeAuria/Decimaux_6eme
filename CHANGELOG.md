@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 5, séance 1 « Le modèle en barres »
+
+### Ajouté
+- Module 5, séance 1 « Le modèle en barres » : un ruban coupé en deux (partie inconnue), deux achats (tout inconnu), deux tailles (« de plus »), deux sacs (« combien de plus ? »), des cahiers au même prix (parts égales) ; schémas à compléter sans calcul ; « quel calcul donne l'autre partie ? » ; problèmes de prix, de longueurs et de masses ; défis.
+- Nouvelle activité « modèle en barres » : l'élève place les nombres de l'énoncé et le « ? » sur le schéma (barres proportionnelles, accolade pour le total), choisit le calcul, puis écrit le résultat. Les deux parties d'une barre peuvent être placées dans n'importe quel ordre. Deux nouvelles erreurs suivies : représenter mal le problème, choisir la mauvaise opération.
+
 ## 2026-11-27 · Module 4, séance 8 « Estimer un résultat »
 
 ### Ajouté
