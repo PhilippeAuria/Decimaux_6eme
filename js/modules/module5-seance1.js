@@ -4,65 +4,7 @@
 'use strict';
 (function (D6) {
   const { choisir, hasard, melanger } = D6.outils;
-  const PRENOMS = ['Lina', 'Hugo', 'Inès', 'Malik', 'Jade', 'Rayan', 'Emma', 'Nathan'];
-  const ELLES = ['Lina', 'Inès', 'Jade', 'Emma'];
-  const il = p => (ELLES.includes(p) ? 'elle' : 'il');
-  const de = p => (/^[AEIOUÉ]/.test(p) ? `d'${p}` : `de ${p}`);
-  const sansDix = (min, max) => { let v; do { v = hasard(min, max); } while (v % 10 === 0); return v; };
-
-  // Écriture d'un nombre : en euros (centimes) avec deux chiffres après la virgule, sauf pour un nombre entier d'euros
-  function ecrire(k, den, euros) {
-    if (euros) return k % 100 === 0 ? String(k / 100) : D6.decimaux.decimal(k, 100);
-    return D6.decimaux.valeurTexte(0, k, den);
-  }
-
-  // Partie-tout : une barre coupée en deux parties a et b, le tout t sous l'accolade. inconnu : 'a', 'b' ou 't'.
-  function partieTout({ a, b, den = 10, euros = false, unite = '', inconnu, nom = '', consigne, explication, apres }) {
-    const t = a + b, e = k => ecrire(k, den, euros);
-    const valeurs = { a: e(a), b: e(b), t: e(t) };
-    valeurs[inconnu] = '?';
-    const connue = inconnu === 'a' ? b : a;
-    const options = inconnu === 't'
-      ? [{ texte: `${e(a)} + ${e(b)}`, juste: true }, { texte: `${e(Math.max(a, b))} − ${e(Math.min(a, b))}`, message: 'On cherche le tout, la barre entière : on réunit les deux parties.' }]
-      : [{ texte: `${e(t)} − ${e(connue)}`, juste: true }, { texte: `${e(t)} + ${e(connue)}`, message: `On cherche une partie : elle est plus petite que le tout, ${e(t)}. On enlève la partie connue.` }];
-    return {
-      type: 'barres', consigne,
-      lignes: [{ nom, segments: [{ v: a, cle: 'a' }, { v: b, cle: 'b' }] }],
-      accolades: [{ ligne: 0, de: 0, a: 1, cle: 't' }],
-      valeurs, echangeables: [['a', 'b']], explication, apres,
-      calcul: { options, resultat: e(inconnu === 't' ? t : inconnu === 'a' ? a : b), unite }
-    };
-  }
-
-  // Comparaison : la petite barre x, la grande barre = x (en pointillés) + l'écart d ; la grande valeur g sous l'accolade.
-  // inconnu : 'g' (« ... de plus ») ou 'd' (« combien de plus ? »)
-  function comparaison({ x, d, den = 10, euros = false, unite = '', inconnu, petit, grand, consigne, explication, apres }) {
-    const g = x + d, e = k => ecrire(k, den, euros);
-    const valeurs = { x: e(x), d: e(d), g: e(g) };
-    valeurs[inconnu] = '?';
-    const options = inconnu === 'g'
-      ? [{ texte: `${e(x)} + ${e(d)}`, juste: true }, { texte: `${e(Math.max(x, d))} − ${e(Math.min(x, d))}`, message: `La grande barre, c'est la petite barre et encore ${e(d)} : on ajoute.` }]
-      : [{ texte: `${e(g)} − ${e(x)}`, juste: true }, { texte: `${e(g)} + ${e(x)}`, message: 'On cherche l\'écart, le morceau qui dépasse : on enlève la petite barre de la grande.' }];
-    return {
-      type: 'barres', consigne,
-      lignes: [{ nom: petit, segments: [{ v: x, cle: 'x' }] }, { nom: grand, segments: [{ v: x }, { v: d, cle: 'd' }] }],
-      accolades: [{ ligne: 1, de: 0, a: 1, cle: 'g' }],
-      valeurs, explication, apres,
-      calcul: { options, resultat: e(inconnu === 'g' ? g : d), unite }
-    };
-  }
-
-  // Parts égales : n parts de p, le total sous l'accolade
-  function partsEgales({ p, n, den = 100, euros = true, unite = '€', nom = '', consigne, explication, apres }) {
-    const e = k => ecrire(k, den, euros);
-    return {
-      type: 'barres', consigne,
-      lignes: [{ nom, segments: Array.from({ length: n }, () => ({ v: p, cle: 'p' })) }],
-      accolades: [{ ligne: 0, de: 0, a: n - 1, cle: 't' }],
-      valeurs: { p: e(p), t: '?' }, intrus: [String(n)], explication, apres,
-      calcul: { options: [{ texte: `${e(p)} × ${n}`, juste: true }, { texte: `${e(p)} + ${n}`, message: `Il y a ${n} parts égales de ${e(p)} : on prend ${n} fois ${e(p)}.` }], resultat: e(p * n), unite }
-    };
-  }
+  const { ecrire, partieTout, comparaison, partsEgales, sansCalcul, PRENOMS, il, de, sansDix } = D6.modelesBarres;
 
   // Générateurs
   function genRuban() {
@@ -98,8 +40,6 @@
     return partsEgales({ p, n, nom: 'prix',
       consigne: [`Un ${objet[0]} coûte ${ecrire(p, 100, true)} €. Combien coûtent ${n} ${objet[1]} ? Placez les nombres sur le schéma, puis calculez.`] });
   }
-  // Seulement le schéma, sans le calcul
-  const sansCalcul = ex => Object.assign({}, ex, { calcul: undefined, consigne: [ex.consigne[0].replace(' Placez les nombres sur le schéma, puis calculez.', ' Placez les nombres sur le schéma.')] });
   function genQuelCalcul() {
     const T = sansDix(30, 95), A = sansDix(8, T - 8), t = ecrire(T, 10), a = ecrire(A, 10);
     return {

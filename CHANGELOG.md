@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 5, séance 2 « Problèmes d'addition et de soustraction »
+
+### Ajouté
+- Module 5, séance 2 « Problèmes d'addition et de soustraction » : courses à trois articles, randonnée en trois étapes (partie inconnue), temps de course (« de moins »), bouteille et canette (« combien de plus ? »), et des énoncés piégés : « Lina a 3,50 € de plus que Hugo » (on soustrait), « le chat pèse 1,8 kg de moins que le chien » (on ajoute) ; « quelle barre est la plus longue ? » ; défis.
+- Le modèle en barres accepte trois parties (placées dans n'importe quel ordre) et la recherche de la petite barre. Nouvelle erreur suivie : choisir l'opération d'après un mot de l'énoncé.
+
+### Modifié
+- Les schémas du module 5 sont fabriqués par un fichier commun (`js/modules/module5-modeles.js`). La colonne des noms des barres est plus large.
+
 ## 2026-11-27 · Module 5, séance 1 « Le modèle en barres »
 
 ### Ajouté

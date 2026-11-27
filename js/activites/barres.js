@@ -6,7 +6,8 @@
 //   accolades: [{ ligne: 0, de: 0, a: 1, cle: 't' }]   (sous la ligne, des segments de à a compris),
 //   valeurs: { a: '1,7', b: '?', t: '2,5' },   (ce qu'il faut placer dans chaque case ; plusieurs cases peuvent avoir la même clé)
 //   intrus: ['4,2'],                             (étiquettes en plus)
-//   echangeables: [['a', 'b']],                  (deux parties que l'on peut placer dans un ordre ou dans l'autre)
+//   echangeables: [['a', 'b']],                  (des cases que l'on peut remplir dans n'importe quel ordre)
+//   Une option de calcul peut avoir sa propre erreur (option.erreur), sinon 'choix-operation'.
 //   calcul: { options: [{ texte: '2,5 − 1,7', juste: true }, { texte: '2,5 + 1,7', message }], resultat: '0,8', unite: 'm' },
 //   consigne, explication (dans la correction), apres
 // }
@@ -18,7 +19,8 @@
   D6.ajouterActivite('barres', {
     erreurs: {
       'modele-barres': 'Représente mal un problème avec le modèle en barres',
-      'choix-operation': 'Choisit la mauvaise opération pour résoudre un problème'
+      'choix-operation': 'Choisit la mauvaise opération pour résoudre un problème',
+      'mot-inducteur': 'Choisit l\'opération d\'après un mot de l\'énoncé (« plus » donc addition, « moins » donc soustraction)'
     },
 
     creer(zone, ex) {
@@ -75,16 +77,17 @@
 
       function verifierSchema() {
         if (cases.some(c => place.valeur(c.trou) === null)) return { vide: true, message: 'Placez un nombre (ou le « ? ») dans chaque case du schéma.' };
-        // Deux parties d'une même barre peuvent être placées dans un ordre ou dans l'autre
-        const attendu = Object.assign({}, ex.valeurs);
-        (ex.echangeables || []).forEach(([k1, k2]) => {
-          const v1 = cases.find(c => c.cle === k1), v2 = cases.find(c => c.cle === k2);
-          if (v1 && v2 && place.valeur(v1.trou) === ex.valeurs[k2] && place.valeur(v2.trou) === ex.valeurs[k1]) { attendu[k1] = ex.valeurs[k2]; attendu[k2] = ex.valeurs[k1]; }
+        // Les parties d'une même barre peuvent être placées dans n'importe quel ordre
+        const justes = new Set();
+        (ex.echangeables || []).forEach(groupe => {
+          const cs = cases.filter(c => groupe.includes(c.cle));
+          const mis = cs.map(c => place.valeur(c.trou)).sort().join('|'), voulu = cs.map(c => ex.valeurs[c.cle]).sort().join('|');
+          if (mis === voulu) cs.forEach(c => justes.add(c));
         });
-        const fausse = cases.find(c => place.valeur(c.trou) !== attendu[c.cle]);
+        const fausse = cases.find(c => !justes.has(c) && place.valeur(c.trou) !== ex.valeurs[c.cle]);
         if (!fausse) return null;
         const v = place.valeur(fausse.trou);
-        if (v === '?' || attendu[fausse.cle] === '?') return { ok: false, erreur: 'modele-barres', message: 'Le « ? » marque ce que l\'on cherche. Relisez la question : que demande-t-on ?' };
+        if (v === '?' || ex.valeurs[fausse.cle] === '?') return { ok: false, erreur: 'modele-barres', message: 'Le « ? » marque ce que l\'on cherche. Relisez la question : que demande-t-on ?' };
         const estTout = (ex.accolades || []).some(a => a.cle === fausse.cle);
         const vientDuTout = (ex.accolades || []).some(a => ex.valeurs[a.cle] === v);
         if (!estTout && vientDuTout) return { ok: false, erreur: 'modele-barres', message: `${v}, c'est le total : sa place est sous l'accolade, qui entoure toute la barre.` };
@@ -100,7 +103,7 @@
           if (c === null) return { vide: true, message: 'Le schéma est juste. Choisissez maintenant le calcul.' };
           if (c !== juste.texte) {
             const o = ex.calcul.options.find(x => x.texte === c);
-            return { ok: false, erreur: 'choix-operation', message: o.message || 'Regardez le schéma : cherche-t-on le tout, ou une partie ?' };
+            return { ok: false, erreur: o.erreur || 'choix-operation', message: o.message || 'Regardez le schéma : cherche-t-on le tout, ou une partie ?' };
           }
           return sRes.verifier();
         },
