@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-26 · Module 3, séance 4 « Les zéros utiles et inutiles »
+
+### Ajouté
+- Module 3, séance 4 « Les zéros utiles et inutiles » : jetons pour 2,50 puis 2,05, porte-monnaie 3,50 € et 3,05 €, grand carré (0,5 = 0,50), barrer les zéros inutiles de 02,500 ; Malik (2,05 = 2,5 ?) et Léa (3,40 > 3,4 ?) ; barrer, comparer des nombres à virgule ; défi « cochez les nombres égaux ».
+- Exercice « zeros » (barrer les zéros inutiles, refus motivé des zéros utiles) ; nombres à virgule dans « signe », avec deux nouvelles erreurs suivies : croire qu'un zéro final change le nombre, croire que le nombre qui a le plus de décimales est le plus grand.
+
 ## 2026-11-26 · Module 3, séance 3 « Le rôle de chaque chiffre »
 
 ### Ajouté

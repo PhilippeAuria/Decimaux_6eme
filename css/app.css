@@ -520,3 +520,8 @@ button.gn-chiffre:disabled{cursor:default;}
 body.sombre .gn-chiffre.dans-accolade{background:#5b4a12;}
 .gn-virgule{color:var(--rouge);padding:0 2px;}
 .gn-legende{flex-basis:100%;text-align:center;font-size:.95rem;font-weight:400;color:var(--doux);margin:4px 0 0;}
+
+/* Module 3 : barrer les zéros inutiles */
+button.gn-chiffre.zero{position:relative;}
+button.gn-chiffre.zero.zero-barre{color:var(--doux);background:var(--surface);}
+button.gn-chiffre.zero.zero-barre::after{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:4px solid var(--rouge);transform:rotate(-30deg);}

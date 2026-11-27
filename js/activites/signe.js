@@ -1,6 +1,7 @@
 // Activité « signe » : compléter avec <, > ou = entre deux fractions (ou une fraction et un nombre entier).
 // Exercice : { type: 'signe', a: [k, n], b: [k, n] ([n, 1] pour un entier), figure (vrai : les deux bandes sont
 //              dessinées ; faux : elles n'apparaissent qu'avec l'aide), consigne, apres }
+// textes: ['2,50', '2,5'] : les deux nombres sont affichés avec une virgule (a et b servent seulement à comparer).
 'use strict';
 (function (D6) {
   const { el, fractionEl } = D6.outils;
@@ -13,7 +14,9 @@
       'grand-denominateur': 'Pense que plus le dénominateur est grand, plus la fraction est grande',
       'compare-num-sans-den': 'Compare les numérateurs sans regarder les dénominateurs',
       'signe-inverse': 'Confond les signes < et >',
-      'comparaison': 'Se trompe en comparant deux fractions'
+      'comparaison': 'Se trompe en comparant deux fractions',
+      'zero-fin': 'Pense qu\'un zéro à la fin de la partie décimale change le nombre',
+      'decimale-longue': 'Pense que le nombre qui a le plus de décimales est le plus grand'
     },
 
     creer(zone, ex) {
@@ -35,13 +38,25 @@
       }
       if (ex.figure) montrerFigures();
 
+      const montre = i => (ex.textes ? el('span', { class: 'nombre-decimal', text: ex.textes[i] }) : ecrire([a, b][i]));
       const eSigne = el('button', { type: 'button', class: 'emplacement', 'aria-label': 'signe' });
-      zone.appendChild(el('p', { class: 'phrase-trous phrase-grande' }, [ecrire(a), ' ', eSigne, ' ', ecrire(b)]));
+      zone.appendChild(el('p', { class: 'phrase-trous phrase-grande' }, [montre(0), ' ', eSigne, ' ', montre(1)]));
       const reserve = el('div', { class: 'reserve', 'aria-label': 'Signes à placer' });
       zone.appendChild(reserve);
       const place = D6.placement({ reserve, emplacements: [eSigne], infini: true, etiquettes: ['<', '=', '>'].map(v => ({ valeur: v, contenu: () => v })) });
 
+      // Nombres à virgule : erreurs propres à l'écriture décimale
+      function diagnosticDecimal(s) {
+        const decimales = t => (t.split(',')[1] || '').length;
+        if (bon === '=') return { erreur: 'zero-fin', message: 'Un zéro à la fin de la partie décimale ne change pas le nombre : il n\'ajoute aucun centième.' };
+        const plusLong = decimales(ex.textes[0]) > decimales(ex.textes[1]) ? '>' : decimales(ex.textes[0]) < decimales(ex.textes[1]) ? '<' : null;
+        if (plusLong && s === plusLong) return { erreur: 'decimale-longue', message: 'Le nombre qui a le plus de chiffres après la virgule n\'est pas forcément le plus grand. Comparez rang par rang : unités, puis dixièmes, puis centièmes.' };
+        if (s !== '=') return { erreur: 'signe-inverse', message: 'Le signe est à l\'envers : la pointe du signe est du côté du plus petit nombre.' };
+        return { erreur: 'comparaison', message: 'Ces deux nombres ne sont pas égaux. Comparez rang par rang : unités, puis dixièmes, puis centièmes.' };
+      }
+
       function diagnostic(s) {
+        if (ex.textes) return diagnosticDecimal(s);
         const memeNum = a[0] === b[0] && a[1] !== b[1];
         if (memeNum && s === (a[1] > b[1] ? '>' : '<')) {
           return { erreur: 'grand-denominateur', message: 'Attention : plus on partage en beaucoup de parts, plus chaque part est petite.' };
@@ -72,6 +87,7 @@
           place.poser(eSigne, bon);
           place.bloquer();
           montrerFigures();
+          if (ex.textes) return [`${ex.textes[0]} ${bon} ${ex.textes[1]}. `].concat(ex.apres || []);
           return [F.segment(a), ` ${bon} `, F.segment(b), '. '].concat(ex.apres || []);
         }
       };
