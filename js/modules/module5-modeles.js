@@ -2,7 +2,8 @@
 // Les nombres sont des entiers en dixièmes (den 10), en centièmes (den 100) ou en centimes (euros).
 //   partieTout   : une barre coupée en 2 ou 3 parties, le total sous l'accolade
 //   comparaison  : deux barres l'une sous l'autre (la petite, puis la grande avec l'écart)
-//   partsEgales  : n parts égales, le total sous l'accolade
+//   partsEgales  : n parts égales, le total sous l'accolade (le nombre se place dans la première part)
+//   foisPlus     : « n fois plus », la petite barre et la grande faite de n petites barres
 'use strict';
 (function (D6) {
   // Un nombre en euros a deux chiffres après la virgule, sauf un nombre entier d'euros
@@ -68,10 +69,22 @@
     const den = o.den || 100, euros = o.euros !== false, e = k => ecrire(k, den, euros);
     return {
       type: 'barres', consigne: o.consigne,
-      lignes: [{ nom: o.nom || '', segments: Array.from({ length: n }, () => ({ v: p, cle: 'p' })) }],
+      lignes: [{ nom: o.nom || '', segments: Array.from({ length: n }, (_, i) => (i ? { v: p, plein: true } : { v: p, cle: 'p' })) }],
       accolades: [{ ligne: 0, de: 0, a: n - 1, cle: 't' }],
       valeurs: { p: e(p), t: '?' }, intrus: [String(n)], explication: o.explication, apres: o.apres,
       calcul: { options: [option(`${e(p)} × ${n}`, true), option(`${e(p)} + ${n}`, false, `Il y a ${n} parts égales de ${e(p)} : on prend ${n} fois ${e(p)}.`)], resultat: e(p * n), unite: o.unite === undefined ? '€' : o.unite }
+    };
+  }
+
+  // « n fois plus » : la petite barre x, la grande faite de n barres comme la petite
+  function foisPlus(o) {
+    const { x, n } = o, e = k => ecrire(k, o.den || 100, o.euros);
+    return {
+      type: 'barres', consigne: o.consigne,
+      lignes: [{ nom: o.petit, segments: [{ v: x, cle: 'x' }] }, { nom: o.grand, segments: Array.from({ length: n }, () => ({ v: x, plein: true })) }],
+      accolades: [{ ligne: 1, de: 0, a: n - 1, cle: 'g' }],
+      valeurs: { x: e(x), g: '?' }, intrus: [String(n)], explication: o.explication, apres: o.apres,
+      calcul: { options: [option(`${e(x)} × ${n}`, true), option(`${e(x)} + ${n}`, false, `« ${n} fois plus » : la grande barre est faite de ${n} barres comme la petite. On multiplie.`)], resultat: e(x * n), unite: o.unite || '' }
     };
   }
 
@@ -88,5 +101,5 @@
   const que = p => (/^[AEIOUÉ]/.test(p) ? `qu'${p}` : `que ${p}`);
   function sansDix(min, max) { let v; do { v = D6.outils.hasard(min, max); } while (v % 10 === 0); return v; }
 
-  D6.modelesBarres = { ecrire, partieTout, comparaison, partsEgales, sansCalcul, PRENOMS, il, Il, de, que, sansDix };
+  D6.modelesBarres = { ecrire, partieTout, comparaison, partsEgales, foisPlus, sansCalcul, PRENOMS, il, Il, de, que, sansDix };
 })(window.D6);

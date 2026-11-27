@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 5, séance 3 « Problèmes de multiplication »
+
+### Ajouté
+- Module 5, séance 3 « Problèmes de multiplication » : parts égales (6 bouteilles de 1,25 L, la farine de 4 gâteaux), « 5 fois plus » (le stylo et le livre, le chiot et le chien), « 3 € de plus » à distinguer de « 3 fois plus » ; prix, recettes et poids d'animaux ; défis.
+- Nouveau schéma « n fois plus » : la grande barre est faite de n barres comme la petite.
+
+### Modifié
+- Parts égales : le nombre se place une seule fois, dans la première part ; les autres parts sont coloriées sans case.
+
 ## 2026-11-27 · Module 5, séance 2 « Problèmes d'addition et de soustraction »
 
 ### Ajouté

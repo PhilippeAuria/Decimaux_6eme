@@ -2,7 +2,8 @@
 // sur le schéma, puis (facultatif) choisit le calcul et écrit le résultat.
 // Exercice : {
 //   type: 'barres',
-//   lignes: [{ nom: 'Tom', segments: [{ v: 17, cle: 'a' }, { v: 8, cle: 'b' }, { v: 5 } (segment vide, en pointillés)] }],
+//   lignes: [{ nom: 'Tom', segments: [{ v: 17, cle: 'a' }, { v: 8, cle: 'b' }, { v: 5 } (segment vide, en pointillés),
+//     { v: 8, plein: true } (segment colorié, sans case)] }],
 //   accolades: [{ ligne: 0, de: 0, a: 1, cle: 't' }]   (sous la ligne, des segments de à a compris),
 //   valeurs: { a: '1,7', b: '?', t: '2,5' },   (ce qu'il faut placer dans chaque case ; plusieurs cases peuvent avoir la même clé)
 //   intrus: ['4,2'],                             (étiquettes en plus)
@@ -39,7 +40,7 @@
       ex.lignes.forEach((ligne, i) => {
         const barre = el('div', { class: 'barre-modele' });
         ligne.segments.forEach((g, k) => {
-          const seg = el('div', { class: 'seg' + (g.cle === undefined ? ' seg-vide' : k % 2 ? ' seg-impair' : '') }, g.cle === undefined ? [] : [trou(g.cle)]);
+          const seg = el('div', { class: 'seg' + (g.cle === undefined && !g.plein ? ' seg-vide' : k % 2 ? ' seg-impair' : '') }, g.cle === undefined ? [] : [trou(g.cle)]);
           barre.appendChild(grandir(seg, g.v));
         });
         if (total(ligne) < max) barre.appendChild(espace(max - total(ligne)));
