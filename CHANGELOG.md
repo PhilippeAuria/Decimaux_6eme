@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 3, séance 7 « Encadrer et intercaler »
+
+### Ajouté
+- Module 3, séance 7 « Encadrer et intercaler » : encadrer 5,8 entre deux entiers, 3,47 entre deux dixièmes, 0,472 entre deux centièmes sur la droite ; trouver un nombre entre 2,3 et 2,4, entre 0,45 et 0,46, entre 1,9 et 2 avec la loupe ; Tom (« aucun nombre entre 2,3 et 2,4 ») ; cocher les nombres compris entre deux autres ; défi « combien de nombres entre 2,3 et 2,4 ? ».
+- Exercice « encadrer » : cliquer sur les deux grandes graduations qui entourent le point, puis compléter … < 3,47 < … avec des étiquettes ; erreur suivie quand l'encadrement est juste mais pas au rang demandé.
+- Exercice « intercaler » : regarder à la loupe l'espace entre deux nombres qui se suivent, choisir une graduation et écrire le nombre avec les étiquettes.
+
 ## 2026-11-27 · Module 3, séance 6 « Comparer et ranger »
 
 ### Ajouté
