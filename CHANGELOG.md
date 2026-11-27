@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 4, séance 6 « Multiplier un décimal par un entier »
+
+### Ajouté
+- Module 4, séance 6 « Multiplier un décimal par un entier » : bandes de 0,4, 0,7 et 1,5 mises bout à bout sur une droite graduée en dixièmes ; 1,35 × 3 et 0,85 × 4 avec les jetons (chaque jeton devient 3 ou 4 jetons) ; Inès (0,4 × 3 = 0,12) ; produit et addition répétée ; calculs en dixièmes et en centièmes ; problèmes de prix, de litres et de kilomètres ; défis.
+- Nouvelle activité « bandes bout à bout » : l'élève ajoute les bandes une par une, compte les dixièmes, puis écrit le produit.
+- L'activité « calcul » accepte un décimal multiplié par un entier, avec une correction en dixièmes ou en centièmes.
+
 ## 2026-11-27 · Module 4, séance 5 « Multiplier par 10, 100 et 1 000 »
 
 ### Ajouté

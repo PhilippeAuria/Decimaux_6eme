@@ -5,7 +5,7 @@ Comprendre les décimaux accompagne les élèves de 6ème en difficulté, des fr
 🔗 **Utiliser en ligne :** https://auriaphilippe.forge.apps.education.fr/Decimaux_6eme/
 📄 Licence [GNU GPL v3](LICENSE) · 📜 [Nouveautés](CHANGELOG.md) · 🛡️ [Sécurité](SECURITY.md) · ♿ [Accessibilité](accessibilite.html)
 
-> **État : en construction.** Le module 1 « Fractions et partages » est complet (5 séances). Le module 2 « Fractions décimales » est complet (5 séances). Le module 3 « Nombres décimaux » est complet (8 séances, jusqu'à « Arrondir »). Module 4 : les séances 1 « Additionner avec les jetons », 2 « Poser une addition », 3 « Soustraire avec des échanges », 4 « Poser une soustraction » et 5 « Multiplier par 10, 100 et 1 000 » sont complètes. Les autres séances sont annoncées et seront ajoutées une par une.
+> **État : en construction.** Le module 1 « Fractions et partages » est complet (5 séances). Le module 2 « Fractions décimales » est complet (5 séances). Le module 3 « Nombres décimaux » est complet (8 séances, jusqu'à « Arrondir »). Module 4 : les séances 1 « Additionner avec les jetons », 2 « Poser une addition », 3 « Soustraire avec des échanges », 4 « Poser une soustraction », 5 « Multiplier par 10, 100 et 1 000 » et 6 « Multiplier un décimal par un entier » sont complètes. Les autres séances sont annoncées et seront ajoutées une par une.
 
 ## Pour quoi faire ?
 

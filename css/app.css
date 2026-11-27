@@ -551,3 +551,8 @@ body.sombre .tableau-comparer .colonne-juste{background:#1f4a2a;}
 .operation-posee .pose-resultat td{border-top:3px solid var(--texte);}
 .operation-posee .chiffre-ajoute{color:var(--doux);font-weight:400;}
 .emplacement.emplacement-retenue{min-width:30px;min-height:30px;width:30px;height:30px;padding:0;font-size:.95rem;}
+/* Bandes bout à bout (module 4, séance 6) */
+.droite .bout{fill:var(--part-coloriee);stroke:var(--part-trait);stroke-width:2;}
+.droite .bout.bout-impair{fill:#74c0fc;}
+.droite .texte-bout{fill:#1d2433;font-size:14px;font-weight:700;}
+.figure-boutabout{max-width:680px;margin:0 auto;}

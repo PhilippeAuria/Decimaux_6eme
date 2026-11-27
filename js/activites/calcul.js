@@ -1,6 +1,7 @@
 // Activité « calcul » : une addition ou une soustraction de nombres décimaux, résultat écrit avec les étiquettes.
 // La solution détaille le calcul rang par rang, avec les échanges (retenues).
 // Exercice : { type: 'calcul', a: '3,45', signe: '+' ou '-', b: '1,8', consigne, apres }
+// Avec signe: '×' et b entier ('3') : un décimal multiplié par un entier, en dixièmes ou centièmes (unite : « € »...).
 // D6.calculs.analyse(a, signe, b) sert aussi à l'activité « poser » (opération posée en colonnes).
 'use strict';
 (function (D6) {
@@ -71,13 +72,36 @@
   };
   D6.calculs = { analyse, MESSAGE_RETENUE };
 
+  const NOM_DEN = { 1: 'unités', 10: 'dixièmes', 100: 'centièmes', 1000: 'millièmes' };
+
+  // Un décimal multiplié par un entier : 2,35 × 3, c'est 235 centièmes × 3 = 705 centièmes
+  function produit(zone, ex) {
+    const [num, den] = D6.decimaux.fraction(ex.a);
+    const n = Number(ex.b), prod = num * n;
+    const attendu = D6.decimaux.valeurTexte(0, prod, den);
+    const saisie = D6.decimaux.saisie(zone, attendu, { avant: `${ex.a} × ${ex.b} = `, apres: ex.unite ? ` ${ex.unite}` : '' });
+    const enParts = `${ex.a} = ${num} ${NOM_DEN[den]}. ${num} × ${n} = ${prod}, donc ${ex.a} × ${n} = ${prod} ${NOM_DEN[den]} = ${attendu}${ex.unite ? ` ${ex.unite}` : ''}.`;
+    return {
+      verifier() {
+        const r = saisie.verifier();
+        if (r.ok || r.vide) return r;
+        return { ok: false, erreur: 'produit-decimal', message: `Pensez en ${NOM_DEN[den]} : ${ex.a}, c'est ${num} ${NOM_DEN[den]}. Combien font ${num} ${NOM_DEN[den]} × ${n} ?` };
+      },
+      aide() { return [`Écrivez ${ex.a} en ${NOM_DEN[den]}, multipliez par ${n}, puis revenez à l'écriture à virgule : 10 dixièmes font 1 unité, 10 centièmes font 1 dixième.`]; },
+      reussite() { saisie.bloquer(); return ex.apres || null; },
+      solution() { saisie.solution(); return [enParts + ' '].concat(ex.apres || []); }
+    };
+  }
+
   D6.ajouterActivite('calcul', {
     erreurs: {
       'retenue': 'Oublie un échange (une retenue) dans une addition ou une soustraction',
-      'alignement': 'N\'aligne pas les virgules (additionne les dixièmes avec les centièmes)'
+      'alignement': 'N\'aligne pas les virgules (additionne les dixièmes avec les centièmes)',
+      'produit-decimal': 'Se trompe en multipliant un nombre décimal par un nombre entier (rang des chiffres, virgule)'
     },
 
     creer(zone, ex) {
+      if (ex.signe === '×') return produit(zone, ex);
       const c = analyse(ex.a, ex.signe, ex.b);
       const saisie = D6.decimaux.saisie(zone, c.attendu, { avant: `${ex.a} ${c.signe} ${ex.b} = ` });
 

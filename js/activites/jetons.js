@@ -149,6 +149,7 @@
           return saisie ? saisie.verifier() : { ok: true };
         },
         aide() {
+          if (fois && op.b !== '10') return [`Chaque jeton est devenu ${op.b} jetons de sa colonne. Commencez par la colonne de droite : échangez 10 jetons contre 1 jeton de la colonne de gauche, autant de fois que possible.`];
           if (fois) return ['Chaque jeton est devenu 10 jetons de sa colonne. Dans chaque colonne, échangez 10 jetons contre 1 jeton de la colonne de gauche : à la fin, chaque jeton a avancé d\'une colonne.'];
           if (op && op.signe === '-') return ['Quand une colonne n\'a pas assez de jetons, cassez 1 jeton de la colonne de gauche en 10 jetons. Après avoir enlevé, lisez le tableau.'];
           if (op) return ['Après avoir ajouté, une colonne a peut-être 10 jetons ou plus : échangez 10 jetons contre 1 jeton de la colonne de gauche. C\'est la retenue.'];
