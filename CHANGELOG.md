@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 5 complet
+
+### Supprimé
+- La séance annoncée « Inventer la question » est retirée : l'élève aurait dû écrire une question, ce que l'appli ne peut pas corriger. Le module 5 « Problèmes » compte 4 séances, et toutes les séances de l'appli sont maintenant écrites (30 séances en 5 modules).
+
 ## 2026-11-27 · Module 5, séance 4 « Problèmes à deux étapes »
 
 ### Ajouté
