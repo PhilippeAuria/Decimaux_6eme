@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 3, séance 8 « Arrondir » (module 3 complet)
+
+### Ajouté
+- Module 3, séance 8 « Arrondir » : arrondir 3,7 à l'unité, 3,42 puis 3,47 au dixième, 2,35 (le cas du milieu), 0,682 au centième, un prix de 12,80 € à l'euro, en cliquant sur la grande graduation la plus proche ; Yanis (4,68 arrondi à 4,6) ; 9,96 arrondi au dixième ; cocher les nombres dont l'arrondi est donné ; défis avec des 9.
+- Exercice « arrondir » (droite graduée facultative, unité € ou m), avec quatre erreurs suivies : couper au lieu d'arrondir, le cas du 5, le mauvais rang, l'erreur d'arrondi en général.
+
 ## 2026-11-27 · Module 3, séance 7 « Encadrer et intercaler »
 
 ### Ajouté
