@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 4, séance 8 « Estimer un résultat »
+
+### Ajouté
+- Module 4, séance 8 « Estimer un résultat » : arrondir chaque nombre à l'unité, calculer de tête, puis retrouver le résultat exact parmi des nombres qui ne diffèrent que par la virgule (19,8 + 30,9 ; 4,8 × 3,1 ; 12,1 − 3,92 ; 0,9 × 21,3) ; Lina et sa calculatrice (6,2 × 4,9 = 303,8) ; Hugo (3,8 × 2,1 = 79,8) ; des courses à payer sans poser l'addition ; défis. Le module 4 est complet.
+- Nouvelle activité « estimer » : quatre étapes avec étiquettes (arrondir chaque nombre, l'ordre de grandeur, le résultat exact), chaque mauvaise étiquette ayant son explication. Nouvelle erreur suivie : ne pas contrôler un résultat avec un ordre de grandeur.
+
+### Corrigé
+- Module 4, séance 3 : la question « Quelle addition permet de vérifier ? » pouvait proposer deux réponses identiques quand on enlève la moitié d'un nombre.
+
 ## 2026-11-27 · Module 4, séance 7 « Multiplier deux décimaux »
 
 ### Ajouté

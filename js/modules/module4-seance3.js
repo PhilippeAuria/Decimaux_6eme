@@ -62,6 +62,7 @@
   // Vérifier une soustraction par une addition
   function genVerifier() {
     const A = hasard(21, 99), B = hasard(11, A - 1);
+    if (2 * B === A) return genVerifier();   // sinon deux réponses identiques
     const a = vt(A, 10), b = vt(B, 10), r = vt(A - B, 10);
     return {
       type: 'choix',
