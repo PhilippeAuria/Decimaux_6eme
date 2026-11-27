@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 4, séance 2 « Poser une addition »
+
+### Ajouté
+- Module 4, séance 2 « Poser une addition » : décaler le second nombre pour aligner les virgules (3,4 + 1,25 ; 12,5 + 3,75 ; 5 + 2,4 ; 0,8 + 0,35), puis calculer avec les retenues (46,8 + 7,57) ; Emma (3,4 + 1,25 = 1,59) ; additions posées, sommes en euros ; défi « quel est le bon résultat ? ».
+- Exercice « poser » : opération posée en colonnes (titres de rangs en couleur), second nombre à décaler, cases pour les retenues, zéros gris en aide ; erreurs suivies : virgules non alignées, retenue oubliée, colonne fausse.
+
 ## 2026-11-27 · Module 4, séance 1 « Additionner avec les jetons »
 
 ### Ajouté

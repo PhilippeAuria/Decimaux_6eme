@@ -541,3 +541,12 @@ body.sombre .tableau-comparer .colonne-juste{background:#1f4a2a;}
 
 /* Module 4 : opérations avec les jetons */
 .calcul-operation{text-align:center;font-size:1.6rem;font-weight:700;margin:8px 0;}
+.operation-posee{margin:12px auto;border-collapse:collapse;font-size:1.7rem;font-weight:700;}
+.operation-posee td{width:46px;height:46px;padding:2px;text-align:center;vertical-align:middle;}
+.operation-posee td.pose-virgule{width:14px;padding:0;color:var(--rouge);}
+.operation-posee td.pose-signe{width:30px;color:var(--doux);}
+.operation-posee .pose-entete td{height:26px;font-size:.85rem;}
+.operation-posee .pose-retenues td{height:34px;}
+.operation-posee .pose-resultat td{border-top:3px solid var(--texte);}
+.operation-posee .chiffre-ajoute{color:var(--doux);font-weight:400;}
+.emplacement.emplacement-retenue{min-width:30px;min-height:30px;width:30px;height:30px;padding:0;font-size:.95rem;}
