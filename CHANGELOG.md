@@ -2,6 +2,14 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 4, séance 3 « Soustraire avec des échanges »
+
+### Ajouté
+- Module 4, séance 3 « Soustraire avec des échanges » : 3,2 − 1,5 ; 4,35 − 1,8 et 5 − 2,46 (casser deux fois) avec les jetons ; enlever 4 barres de 2,1 sur le plateau ; payer 50 centimes avec 3 pièces de 1 € ; Malik (4,3 − 1,8 = 3,5) ; vérifier une soustraction par une addition ; soustractions écrites.
+
+### Modifié
+- Jetons en mode opération : le tableau n'affiche plus le résultat (« Le tableau représente… ») pendant l'exercice, pour que l'élève le lise lui-même.
+
 ## 2026-11-27 · Module 4, séance 2 « Poser une addition »
 
 ### Ajouté

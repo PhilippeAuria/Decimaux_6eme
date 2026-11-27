@@ -100,6 +100,8 @@
           if (c === 'U' && droite) table.appendChild(el('div', { class: 'virgule-jetons', text: ',', 'aria-hidden': 'true' }));
         });
         if (boutonOp) boutonOp.disabled = fini || fait;
+        // En mode opération, on ne lit pas le tableau à la place de l'élève : c'est lui qui écrit le résultat
+        if (op && !fini) { info.textContent = fait && !reduit() ? 'Certaines colonnes ont 10 jetons ou plus : il faut échanger.' : ''; return; }
         info.textContent = ex.etat || reduit() ? `Le tableau représente : ${D6.decimaux.decimal(valeur(n), 1000).replace(/,?0+$/, '') || '0'}` : 'Certaines colonnes ont 10 jetons ou plus : il faut échanger.';
       }
       dessiner();
