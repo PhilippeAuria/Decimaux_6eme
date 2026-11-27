@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-27 · Module 4, séance 7 « Multiplier deux décimaux »
+
+### Ajouté
+- Module 4, séance 7 « Multiplier deux décimaux » : le produit vu comme l'aire d'un rectangle tracé sur le grand carré (0,3 × 0,4 ; 0,6 × 0,7 ; 1,2 × 0,3 sur deux grands carrés ; 0,5 × 0,8 = 0,4) ; placer la virgule quand on connaît 24 × 13 ; Tom (0,3 × 0,4 = 1,2) ; multiplier par un nombre plus petit que 1 ; calculs jusqu'aux millièmes ; aires en m² ; défis.
+- Nouvelle activité « rectangle sur le grand carré » : l'élève trace le rectangle (clic sur la case du coin ou boutons), compte les petits carrés, puis écrit le produit.
+- L'activité « calcul » accepte le produit de deux décimaux, avec une correction qui compte les chiffres après la virgule. Deux nouvelles erreurs suivies : la virgule mal placée dans un produit, et l'idée qu'une multiplication agrandit toujours.
+
 ## 2026-11-27 · Module 4, séance 6 « Multiplier un décimal par un entier »
 
 ### Ajouté

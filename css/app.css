@@ -556,3 +556,15 @@ body.sombre .tableau-comparer .colonne-juste{background:#1f4a2a;}
 .droite .bout.bout-impair{fill:#74c0fc;}
 .droite .texte-bout{fill:#1d2433;font-size:14px;font-weight:700;}
 .figure-boutabout{max-width:680px;margin:0 auto;}
+/* Le produit de deux décimaux : un rectangle sur le grand carré */
+.support-aire{max-width:340px;margin:0 auto;}
+.support-aire-large{max-width:600px;}
+.figure-aire{width:100%;height:auto;display:block;user-select:none;}
+.figure-aire.peignable .case{cursor:pointer;}
+.figure-aire .case{fill:var(--part-fond);stroke:none;}
+.figure-aire .case.coloriee{fill:var(--part-coloriee);}
+.figure-aire .trait-fin{stroke:var(--doux);stroke-width:1;}
+.figure-aire .trait-unite{stroke:var(--part-trait);stroke-width:3;}
+.figure-aire .contour{fill:none;stroke:var(--part-trait);stroke-width:3;}
+.figure-aire .rect-produit{fill:none;stroke:var(--texte);stroke-width:3.5;pointer-events:none;}
+.figure-aire .texte-axe{font-size:15px;font-weight:700;fill:var(--texte);}

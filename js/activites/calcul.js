@@ -3,8 +3,10 @@
 // Exercice : { type: 'calcul', a: '3,45', signe: '+' ou '-', b: '1,8', consigne, apres }
 // Avec signe: '×' et b entier ('3') : un décimal multiplié par un entier, en dixièmes ou centièmes (unite : « € »...).
 // D6.calculs.analyse(a, signe, b) sert aussi à l'activité « poser » (opération posée en colonnes).
+// Avec signe: '×' et b décimal ('1,3') : le produit de deux décimaux (au plus 3 chiffres après la virgule en tout).
 'use strict';
 (function (D6) {
+  const { pluriel } = D6.outils;
   const NOMS = ['millièmes', 'centièmes', 'dixièmes', 'unités', 'dizaines', 'centaines'];
   const UN = ['millième', 'centième', 'dixième', 'unité', 'dizaine', 'centaine', 'millier'];
 
@@ -74,20 +76,37 @@
 
   const NOM_DEN = { 1: 'unités', 10: 'dixièmes', 100: 'centièmes', 1000: 'millièmes' };
 
-  // Un décimal multiplié par un entier : 2,35 × 3, c'est 235 centièmes × 3 = 705 centièmes
+  // Un décimal multiplié par un entier : 2,35 × 3, c'est 235 centièmes × 3 = 705 centièmes.
+  // Deux décimaux : 2,4 × 1,3, on calcule 24 × 13 = 312, et le produit a 1 + 1 = 2 chiffres après la virgule.
+  const apresVirgule = t => (t.split(',')[1] || '').length;
   function produit(zone, ex) {
     const [num, den] = D6.decimaux.fraction(ex.a);
-    const n = Number(ex.b), prod = num * n;
-    const attendu = D6.decimaux.valeurTexte(0, prod, den);
-    const saisie = D6.decimaux.saisie(zone, attendu, { avant: `${ex.a} × ${ex.b} = `, apres: ex.unite ? ` ${ex.unite}` : '' });
-    const enParts = `${ex.a} = ${num} ${NOM_DEN[den]}. ${num} × ${n} = ${prod}, donc ${ex.a} × ${n} = ${prod} ${NOM_DEN[den]} = ${attendu}${ex.unite ? ` ${ex.unite}` : ''}.`;
+    const [nb, db] = D6.decimaux.fraction(ex.b);
+    const prod = num * nb;
+    const attendu = D6.decimaux.valeurTexte(0, prod, den * db);
+    const unite = ex.unite ? ` ${ex.unite}` : '';
+    const saisie = D6.decimaux.saisie(zone, attendu, { avant: `${ex.a} × ${ex.b} = `, apres: unite });
+    const deuxDecimaux = db > 1;
+    const ca = apresVirgule(ex.a), cb = apresVirgule(ex.b), ct = ca + cb;
+    const brut = D6.decimaux.decimal(prod, 10 ** ct);
+    const zeroFinal = brut !== attendu ? ` ${brut} = ${attendu} : le zéro à la fin ne change pas le nombre.` : '';
+    const enParts = deuxDecimaux
+      ? `Sans les virgules : ${num} × ${nb} = ${prod}. ${ex.a} a ${ca} ${pluriel(ca, 'chiffre')} après la virgule, ${ex.b} en a ${cb} : le produit en a ${ca} + ${cb} = ${ct}.${String(prod).length <= ct ? ` ${prod} n'a pas assez de chiffres : on écrit des zéros devant.` : ''} ${ex.a} × ${ex.b} = ${brut}${unite}.${zeroFinal}`
+      : `${ex.a} = ${num} ${NOM_DEN[den]}. ${num} × ${nb} = ${prod}, donc ${ex.a} × ${nb} = ${prod} ${NOM_DEN[den]} = ${attendu}${unite}.`;
     return {
       verifier() {
         const r = saisie.verifier();
         if (r.ok || r.vide) return r;
-        return { ok: false, erreur: 'produit-decimal', message: `Pensez en ${NOM_DEN[den]} : ${ex.a}, c'est ${num} ${NOM_DEN[den]}. Combien font ${num} ${NOM_DEN[den]} × ${n} ?` };
+        if (deuxDecimaux) {
+          if (r.erreur === 'virgule') return { ok: false, erreur: 'virgule-produit', message: `Comptez les chiffres après la virgule : ${ca} dans ${ex.a}, ${cb} dans ${ex.b}. Combien dans le produit ?` };
+          return { ok: false, erreur: 'virgule-produit', message: `Calculez d'abord ${num} × ${nb} sans vous occuper des virgules, puis placez la virgule.` };
+        }
+        return { ok: false, erreur: 'produit-decimal', message: `Pensez en ${NOM_DEN[den]} : ${ex.a}, c'est ${num} ${NOM_DEN[den]}. Combien font ${num} ${NOM_DEN[den]} × ${nb} ?` };
       },
-      aide() { return [`Écrivez ${ex.a} en ${NOM_DEN[den]}, multipliez par ${n}, puis revenez à l'écriture à virgule : 10 dixièmes font 1 unité, 10 centièmes font 1 dixième.`]; },
+      aide() {
+        if (deuxDecimaux) return [`Calculez ${num} × ${nb} comme avec des nombres entiers. Ensuite, le produit a autant de chiffres après la virgule que ${ex.a} et ${ex.b} réunis. Si le résultat est trop court, écrivez des zéros devant : 0,1 × 0,1 = 0,01.`];
+        return [`Écrivez ${ex.a} en ${NOM_DEN[den]}, multipliez par ${nb}, puis revenez à l'écriture à virgule : 10 dixièmes font 1 unité, 10 centièmes font 1 dixième.`];
+      },
       reussite() { saisie.bloquer(); return ex.apres || null; },
       solution() { saisie.solution(); return [enParts + ' '].concat(ex.apres || []); }
     };
@@ -97,7 +116,9 @@
     erreurs: {
       'retenue': 'Oublie un échange (une retenue) dans une addition ou une soustraction',
       'alignement': 'N\'aligne pas les virgules (additionne les dixièmes avec les centièmes)',
-      'produit-decimal': 'Se trompe en multipliant un nombre décimal par un nombre entier (rang des chiffres, virgule)'
+      'produit-decimal': 'Se trompe en multipliant un nombre décimal par un nombre entier (rang des chiffres, virgule)',
+      'virgule-produit': 'Place mal la virgule dans le produit de deux nombres décimaux',
+      'produit-agrandit': "Croit qu'une multiplication donne toujours un résultat plus grand"
     },
 
     creer(zone, ex) {
