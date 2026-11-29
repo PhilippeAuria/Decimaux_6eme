@@ -12,6 +12,18 @@ $Resultats = Join-Path $Racine 'resultats'
 # On ne travaille pas dans le dossier appli : il doit pouvoir être remplacé par une mise à jour
 Set-Location $Racine
 
+# Compare deux versions nombre par nombre (« 2026.11.27-18 » est plus récente que « 2026.11.27-9 »)
+function Version-Plus-Recente([string]$A, [string]$B) {
+  $na = @($A -split '[^0-9]+' | Where-Object { $_ -ne '' } | ForEach-Object { [long]$_ })
+  $nb = @($B -split '[^0-9]+' | Where-Object { $_ -ne '' } | ForEach-Object { [long]$_ })
+  for ($i = 0; $i -lt [Math]::Max($na.Count, $nb.Count); $i++) {
+    $x = if ($i -lt $na.Count) { $na[$i] } else { 0 }
+    $y = if ($i -lt $nb.Count) { $nb[$i] } else { 0 }
+    if ($x -ne $y) { return $x -gt $y }
+  }
+  return $false
+}
+
 function Version-Locale {
   try { return (Get-Content -Raw (Join-Path $Appli 'version.json') | ConvertFrom-Json).version } catch { return '0' }
 }
@@ -20,7 +32,7 @@ function Version-Locale {
 try {
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
   $Distante = (Invoke-RestMethod -UseBasicParsing -TimeoutSec 6 -Uri "$Depot/-/raw/main/version.json").version
-  if ($Distante -and ([string]$Distante -gt [string](Version-Locale))) {
+  if ($Distante -and (Version-Plus-Recente ([string]$Distante) ([string](Version-Locale)))) {
     Write-Host "  Nouvelle version $Distante disponible : mise à jour..."
     $Temp = Join-Path $env:TEMP ('decimaux6-' + [guid]::NewGuid())
     New-Item -ItemType Directory -Path $Temp | Out-Null

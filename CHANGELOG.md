@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-29 · Mise à jour automatique
+
+### Corrigé
+- Le lanceur du mode classe compare les versions nombre par nombre : « 2026.11.27-18 » est bien reconnue plus récente que « 2026.11.27-9 ». Avant, la comparaison se faisait comme du texte, et certaines mises à jour automatiques n'auraient pas été faites.
+
 ## 2026-11-27 · Plein écran
 
 ### Ajouté
