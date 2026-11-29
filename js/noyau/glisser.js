@@ -1,5 +1,6 @@
 // Étiquettes à placer dans des emplacements : à la souris (glisser-déposer), au doigt ou au clavier.
 // Deux façons de faire, au choix de l'élève : glisser l'étiquette, ou cliquer l'étiquette puis l'emplacement.
+// Pour corriger : poser une autre étiquette par-dessus, ou faire glisser l'étiquette hors de sa case (elle revient dans la réserve).
 'use strict';
 window.D6 = window.D6 || {};
 
@@ -95,6 +96,8 @@ window.D6 = window.D6 || {};
         setTimeout(() => { ignorerClic = false; }, 0);
         const cible = e.type === 'pointerup' ? cibleSous(e.clientX, e.clientY) : null;
         if (cible) deplacer(etq, cible);
+        // Une étiquette placée, lâchée hors de toute case : elle retourne dans la réserve (pour corriger une erreur)
+        else if (e.type === 'pointerup' && !dansReserve(etq)) deplacer(etq, reserve);
       }
 
       document.addEventListener('pointermove', bouger, { passive: false });

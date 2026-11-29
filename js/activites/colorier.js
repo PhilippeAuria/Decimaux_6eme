@@ -35,8 +35,20 @@
           dessiner();
         });
       }
+      // Rendre la dernière bande : pour corriger une bande prise en trop (ses parts coloriées sont effacées)
+      const boutonRendre = ex.ajouter
+        ? el('button', { type: 'button', class: 'btn btn-discret', text: 'Rendre la dernière bande' })
+        : null;
+      if (boutonRendre) {
+        boutonRendre.addEventListener('click', () => {
+          if (fini || unites <= 1) return;
+          unites -= 1;
+          colories = colories.filter(c => c < unites * n);
+          dessiner();
+        });
+      }
       zone.appendChild(support);
-      zone.appendChild(el('div', { class: 'ligne-manip' }, [info, boutonAjouter]));
+      zone.appendChild(el('div', { class: 'ligne-manip' }, [info, boutonAjouter, boutonRendre]));
 
       function basculer(i) {
         if (fini) return;
@@ -51,6 +63,7 @@
         }));
         info.textContent = `${colories.length} ${pluriel(colories.length, 'part coloriée', 'parts coloriées')}`;
         if (boutonAjouter) boutonAjouter.disabled = fini || unites >= unitesMax;
+        if (boutonRendre) boutonRendre.disabled = fini || unites <= 1;
       }
       dessiner();
 

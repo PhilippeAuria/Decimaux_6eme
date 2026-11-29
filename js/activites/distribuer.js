@@ -28,7 +28,7 @@
 
       const tas = el('div', { class: 'tas-bonbons', 'aria-live': 'polite' });
       const rangee = el('div', { class: 'assiettes' });
-      zone.appendChild(el('p', { class: 'consigne-reserve', text: 'Cliquez sur « Donner » pour mettre un bonbon dans une assiette, et sur un bonbon d\'une assiette pour le reprendre.' }));
+      zone.appendChild(el('p', { class: 'consigne-reserve', text: 'Cliquez sur « Donner » pour mettre un bonbon dans une assiette. Un bonbon de trop ? Cliquez sur « Reprendre ».' }));
       zone.appendChild(tas);
       zone.appendChild(rangee);
 
@@ -46,12 +46,16 @@
             b.addEventListener('click', () => { if (!fini) { assiettes[i] -= 1; dessiner(); } });
             contenu.appendChild(b);
           }
-          const donner = el('button', { type: 'button', class: 'btn btn-discret', text: `Donner à ${nom}` });
+          const donner = el('button', { type: 'button', class: 'btn btn-discret', text: 'Donner', 'aria-label': `Donner un bonbon à ${nom}` });
           donner.disabled = fini || restent === 0;
           donner.addEventListener('click', () => { if (!fini && restent > 0) { assiettes[i] += 1; dessiner(); } });
+          // Reprendre : pour corriger une erreur (un bonbon de trop dans une assiette)
+          const reprendre = el('button', { type: 'button', class: 'btn btn-discret', text: 'Reprendre', 'aria-label': `Reprendre un bonbon à ${nom}` });
+          reprendre.disabled = fini || assiettes[i] === 0;
+          reprendre.addEventListener('click', () => { if (!fini && assiettes[i] > 0) { assiettes[i] -= 1; dessiner(); } });
           const titre = el('p', { class: 'assiette-nom', text: `${nom} : ${assiettes[i]}` });
           titre.style.color = D6.bande.COULEURS[i % D6.bande.COULEURS.length];
-          rangee.appendChild(el('div', { class: 'assiette' }, [titre, contenu, donner]));
+          rangee.appendChild(el('div', { class: 'assiette' }, [titre, contenu, el('div', { class: 'boutons-assiette' }, [donner, reprendre])]));
         });
       }
       dessiner();

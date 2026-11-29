@@ -82,6 +82,8 @@
       if (retirer) {
         const i = retirer.niveau;
         action(`Enlever 1 ${noms[i][0]}`, () => n[i] > 0 && retires < retirer.nombre, () => { n[i] -= 1; retires += 1; });
+        // Remettre : pour corriger un retrait fait trop tôt (avant les échanges, par exemple)
+        action(`Remettre 1 ${noms[i][0]}`, () => retires > 0, () => { n[i] += 1; retires -= 1; });
       }
 
       function dessiner() {

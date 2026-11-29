@@ -2,6 +2,17 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-11-29 · Corriger ses erreurs dans les manipulations
+
+### Ajouté
+- Partager les bonbons : un bouton « Reprendre » sous chaque assiette, à côté de « Donner » (avant, il fallait deviner qu'on pouvait cliquer sur un bonbon de l'assiette).
+- Colorier plusieurs bandes : un bouton « Rendre la dernière bande » pour corriger une bande prise en trop.
+- Échanges avec retrait (monnaie, grands carrés) : un bouton « Remettre » pour annuler un retrait.
+- Étiquettes : une étiquette placée, glissée hors de sa case, retourne dans la réserve.
+
+### Modifié
+- Un bouton impossible à utiliser apparaît maintenant estompé, dans toute l'appli.
+
 ## 2026-11-29 · Mise à jour automatique
 
 ### Corrigé

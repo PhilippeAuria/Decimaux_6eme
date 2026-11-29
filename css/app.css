@@ -581,3 +581,7 @@ body.sombre .tableau-comparer .colonne-juste{background:#1f4a2a;}
 @media (max-width:480px){.figure-barres{--nom-l:64px;}.nom-barre{font-size:.8rem;padding-right:6px;}.emplacement-barre{min-width:44px;padding:0;}}
 .etape-calcul[hidden]{display:none;}
 .titre-etape{font-weight:700;color:var(--texte);}
+.boutons-assiette{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
+.btn:disabled{opacity:.42;cursor:not-allowed;}
+.btn:disabled:hover{border-color:var(--bord);}
+.btn-primaire:disabled:hover{border-color:var(--accent);}
