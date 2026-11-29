@@ -1,6 +1,6 @@
 # Comprendre les décimaux · Fractions et nombres décimaux en manipulant
 
-Comprendre les décimaux accompagne les élèves de 6ème en difficulté, des fractions simples jusqu'aux opérations sur les nombres décimaux et aux problèmes. Chaque notion suit la méthode de Singapour : on manipule des objets virtuels, puis on représente, et enfin on écrit avec des nombres. Sans compte, rien ne quitte l'appareil.
+Comprendre les décimaux accompagne tous les élèves en difficulté avec les nombres décimaux, quel que soit leur niveau, des fractions simples jusqu'aux opérations sur les nombres décimaux et aux problèmes. Chaque notion suit la méthode de Singapour : on manipule des objets virtuels, puis on représente, et enfin on écrit avec des nombres. Sans compte, rien ne quitte l'appareil.
 
 🔗 **Utiliser en ligne :** https://auriaphilippe.forge.apps.education.fr/Decimaux_6eme/
 📄 Licence [GNU GPL v3](LICENSE) · 📜 [Nouveautés](CHANGELOG.md) · 🛡️ [Sécurité](SECURITY.md) · ♿ [Accessibilité](accessibilite.html)
@@ -21,7 +21,7 @@ Chaque séance enchaîne cinq temps : *Je manipule*, *Je représente*, *J'écris
 
 ## Pour qui ?
 
-Les élèves de 6ème en difficulté, en autonomie, en salle informatique avec leur professeur, ou chez eux sur téléphone.
+Tous les élèves en difficulté avec les fractions et les nombres décimaux, quel que soit leur niveau : en autonomie, en salle informatique avec leur professeur, ou chez eux sur téléphone.
 
 ## Comment l'utiliser
 
