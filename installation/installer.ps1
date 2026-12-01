@@ -1,11 +1,13 @@
 ﻿# Installation (ou mise à jour) du mode classe de Comprendre les décimaux sur le PC du professeur.
 # Appelé par « Installer Decimaux 6eme.bat » ou par le lanceur (mise à jour), avec -Source : dossier de l'appli à installer.
-# Aucun droit d'administrateur n'est nécessaire : tout est rangé dans Documents\Decimaux 6eme.
+# Aucun droit d'administrateur n'est nécessaire : tout est rangé dans AppData\Local\Decimaux 6eme.
+# Pas dans Documents : ce dossier est souvent protégé par Windows (accès contrôlé aux dossiers), qui bloque alors
+# l'installation, et souvent synchronisé par OneDrive, où les résultats des élèves n'ont rien à faire.
 # -Racine et -SansRaccourci servent aux essais (installer ailleurs, sans toucher au Bureau).
 param(
   [Parameter(Mandatory = $true)][string]$Source,
   [switch]$MiseAJour,
-  [string]$Racine = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Decimaux 6eme'),
+  [string]$Racine = (Join-Path $env:LOCALAPPDATA 'Decimaux 6eme'),
   [switch]$SansRaccourci
 )
 $ErrorActionPreference = 'Stop'
@@ -66,19 +68,36 @@ if ($VersionSysteme -ge $NodeMinimum) {
   Ecrire "      Node.js $($Lts.version) installé (version portable, sans droits d'administrateur)."
 }
 
-# 3. Icône sur le Bureau
-Ecrire '[3/3] Création de l''icône sur le Bureau...'
+# 3. Icônes : dans le menu Démarrer (jamais bloqué) et sur le Bureau (Windows peut le protéger)
+Ecrire '[3/3] Création de l''icône...'
 if ($SansRaccourci) { Ecrire '      (essai : pas d''icône)'; return }
+$NomIcone = 'Comprendre les décimaux - mode classe.lnk'
+function Creer-Icone([string]$Dossier) {
+  $Raccourci = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Dossier $NomIcone))
+  $Raccourci.TargetPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  $Raccourci.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$Appli\installation\lancer.ps1`""
+  $Raccourci.WorkingDirectory = $Racine
+  $Raccourci.Description = 'Lancer Comprendre les décimaux en mode classe'
+  $Raccourci.Save()
+}
+$Menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Comprendre les décimaux'
+New-Item -ItemType Directory -Force -Path $Menu | Out-Null
+Creer-Icone $Menu
+Ecrire '      Icône ajoutée au menu Démarrer.'
 $Bureau = [Environment]::GetFolderPath('Desktop')
 # Ancien nom de l'appli : on retire l'ancienne icône
 Remove-Item -LiteralPath (Join-Path $Bureau 'Décimaux 6ème - mode classe.lnk') -ErrorAction SilentlyContinue
-$Raccourci = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Bureau 'Comprendre les décimaux - mode classe.lnk'))
-$Raccourci.TargetPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-$Raccourci.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$Appli\installation\lancer.ps1`""
-$Raccourci.WorkingDirectory = $Racine
-$Raccourci.Description = 'Lancer Comprendre les décimaux en mode classe'
-$Raccourci.Save()
+$SurBureau = $true
+try { Creer-Icone $Bureau; Ecrire '      Icône ajoutée sur le Bureau.' }
+catch {
+  $SurBureau = $false
+  Ecrire '      Windows protège le Bureau : l''icône n''a pas pu y être posée.'
+  Ecrire '      Pour l''y mettre : ouvrez le menu Démarrer, tapez « Comprendre les décimaux »,'
+  Ecrire '      puis faites glisser l''icône sur le Bureau.'
+}
 
 Write-Host ''
 Ecrire 'Installation terminée !'
-Ecrire 'Pour chaque séance : double-cliquez sur l''icône « Comprendre les décimaux - mode classe » du Bureau.'
+if ($SurBureau) { Ecrire 'Pour chaque séance : double-cliquez sur l''icône « Comprendre les décimaux - mode classe » du Bureau.' }
+else { Ecrire 'Pour chaque séance : menu Démarrer, tapez « Comprendre les décimaux », puis cliquez sur l''icône.' }
+Ecrire "Résultats des élèves : $Resultats"

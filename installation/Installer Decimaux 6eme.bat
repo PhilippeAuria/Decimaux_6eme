@@ -22,7 +22,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='
 :fin
 if errorlevel 1 (
   echo.
-  echo  L'installation n'a pas abouti. Verifiez la connexion Internet, puis relancez ce fichier.
+  echo  L'installation n'a pas abouti. Lisez le message en rouge ci-dessus.
+  echo  S'il parle de telechargement, verifiez la connexion Internet, puis relancez ce fichier.
   echo  Si le probleme continue, montrez ce message au referent numerique du college.
   echo.
   pause

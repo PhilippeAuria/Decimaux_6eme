@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-12-01 · Installation sur un PC protégé
+
+### Corrigé
+- L'installation échouait sur les PC où Windows protège le dossier Documents (« accès contrôlé aux dossiers ») : l'appli et les résultats des élèves sont maintenant rangés dans `AppData\Local\Decimaux 6eme`, un dossier non protégé et non synchronisé par OneDrive.
+- L'icône est ajoutée au menu Démarrer, et sur le Bureau si Windows le permet ; sinon, l'installateur explique comment la faire glisser sur le Bureau.
+- En cas d'échec, l'installateur ne parle plus seulement de la connexion Internet : il renvoie au message affiché.
+
 ## 2026-11-29 · Corriger ses erreurs dans les manipulations
 
 ### Ajouté
