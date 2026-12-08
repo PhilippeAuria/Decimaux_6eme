@@ -115,6 +115,46 @@ test('suivi en direct, message du professeur et résultat enregistré', async ()
   } finally { await s.fermer(); }
 });
 
+test('un résultat gardé pendant une coupure puis renvoyé n\'est compté qu\'une fois, avec son heure de fin', async () => {
+  const s = await demarrer();
+  try {
+    await s.appel('POST', '/api/prof/config', { classes: [{ nom: '6e2' }] });
+    const classeId = (await s.appel('GET', '/api/etat')).donnees.classes[0].id;
+    const eleve = (await s.appel('POST', '/api/eleves/inscription', { nom: 'Lebon', prenom: 'Sacha', classeId })).donnees.eleve;
+    const bilan = { etoiles: 2, reussisPremierCoup: 8, nbExercices: 12, duree: 600, erreurs: {} };
+    const fini = Date.now() - 20 * 60000;
+    const envoi = { envoiId: 'a1b2c3d4e5f6a7b8', fini, eleveId: eleve.id, seanceId: 'm1s2', seanceTitre: 'Fractions', bilan };
+    assert.strictEqual((await s.appel('POST', '/api/resultats', envoi)).statut, 200);
+    // La réponse s'est perdue : le poste renvoie le même résultat
+    assert.strictEqual((await s.appel('POST', '/api/resultats', envoi)).statut, 200);
+    // Un résultat plus récent, arrivé avant, ne doit pas être remplacé par un ancien
+    await s.appel('POST', '/api/resultats', { envoiId: 'ffffeeee00001111', fini: fini - 60000, eleveId: eleve.id, seanceId: 'm1s3', seanceTitre: 'X', bilan });
+    const res = (await s.appel('GET', '/api/prof/resultats')).donnees;
+    const lignes = res.historique.filter(l => l.seanceId === 'm1s2');
+    assert.strictEqual(lignes.length, 1);
+    assert.strictEqual(lignes[0].date, new Date(fini).toISOString());
+    assert.strictEqual(res.eleves.find(e => e.id === eleve.id).resultats.m1s2.essais, 1);
+    // Heure de fin invalide ou dans le futur : on prend l'heure du serveur
+    await s.appel('POST', '/api/resultats', { envoiId: 'abcdabcdabcd0000', fini: Date.now() + 86400000, eleveId: eleve.id, seanceId: 'm1s4', seanceTitre: 'Y', bilan });
+    const futur = (await s.appel('GET', '/api/prof/resultats')).donnees.historique.find(l => l.seanceId === 'm1s4');
+    assert.ok(Date.parse(futur.date) <= Date.now());
+  } finally { await s.fermer(); }
+});
+
+test('un résultat en retard ne remplace pas le dernier résultat plus récent', async () => {
+  const s = await demarrer();
+  try {
+    await s.appel('POST', '/api/prof/config', { classes: [{ nom: '6e2' }] });
+    const classeId = (await s.appel('GET', '/api/etat')).donnees.classes[0].id;
+    const eleve = (await s.appel('POST', '/api/eleves/inscription', { nom: 'Lebon', prenom: 'Sacha', classeId })).donnees.eleve;
+    const bilan = { etoiles: 3, reussisPremierCoup: 12, nbExercices: 12, duree: 600, erreurs: {} };
+    await s.appel('POST', '/api/resultats', { eleveId: eleve.id, seanceId: 'm1s1', seanceTitre: 'P', bilan });
+    await s.appel('POST', '/api/resultats', { envoiId: '0123456789abcdef', fini: Date.now() - 3600000, eleveId: eleve.id, seanceId: 'm1s1', seanceTitre: 'P', bilan: Object.assign({}, bilan, { etoiles: 1 }) });
+    const r = (await s.appel('GET', '/api/prof/resultats')).donnees.eleves.find(e => e.id === eleve.id).resultats.m1s1;
+    assert.deepStrictEqual([r.meilleur, r.dernier, r.essais], [3, 3, 2]);
+  } finally { await s.fermer(); }
+});
+
 test('les routes professeur sont refusées depuis un autre poste ou un tunnel', async () => {
   const s = await demarrer();
   try {

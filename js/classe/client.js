@@ -7,8 +7,11 @@ window.D6 = window.D6 || {};
   const { el, vider } = D6.outils;
   const INTERVALLE_PRESENCE = 5000;
   const CLE_ELEVE = 'decimaux6-classe-eleve';
+  const CLE_ATTENTE = 'decimaux6-classe-attente';
+  const DELAI_RENVOI_MS = 7 * 86400000; // au-delà, un résultat gardé est abandonné
+  const DUREE_INFO_MS = 8000;
 
-  const etat = { actif: false, classes: [], eleve: null, minuterie: null, aAgi: false, connexionPerdue: false, messageAffiche: null };
+  const etat = { actif: false, classes: [], eleve: null, minuterie: null, minuterieInfo: null, aAgi: false, connexionPerdue: false, messageAffiche: null };
 
   async function api(methode, chemin, corps) {
     let reponse;
@@ -19,11 +22,21 @@ window.D6 = window.D6 || {};
         body: corps ? JSON.stringify(corps) : undefined
       });
     } catch (e) {
-      throw new Error('Le PC du professeur ne répond pas. Prévenez votre professeur.');
+      throw erreurReseau();
     }
     const donnees = await reponse.json().catch(() => null);
-    if (!reponse.ok) throw new Error((donnees && donnees.erreur) || 'Le PC du professeur ne répond pas.');
+    if (!reponse.ok) {
+      // 5xx : le serveur a un souci passager, on pourra réessayer ; 4xx : demande refusée pour de bon
+      if (reponse.status >= 500) throw erreurReseau();
+      throw new Error((donnees && donnees.erreur) || 'Le PC du professeur ne répond pas.');
+    }
     return donnees;
+  }
+
+  function erreurReseau() {
+    const e = new Error('Le PC du professeur ne répond pas. Prévenez votre professeur.');
+    e.reseau = true;
+    return e;
   }
 
   // Le mode classe est actif si la page vient du serveur du professeur
@@ -33,6 +46,7 @@ window.D6 = window.D6 || {};
       const d = await api('GET', 'api/etat');
       etat.actif = !!(d && d.modeClasse);
       etat.classes = d.classes || [];
+      if (etat.actif && attente.lire().length) envoyerAttente();
     } catch (e) {
       etat.actif = false;
     }
@@ -46,10 +60,86 @@ window.D6 = window.D6 || {};
   }
 
   function signalerConnexion(ok) {
-    if (etat.connexionPerdue === !ok) return;
+    const change = etat.connexionPerdue === ok;
     etat.connexionPerdue = !ok;
+    if (change) majAlerte();
+    if (ok && attente.lire().length) envoyerAttente();
+  }
+
+  function majAlerte() {
     const zone = document.getElementById('alerte-connexion');
-    if (zone) zone.hidden = ok;
+    if (!zone) return;
+    const n = attente.lire().length;
+    const resultats = n === 0 ? '' : n === 1
+      ? ' Votre résultat est gardé sur ce poste : il sera envoyé tout seul.'
+      : ` Vos ${n} résultats sont gardés sur ce poste : ils seront envoyés tout seuls.`;
+    zone.textContent = 'La connexion avec le PC du professeur est coupée. Continuez : elle reviendra toute seule.' + resultats;
+    zone.hidden = !etat.connexionPerdue;
+  }
+
+  // Message bref et rassurant quand les résultats gardés sont bien arrivés
+  function annoncerEnvoi(n) {
+    const zone = document.getElementById('info-envoi');
+    if (!zone) return;
+    zone.textContent = n === 1 ? 'La connexion est revenue : votre résultat a bien été envoyé au professeur.'
+      : `La connexion est revenue : vos ${n} résultats ont bien été envoyés au professeur.`;
+    zone.hidden = false;
+    clearTimeout(etat.minuterieInfo);
+    etat.minuterieInfo = setTimeout(() => { zone.hidden = true; }, DUREE_INFO_MS);
+  }
+
+  // Résultats en attente : gardés sur le poste (même après un rechargement de la page) tant que le PC
+  // du professeur ne les a pas reçus. Si le navigateur n'a pas de stockage, ils restent en mémoire.
+  const attente = (function () {
+    let memoire = [];
+    function lire() {
+      try {
+        const brut = localStorage.getItem(CLE_ATTENTE);
+        if (brut === null) return memoire;
+        const liste = JSON.parse(brut);
+        return Array.isArray(liste) ? liste.filter(r => Date.now() - r.fini < DELAI_RENVOI_MS) : [];
+      } catch (e) { return memoire; }
+    }
+    function ecrire(liste) {
+      memoire = liste;
+      try {
+        if (liste.length) localStorage.setItem(CLE_ATTENTE, JSON.stringify(liste));
+        else localStorage.removeItem(CLE_ATTENTE);
+      } catch (e) { /* stockage plein ou interdit : la copie en mémoire suffit tant que la page reste ouverte */ }
+    }
+    return {
+      lire,
+      ajouter: r => ecrire(lire().concat([r])),
+      retirer: id => ecrire(lire().filter(r => r.envoiId !== id))
+    };
+  })();
+
+  let envoiEnCours = null;
+  function envoyerAttente() {
+    if (!envoiEnCours) envoiEnCours = viderAttente().finally(() => { envoiEnCours = null; });
+    return envoiEnCours;
+  }
+
+  async function viderAttente() {
+    let envoyes = 0;
+    for (const r of attente.lire()) {
+      try {
+        await api('POST', 'api/resultats', r);
+        attente.retirer(r.envoiId);
+        envoyes++;
+      } catch (e) {
+        if (e.reseau) break; // toujours coupé : on réessaiera au prochain battement
+        attente.retirer(r.envoiId); // refusé par le serveur (élève supprimé...) : inutile d'insister
+      }
+    }
+    majAlerte();
+    if (envoyes) annoncerEnvoi(envoyes);
+  }
+
+  function nouvelIdEnvoi() {
+    const octets = new Uint8Array(12);
+    crypto.getRandomValues(octets);
+    return Array.from(octets, o => o.toString(16).padStart(2, '0')).join('');
   }
 
   // Présence toutes les 5 secondes : dit au professeur que l'élève est là, et récupère ses messages
@@ -137,14 +227,28 @@ window.D6 = window.D6 || {};
       .catch(() => signalerConnexion(false));
   }
 
+  function noterResultat(seanceId, resultat) {
+    if (!etat.eleve || !resultat) return;
+    etat.eleve = Object.assign({}, etat.eleve, { resultats: Object.assign({}, etat.eleve.resultats, { [seanceId]: resultat }) });
+  }
+
+  // Renvoie true (reçu par le professeur), 'attente' (gardé sur le poste, envoi automatique plus tard)
+  // ou false (refusé par le serveur).
   async function enregistrer(eleve, seance, bilan) {
+    const envoi = { envoiId: nouvelIdEnvoi(), fini: Date.now(), eleveId: eleve.id, seanceId: seance.id, seanceTitre: seance.titre, bilan };
     try {
-      const d = await api('POST', 'api/resultats', { eleveId: eleve.id, seanceId: seance.id, seanceTitre: seance.titre, bilan });
-      etat.eleve = Object.assign({}, etat.eleve, { resultats: Object.assign({}, etat.eleve.resultats, { [seance.id]: d.resultat }) });
+      const d = await api('POST', 'api/resultats', envoi);
+      noterResultat(seance.id, d.resultat);
       return true;
     } catch (e) {
+      if (!e.reseau) return false;
+      attente.ajouter(envoi);
+      // En attendant, l'élève voit ses étoiles sur ce poste
+      const avant = (etat.eleve && etat.eleve.resultats || {})[seance.id] || { meilleur: 0, essais: 0 };
+      noterResultat(seance.id, { meilleur: Math.max(avant.meilleur, bilan.etoiles), dernier: bilan.etoiles, essais: avant.essais + 1, date: new Date(envoi.fini).toISOString() });
       signalerConnexion(false);
-      return false;
+      majAlerte();
+      return 'attente';
     }
   }
 

@@ -26,6 +26,7 @@
     const dejaAider = new Set();
 
     const zAdresse = el('div', { class: 'bandeau-adresse' });
+    const zChangement = el('div', { class: 'changement-adresse', role: 'alert', hidden: true });
     const zChiffres = el('div', { class: 'chiffres' });
     const zAider = el('div', { class: 'zone-aider', 'aria-live': 'polite' });
     const zFiltre = el('div', { class: 'ligne-filtre' });
@@ -37,12 +38,40 @@
 
     vider(conteneur).appendChild(el('section', { class: 'ecran' }, [
       el('h1', { tabindex: '-1', text: 'Supervision de la classe' }),
-      zMessage, zAdresse, zChiffres, zAider, zFiltre,
+      zMessage, zChangement, zAdresse, zChiffres, zAider, zFiltre,
       el('p', { class: 'muet', text: 'Cliquez sur un élève pour voir le détail ou lui envoyer un message.' }),
       zGrille, zDetail,
       el('h2', { text: 'Erreurs les plus fréquentes des séances en cours' }),
       el('p', { class: 'muet', text: 'Cliquez sur une erreur pour voir les élèves qui la font.' }), zErreurs, grand
     ]));
+
+    // Adresse donnée aux élèves en début de séance. Si elle disparaît (Wi-Fi coupé, câble branché...),
+    // les élèves ne joignent plus ce PC : on prévient le professeur jusqu'à ce qu'elle revienne.
+    let adresseRef = null;
+    let adressesAffichees = null;
+    let changementSignale = false;
+
+    function suivreAdresse(adresses) {
+      if (!adresseRef && adresses.length) adresseRef = adresses[0];
+      // L'adresse de référence reste en tête tant qu'elle existe
+      const liste = adresses.includes(adresseRef) ? [adresseRef].concat(adresses.filter(a => a !== adresseRef)) : adresses;
+      const cle = JSON.stringify(liste);
+      if (cle !== adressesAffichees) { adressesAffichees = cle; afficherAdresse(liste); }
+      const perdue = adresseRef && !adresses.includes(adresseRef);
+      if (!perdue) { changementSignale = false; vider(zChangement); zChangement.hidden = true; return; }
+      if (changementSignale) return;
+      changementSignale = true;
+      E.sonner();
+      const court = a => a.replace(/^http:\/\//, '').replace(/\/$/, '');
+      vider(zChangement).append(...[
+        el('p', { class: 'changement-titre', text: adresses.length ? 'Attention : l\'adresse de ce PC a changé.' : 'Attention : ce PC n\'est plus relié au réseau.' }),
+        el('p', { text: `Les élèves ne peuvent plus joindre l'ancienne adresse (${court(adresseRef)}). Ils apparaissent « Déconnecté ».` }),
+        el('p', { text: 'Le plus simple : reconnectez ce PC au même réseau qu\'avant (le même Wi-Fi ; si un câble réseau vient d\'être branché, débranchez-le). L\'ancienne adresse reviendra et les élèves se reconnecteront tout seuls, avec les résultats gardés sur leurs postes.' }),
+        adresses.length ? el('p', { text: `Sinon, faites taper à tous les élèves la nouvelle adresse : ${court(adresses[0])}. Les résultats gardés sur leurs postes pendant la coupure ne partiront alors pas.` }) : null,
+        adresses.length ? E.bouton('Garder la nouvelle adresse', () => { adresseRef = adresses[0]; adressesAffichees = null; changementSignale = false; suivreAdresse(dernieresDonnees ? dernieresDonnees.adresses : adresses); }) : null
+      ].filter(Boolean));
+      zChangement.hidden = false;
+    }
 
     function afficherAdresse(adresses) {
       vider(zAdresse);
@@ -246,7 +275,7 @@
       try {
         const d = await E.api('GET', 'api/prof/etat');
         zMessage.textContent = '';
-        if (!dernieresDonnees) afficherAdresse(d.adresses);
+        suivreAdresse(d.adresses || []);
         const premier = !dernieresDonnees;
         dernieresDonnees = d;
         if (premier) {

@@ -25,7 +25,8 @@ function lireVersion() {
 function adressesReseau(port) {
   const liste = [];
   Object.values(os.networkInterfaces()).forEach(cartes => (cartes || []).forEach(c => {
-    if (c.family === 'IPv4' && !c.internal) liste.push(`http://${c.address}:${port}/`);
+    // 169.254.x.x : adresse automatique d'une carte sans réseau, que les élèves ne peuvent pas joindre
+    if (c.family === 'IPv4' && !c.internal && !c.address.startsWith('169.254.')) liste.push(`http://${c.address}:${port}/`);
   }));
   return liste;
 }
@@ -90,7 +91,7 @@ function creerRoutes(depot, direct, infos) {
     'POST /api/presence': c => { eleveConnu(c.eleveId); return { messages: direct.presence(c.eleveId, c.actif === true) }; },
     'POST /api/evenement': c => { eleveConnu(c.eleveId); return { ok: direct.evenement(c.eleveId, c) }; },
     'POST /api/messages/lu': c => { eleveConnu(c.eleveId); direct.marquerLu(c.eleveId, c.messageId); return { ok: true }; },
-    'POST /api/resultats': c => ({ resultat: depot.enregistrerResultat(eleveConnu(c.eleveId).id, c.seanceId, c.seanceTitre, c.bilan || {}) }),
+    'POST /api/resultats': c => ({ resultat: depot.enregistrerResultat(eleveConnu(c.eleveId).id, c.seanceId, c.seanceTitre, c.bilan || {}, { envoiId: c.envoiId, fini: c.fini }) }),
     // Professeur (seulement depuis son PC)
     'GET /api/prof/etat': () => Object.assign({ adresses: infos.adresses(), version: infos.version, config: depot.config(), eleves: depot.tousLesEleves() }, direct.vue()),
     'POST /api/prof/config': c => ({ config: depot.modifierConfig(c) }),

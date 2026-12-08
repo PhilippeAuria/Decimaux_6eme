@@ -185,7 +185,8 @@ window.D6 = window.D6 || {};
         etoilesEl(b.etoiles),
         el('p', { class: 'bilan-message', text: phrase }),
         el('p', { text: `Exercices réussis du premier coup : ${b.reussisPremierCoup} sur ${b.nbExercices}.` }),
-        enregistre ? null : el('p', { class: 'alerte', text: modeClasse()
+        enregistre === 'attente' ? el('p', { class: 'info-attente', text: 'Pas de connexion avec le PC du professeur pour l\'instant. Votre résultat est gardé sur ce poste : il sera envoyé tout seul dès que la connexion reviendra. Vous pouvez continuer.' })
+          : enregistre ? null : el('p', { class: 'alerte', text: modeClasse()
           ? 'Attention : ce résultat n\'a pas pu être envoyé au PC du professeur. Prévenez votre professeur.'
           : 'Attention : ce résultat n\'a pas pu être enregistré sur ce poste.' })
       ]),

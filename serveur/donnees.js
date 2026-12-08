@@ -7,6 +7,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const VERSION_DONNEES = 1;
+const DELAI_RENVOI_MS = 7 * 86400000; // un résultat gardé pendant une coupure garde son heure de fin pendant 7 jours
 const SEUILS_DEFAUT = Object.freeze({ blocageMinutes: 3, blocageErreurs: 3, inactifMinutes: 5 });
 const BORNES_SEUILS = Object.freeze({ blocageMinutes: [1, 15], blocageErreurs: [2, 8], inactifMinutes: [2, 20] });
 const NOM_RE = /^[\p{L}][\p{L} '\-]{0,39}$/u;
@@ -144,24 +145,50 @@ function creerDepot(dossier) {
     }));
   }
 
-  function enregistrerResultat(eleveId, seanceId, seanceTitre, bilan) {
+  // Identifiants des envois déjà reçus : un résultat renvoyé après une coupure n'est compté qu'une fois
+  let envoisRecus = null;
+  function dejaRecu(envoiId) {
+    if (!envoisRecus) envoisRecus = new Set(historique().map(l => l.envoiId).filter(Boolean));
+    return envoisRecus.has(envoiId);
+  }
+
+  // Heure de fin donnée par le poste de l'élève (résultat gardé pendant une coupure) :
+  // acceptée si elle date de moins de 7 jours et n'est pas dans le futur ; sinon, l'heure du serveur.
+  function dateFin(fini) {
+    const t = Number(fini);
+    const maintenant = Date.now();
+    if (!Number.isFinite(t) || t > maintenant + 60000 || t < maintenant - DELAI_RENVOI_MS) return new Date(maintenant).toISOString();
+    return new Date(Math.min(t, maintenant)).toISOString();
+  }
+
+  // envoi (facultatif) : { envoiId, fini } pour un résultat envoyé par le poste de l'élève
+  function enregistrerResultat(eleveId, seanceId, seanceTitre, bilan, envoi) {
     const e = eleves[eleveId];
     exiger(e, 'Élève inconnu.');
     exiger(/^[a-z0-9]{1,20}$/i.test(String(seanceId)), 'Séance inconnue.');
+    const envoiId = envoi && typeof envoi.envoiId === 'string' && /^[a-z0-9]{8,40}$/i.test(envoi.envoiId) ? envoi.envoiId : null;
+    if (envoiId && dejaRecu(envoiId)) return (e.resultats || {})[String(seanceId)] || null;
     const erreurs = {};
     Object.keys(bilan.erreurs || {}).slice(0, 50).forEach(t => {
       if (/^[a-z0-9\-]{1,40}$/i.test(t)) erreurs[t] = nombre(bilan.erreurs[t], 1000);
     });
     const ligne = {
-      v: VERSION_DONNEES, date: new Date().toISOString(), eleveId, seanceId: String(seanceId),
+      v: VERSION_DONNEES, date: dateFin(envoi && envoi.fini), eleveId, seanceId: String(seanceId),
       seanceTitre: nettoyer(seanceTitre).slice(0, 80),
       etoiles: Math.min(3, Math.max(1, nombre(bilan.etoiles, 3))),
       reussisPremierCoup: nombre(bilan.reussisPremierCoup, 500), nbExercices: nombre(bilan.nbExercices, 500),
       duree: nombre(bilan.duree, 86400), erreurs, exercices: exercicesPropres(bilan.exercices)
     };
+    if (envoiId) ligne.envoiId = envoiId;
     fs.appendFileSync(chemin('historique.jsonl'), JSON.stringify(ligne) + '\n', 'utf8');
+    if (envoiId && envoisRecus) envoisRecus.add(envoiId);
     const avant = (e.resultats || {})[ligne.seanceId] || { meilleur: 0, essais: 0 };
-    const apres = { meilleur: Math.max(avant.meilleur, ligne.etoiles), dernier: ligne.etoiles, essais: avant.essais + 1, date: ligne.date };
+    // Un résultat arrivé en retard ne remplace pas un résultat plus récent
+    const plusRecent = !avant.date || ligne.date >= avant.date;
+    const apres = {
+      meilleur: Math.max(avant.meilleur, ligne.etoiles), essais: avant.essais + 1,
+      dernier: plusRecent ? ligne.etoiles : avant.dernier, date: plusRecent ? ligne.date : avant.date
+    };
     eleves = Object.assign({}, eleves, { [eleveId]: Object.assign({}, e, { resultats: Object.assign({}, e.resultats, { [ligne.seanceId]: apres }) }) });
     sauverEleves();
     return apres;

@@ -7,6 +7,9 @@
 
 .bandeau-adresse{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;justify-content:space-between;background:var(--surface);border-radius:var(--rayon);padding:14px 18px;box-shadow:var(--ombre);}
 .bandeau-adresse p{margin:0;}
+.changement-adresse{background:var(--rouge-fond);color:var(--rouge);border:2px solid var(--rouge);border-radius:var(--rayon);padding:14px 18px;margin-bottom:14px;}
+.changement-adresse p{margin:0 0 8px;font-weight:600;}
+.changement-adresse .changement-titre{font-size:1.2rem;font-weight:800;}
 .adresse{font-family:'Syne',sans-serif;font-weight:800;font-size:1.9rem;color:var(--accent);}
 .qr{display:block;width:100%;height:auto;}
 .qr-petit{width:96px;}

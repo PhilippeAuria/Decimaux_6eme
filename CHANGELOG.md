@@ -2,6 +2,16 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 2026-12-08 · Coupures de réseau pendant la séance
+
+### Ajouté
+- Un résultat de séance qui ne peut pas être envoyé (Wi-Fi coupé, PC du professeur injoignable) est gardé sur le poste de l'élève, même s'il recharge la page, puis envoyé tout seul dès que la connexion revient. L'élève en est informé, et un message lui confirme l'envoi.
+- Un résultat renvoyé n'est compté qu'une fois, et il garde l'heure à laquelle la séance a été terminée.
+- Supervision : un avertissement bien visible, avec une alerte sonore, quand l'adresse du PC change en pleine séance (Wi-Fi coupé, câble réseau branché). Il explique comment retrouver l'ancienne adresse ou donner la nouvelle aux élèves.
+
+### Modifié
+- Les adresses automatiques en 169.254, injoignables par les élèves, ne sont plus proposées.
+
 ## 2026-12-01 · Installation sur un PC protégé
 
 ### Corrigé
